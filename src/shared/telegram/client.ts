@@ -1,0 +1,77 @@
+import type { TelegramOptions } from "#shared/config/index.ts";
+import type { RateLimiter } from "#shared/rate-limit/index.ts";
+import type { Method, Params, Result } from "./methods.ts";
+
+export type Fetch = (input: string, init: RequestInit) => Promise<Response>;
+export type CallOptions = { timeoutMs?: number; signal?: AbortSignal };
+export type Telegram = {
+  call: <M extends Method>(method: M, params: Params<M>, options?: CallOptions) => Promise<Result<M>>;
+};
+
+// Telegram answered `ok: false`. The description is Telegram's own, it never holds the token.
+export class TelegramError extends Error {
+  readonly method: string;
+  readonly code: number;
+  readonly description: string;
+  readonly retryAfter: number | undefined;
+
+  constructor(method: string, code: number, description: string, retryAfter?: number) {
+    super(`${method}: ${code} ${description}`);
+    this.name = "TelegramError";
+    this.method = method;
+    this.code = code;
+    this.description = description;
+    this.retryAfter = retryAfter;
+  }
+}
+
+type Reply<T> =
+  | { ok: true; result: T }
+  | { ok: false; error_code: number; description: string; parameters?: { retry_after?: number } };
+
+export const TELEGRAM_RATE = { perSecond: 30, burst: 30 };
+const TIMEOUT_MS = 10_000;
+const ATTEMPTS = 3;
+// getUpdates waits on Telegram's side and sends nothing, so it skips the limiter.
+const UNLIMITED: ReadonlySet<Method> = new Set(["getUpdates"]);
+
+export const createTelegram = (options: TelegramOptions, limiter: RateLimiter, fetch: Fetch): Telegram => {
+  const base = `${options.apiUrl}/bot${options.token}`;
+
+  const send = async <M extends Method>(
+    method: M,
+    params: Params<M>,
+    { timeoutMs = TIMEOUT_MS, signal }: CallOptions,
+  ) => {
+    const timeout = AbortSignal.timeout(timeoutMs);
+    try {
+      const response = await fetch(`${base}/${method}`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(params),
+        signal: signal ? AbortSignal.any([timeout, signal]) : timeout,
+      });
+      return (await response.json()) as Reply<Result<M>>;
+    } catch (error) {
+      // The request URL holds the token: mask it wherever the error repeats the URL.
+      const reason = error instanceof Error ? `${error.name}: ${error.message}` : String(error);
+      throw new Error(`${method}: request failed (${reason.replaceAll(options.token, "<token>")})`);
+    }
+  };
+
+  const call = async <M extends Method>(method: M, params: Params<M>, callOptions: CallOptions = {}) => {
+    for (let attempt = 1; ; attempt++) {
+      if (!UNLIMITED.has(method)) await limiter.acquire();
+      const reply = await send(method, params, callOptions);
+      if (reply.ok) return reply.result;
+      const retryAfter = reply.parameters?.retry_after;
+      const error = new TelegramError(method, reply.error_code, reply.description, retryAfter);
+      if (retryAfter === undefined || attempt >= ATTEMPTS) throw error;
+      // A flood wait holds every call, not only this one: the next ones would hit the same wall.
+      limiter.pause(retryAfter * 1000);
+    }
+  };
+
+  return { call };
+};
+createTelegram.inject = ["telegramOptions", "limiter", "fetch"] as const;
