@@ -1,8 +1,9 @@
 // Publishes the bot's profile from the i18n catalogs: its name, short description, description, and menu commands
-// in every language, and with --avatar its photo. --dry-run only lists what differs from the bot now.
+// in every language, with --avatar its photo, and with --inline inline mode with every chosen result reported back
+// (the bot counts widgets sent through inline mode by them). --dry-run only lists what differs from the bot now.
 //
 //   TELEGRAM_BOT_TOKEN=… bun scripts/bot-profile.ts --dry-run
-//   TELEGRAM_BOT_TOKEN=… bun scripts/bot-profile.ts [--avatar]
+//   TELEGRAM_BOT_TOKEN=… bun scripts/bot-profile.ts [--avatar] [--inline]
 //
 // Telegram re-encodes a photo, so the avatar can't be compared: --avatar uploads docs/images/avatar.jpg as it is.
 import { join } from "node:path";
@@ -53,6 +54,14 @@ for (const [lang, desired] of desiredProfiles()) {
   }
 }
 console.log(`${differences} differences${dryRun ? "" : " fixed"}`);
+
+// Telegram reports whether inline mode is on, but not the share of chosen results: --inline sets both.
+if (flags.has("--inline")) {
+  const on = (await telegram.call("getMe", {})).supports_inline_queries === true;
+  console.log(`inline mode is ${on ? "on" : "off"}${dryRun ? "" : ", turning it on with every chosen result"}`);
+  if (!dryRun)
+    await telegram.call("setMySettings", { supports_inline_queries: true, inline_feedback_share_denominator: 1 });
+}
 
 if (flags.has("--avatar")) {
   console.log(dryRun ? `would upload ${AVATAR}` : `uploading ${AVATAR}`);
