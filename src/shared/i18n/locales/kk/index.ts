@@ -33,7 +33,7 @@ export const kk: Catalog = {
   "moderation.banned": "<code>{id}</code> пайдаланушысы бұғатталды",
   "moderation.unbanned": "<code>{id}</code> пайдаланушысы бұғаттан шығарылды",
   "stats.text":
-    "📊 <b>Coinbeat</b> {version}\n\n👥 Пайдаланушылар: {users} · бүгін белсенді {usersDay} · осы аптада {usersWeek} · бүгін жаңа {usersNew}\n🚫 Ботты бұғаттағандар: {blocked} · тыйым салынғандар: {banned}\n🧩 Виджеттер: жаңаруда {widgets} · барлығы {widgetsTotal}\n📤 Жіберулер: бүгін {sendsDay} · осы аптада {sendsWeek} · барлығы {sends}\n⚠️ Қателер: бүгін {errorsDay} · осы аптада {errorsWeek} · барлығы {errors}\n🪙 Үздік монеталар: {coins}\n💱 Үздік валюталар: {quotes}\n⌨️ Осы аптадағы командалар: {commands}",
+    "📊 <b>Coinbeat</b> {version}\n\n👥 Пайдаланушылар: {users} · бүгін белсенді {usersDay} · осы аптада {usersWeek} · бүгін жаңа {usersNew}\n🚫 Ботты бұғаттағандар: {blocked} · тыйым салынғандар: {banned}\n🧩 Виджеттер: жаңаруда {widgets} · барлығы {widgetsTotal}\n📤 Жіберулер: бүгін {sendsDay} · осы аптада {sendsWeek} · барлығы {sends} · inline арқылы {sendsInline}\n⚠️ Қателер: бүгін {errorsDay} · осы аптада {errorsWeek} · барлығы {errors}\n🪙 Үздік монеталар: {coins}\n💱 Үздік валюталар: {quotes}\n⌨️ Осы аптадағы командалар: {commands}",
   "stats.none": "жоқ",
   "new.badToken": "«{token}» түсініксіз: монета — латын әріптері мен цифрлар, мысалы <code>btc</code>.",
   "new.notCurrency": "«{token}»: виджет валюталары — {currencies}.",
@@ -43,6 +43,8 @@ export const kk: Catalog = {
   "new.noData": "{symbol} Binance-те де, OKX-те де саудаланбайды.",
   "new.notAllowed":
     "Telegram боттар үшін виджеттерді әлі ашқан жоқ: әзірге олар тек Telegram-ның тест серверінде жұмыс істейді. Telegram оларды қосқанда қайталап көріңіз.",
+  "new.noRights":
+    "Бұл топта маған виджет жіберуге болмайды. Әкімші рұқсат бере алады: маған стикер мен GIF жіберу құқығын беріңіз.",
   "new.usage":
     "Мысалы:\n<code>/new btc</code> — сіздің валютаңыздағы биткоин\n<code>/new btc eth eur</code> — еуродағы биткоин мен эфир\n<code>/new eth/btc</code> — биткоиндегі эфир\nЖай /new шеберді ашады.",
   "wizard.coins":
@@ -55,6 +57,9 @@ export const kk: Catalog = {
   "wizard.empty": "Кемінде бір монета таңдаңыз",
   "wizard.expired": "Шебердің мерзімі өтті, /new жіберіңіз",
   "wizard.sent": "✅ {coins}, валюта: {quote}",
+  "share.button": "📤 Чатқа жіберу",
+  "inline.description": "Тірі виджет, валюта: {quote}",
+  "inline.create": "➕ Бұл виджетті ботта жасау",
   "widget.low": "Мин",
   "widget.high": "Макс",
   "widget.marketCap": "Капит.",

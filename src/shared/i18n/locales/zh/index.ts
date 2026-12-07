@@ -29,7 +29,7 @@ export const zh: Catalog = {
   "moderation.banned": "用户 <code>{id}</code> 已被封禁",
   "moderation.unbanned": "用户 <code>{id}</code> 已解封",
   "stats.text":
-    "📊 <b>Coinbeat</b> {version}\n\n👥 用户：{users} · 今日活跃 {usersDay} · 本周 {usersWeek} · 今日新增 {usersNew}\n🚫 屏蔽机器人：{blocked} · 已封禁：{banned}\n🧩 小组件：更新中 {widgets} · 总计 {widgetsTotal}\n📤 发送：今日 {sendsDay} · 本周 {sendsWeek} · 总计 {sends}\n⚠️ 错误：今日 {errorsDay} · 本周 {errorsWeek} · 总计 {errors}\n🪙 热门币种：{coins}\n💱 热门货币：{quotes}\n⌨️ 本周命令：{commands}",
+    "📊 <b>Coinbeat</b> {version}\n\n👥 用户：{users} · 今日活跃 {usersDay} · 本周 {usersWeek} · 今日新增 {usersNew}\n🚫 屏蔽机器人：{blocked} · 已封禁：{banned}\n🧩 小组件：更新中 {widgets} · 总计 {widgetsTotal}\n📤 发送：今日 {sendsDay} · 本周 {sendsWeek} · 总计 {sends} · 通过 inline {sendsInline}\n⚠️ 错误：今日 {errorsDay} · 本周 {errorsWeek} · 总计 {errors}\n🪙 热门币种：{coins}\n💱 热门货币：{quotes}\n⌨️ 本周命令：{commands}",
   "stats.none": "无",
   "new.badToken": "看不懂“{token}”：币种代码由字母和数字组成，例如 <code>btc</code>。",
   "new.notCurrency": "“{token}”：小组件只能以 {currencies} 计价。",
@@ -39,6 +39,7 @@ export const zh: Catalog = {
   "new.noData": "Binance 和 OKX 都没有 {symbol} 的交易。",
   "new.notAllowed":
     "Telegram 尚未向机器人开放小组件：目前它们只能在 Telegram 的测试服务器上使用。等 Telegram 开放后请再试一次。",
+  "new.noRights": "这个群组不允许我发送小组件。管理员可以开启：请授予我发送贴纸和 GIF 的权限。",
   "new.usage":
     "例如：\n<code>/new btc</code> —— 以你的货币显示比特币\n<code>/new btc eth eur</code> —— 以欧元显示比特币和以太坊\n<code>/new eth/btc</code> —— 以比特币显示以太坊\n只发 /new 会打开向导。",
   "wizard.coins":
@@ -51,6 +52,9 @@ export const zh: Catalog = {
   "wizard.empty": "请至少选择一种币",
   "wizard.expired": "向导已过期，请发送 /new",
   "wizard.sent": "✅ {coins}，以 {quote} 计价",
+  "share.button": "📤 发送到聊天",
+  "inline.description": "以 {quote} 计价的实时小组件",
+  "inline.create": "➕ 在机器人中创建此小组件",
   "widget.low": "最低",
   "widget.high": "最高",
   "widget.marketCap": "市值",

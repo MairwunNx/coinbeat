@@ -31,7 +31,7 @@ export const ru: Catalog = {
   "moderation.banned": "Пользователь <code>{id}</code> заблокирован",
   "moderation.unbanned": "Пользователь <code>{id}</code> разблокирован",
   "stats.text":
-    "📊 <b>Coinbeat</b> {version}\n\n👥 Пользователи: {users} · сегодня активны {usersDay} · за неделю {usersWeek} · новых сегодня {usersNew}\n🚫 Заблокировали бота: {blocked} · забанены: {banned}\n🧩 Виджеты: обновляются {widgets} · всего {widgetsTotal}\n📤 Отправки: сегодня {sendsDay} · за неделю {sendsWeek} · всего {sends}\n⚠️ Ошибки: сегодня {errorsDay} · за неделю {errorsWeek} · всего {errors}\n🪙 Топ монет: {coins}\n💱 Топ валют: {quotes}\n⌨️ Команды за неделю: {commands}",
+    "📊 <b>Coinbeat</b> {version}\n\n👥 Пользователи: {users} · сегодня активны {usersDay} · за неделю {usersWeek} · новых сегодня {usersNew}\n🚫 Заблокировали бота: {blocked} · забанены: {banned}\n🧩 Виджеты: обновляются {widgets} · всего {widgetsTotal}\n📤 Отправки: сегодня {sendsDay} · за неделю {sendsWeek} · всего {sends} · через inline {sendsInline}\n⚠️ Ошибки: сегодня {errorsDay} · за неделю {errorsWeek} · всего {errors}\n🪙 Топ монет: {coins}\n💱 Топ валют: {quotes}\n⌨️ Команды за неделю: {commands}",
   "stats.none": "нет",
   "new.badToken": "Не понимаю «{token}»: монета — это латинские буквы и цифры, например <code>btc</code>.",
   "new.notCurrency": "«{token}»: виджет показывает цены в {currencies}.",
@@ -41,6 +41,8 @@ export const ru: Catalog = {
   "new.noData": "{symbol} не торгуется ни на Binance, ни на OKX.",
   "new.notAllowed":
     "Telegram пока не открыл виджеты для ботов: сейчас они работают только на тестовом сервере Telegram. Попробуйте снова, когда Telegram их включит.",
+  "new.noRights":
+    "В этой группе мне нельзя отправлять виджеты. Админ может это разрешить: дайте мне право отправлять стикеры и GIF.",
   "new.usage":
     "Например:\n<code>/new btc</code> — биткоин в вашей валюте\n<code>/new btc eth eur</code> — биткоин и эфир в евро\n<code>/new eth/btc</code> — эфир в биткоинах\nПросто /new открывает мастер.",
   "wizard.coins":
@@ -53,6 +55,9 @@ export const ru: Catalog = {
   "wizard.empty": "Выберите хотя бы одну монету",
   "wizard.expired": "Мастер устарел, отправьте /new",
   "wizard.sent": "✅ {coins} в {quote}",
+  "share.button": "📤 Отправить в чат",
+  "inline.description": "Живой виджет в {quote}",
+  "inline.create": "➕ Создать этот виджет в боте",
   "widget.low": "Мин",
   "widget.high": "Макс",
   "widget.marketCap": "Капитализация",

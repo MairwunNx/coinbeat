@@ -36,6 +36,7 @@ describe.each(TEST_DATABASES)("/stats on %s", (_, url) => {
     await send("w2", 1, NOW - 35 * DAY);
     await send("w1", 2, NOW - 2 * DAY);
     await send("w1", 3, NOW - 1000);
+    await widgets.recordInlineSend({ widgetId: "w1", inlineMessageId: "i1", sentBy: 3, at: NOW - 500 });
     const count = (day: string, kind: string, subject: string, n: number) =>
       sql`INSERT INTO daily_stats (day, kind, subject, count) VALUES (${day}, ${kind}, ${subject}, ${n})`;
     await count("2026-12-07", "command", "start", 3);
@@ -51,13 +52,13 @@ describe.each(TEST_DATABASES)("/stats on %s", (_, url) => {
     expect(await createStatsQueries(db)(NOW)).toEqual({
       users: { total: 3, day: 2, week: 3, fresh: 1, blocked: 1, banned: 1 },
       widgets: { active: 1, total: 2 },
-      sends: { total: 3, day: 1, week: 2 },
+      sends: { total: 4, day: 2, week: 3, inline: 1 },
       errors: 12,
       coins: [
-        ["BTC", 2],
-        ["ETH", 2],
+        ["BTC", 3],
+        ["ETH", 3],
       ],
-      quotes: [["RUB", 2]],
+      quotes: [["RUB", 3]],
       daily: expect.arrayContaining([{ day: "2026-12-07", kind: "error", subject: "update", count: 1 }]),
     });
   });
@@ -73,7 +74,8 @@ describe.each(TEST_DATABASES)("/stats on %s", (_, url) => {
     expect(text).toContain("👥 Пользователи: 3 · сегодня активны 2 · за неделю 3 · новых сегодня 1");
     expect(text).toContain("🧩 Виджеты: обновляются 1 · всего 2");
     expect(text).toContain("⚠️ Ошибки: сегодня 1 · за неделю 3 · всего 12");
-    expect(text).toContain("🪙 Топ монет: BTC 2, ETH 2");
+    expect(text).toContain("📤 Отправки: сегодня 2 · за неделю 3 · всего 4 · через inline 1");
+    expect(text).toContain("🪙 Топ монет: BTC 3, ETH 3");
     expect(text).toContain("⌨️ Команды за неделю: /start 5, /help 1");
   });
 

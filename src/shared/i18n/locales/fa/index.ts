@@ -31,7 +31,7 @@ export const fa: Catalog = {
   "moderation.banned": "کاربر <code>{id}</code> مسدود شد",
   "moderation.unbanned": "کاربر <code>{id}</code> رفع مسدودی شد",
   "stats.text":
-    "📊 <b>Coinbeat</b> {version}\n\n👥 کاربران: {users} · فعال امروز {usersDay} · این هفته {usersWeek} · جدید امروز {usersNew}\n🚫 ربات را مسدود کرده‌اند: {blocked} · محروم‌شده: {banned}\n🧩 ویجت‌ها: در حال به‌روزرسانی {widgets} · مجموع {widgetsTotal}\n📤 ارسال‌ها: امروز {sendsDay} · این هفته {sendsWeek} · مجموع {sends}\n⚠️ خطاها: امروز {errorsDay} · این هفته {errorsWeek} · مجموع {errors}\n🪙 کوین‌های برتر: {coins}\n💱 ارزهای برتر: {quotes}\n⌨️ دستورهای این هفته: {commands}",
+    "📊 <b>Coinbeat</b> {version}\n\n👥 کاربران: {users} · فعال امروز {usersDay} · این هفته {usersWeek} · جدید امروز {usersNew}\n🚫 ربات را مسدود کرده‌اند: {blocked} · محروم‌شده: {banned}\n🧩 ویجت‌ها: در حال به‌روزرسانی {widgets} · مجموع {widgetsTotal}\n📤 ارسال‌ها: امروز {sendsDay} · این هفته {sendsWeek} · مجموع {sends} · از طریق inline {sendsInline}\n⚠️ خطاها: امروز {errorsDay} · این هفته {errorsWeek} · مجموع {errors}\n🪙 کوین‌های برتر: {coins}\n💱 ارزهای برتر: {quotes}\n⌨️ دستورهای این هفته: {commands}",
   "stats.none": "هیچ",
   "new.badToken": "«{token}» را متوجه نمی‌شوم: نام کوین از حروف لاتین و رقم تشکیل می‌شود، مثل <code>btc</code>.",
   "new.notCurrency": "«{token}»: ویجت قیمت‌ها را به {currencies} نشان می‌دهد.",
@@ -41,6 +41,7 @@ export const fa: Catalog = {
   "new.noData": "{symbol} نه در Binance معامله می‌شود و نه در OKX.",
   "new.notAllowed":
     "تلگرام هنوز ویجت‌ها را برای ربات‌ها باز نکرده است: فعلاً فقط روی سرور آزمایشی تلگرام کار می‌کنند. وقتی تلگرام آن‌ها را فعال کرد، دوباره امتحان کنید.",
+  "new.noRights": "این گروه اجازه نمی‌دهد ویجت بفرستم. یک مدیر می‌تواند اجازه بدهد: به من حق ارسال استیکر و GIF بدهید.",
   "new.usage":
     "برای مثال:\n<code>/new btc</code> – بیت‌کوین به ارز شما\n<code>/new btc eth eur</code> – بیت‌کوین و اتریوم به یورو\n<code>/new eth/btc</code> – اتریوم به بیت‌کوین\n/new به‌تنهایی دستیار را باز می‌کند.",
   "wizard.coins":
@@ -53,6 +54,9 @@ export const fa: Catalog = {
   "wizard.empty": "دست‌کم یک کوین انتخاب کنید",
   "wizard.expired": "این دستیار منقضی شده، /new را بفرستید",
   "wizard.sent": "✅ {coins} به {quote}",
+  "share.button": "📤 ارسال به گفتگو",
+  "inline.description": "ویجت زنده به {quote}",
+  "inline.create": "➕ ساخت این ویجت در ربات",
   "widget.low": "کف",
   "widget.high": "سقف",
   "widget.marketCap": "ارزش بازار",

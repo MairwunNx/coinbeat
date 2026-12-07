@@ -31,7 +31,7 @@ export const it: Catalog = {
   "moderation.banned": "Utente <code>{id}</code> bannato",
   "moderation.unbanned": "Utente <code>{id}</code> sbannato",
   "stats.text":
-    "📊 <b>Coinbeat</b> {version}\n\n👥 Utenti: {users} · attivi oggi {usersDay} · questa settimana {usersWeek} · nuovi oggi {usersNew}\n🚫 Hanno bloccato il bot: {blocked} · bannati: {banned}\n🧩 Widget: in aggiornamento {widgets} · in tutto {widgetsTotal}\n📤 Invii: oggi {sendsDay} · questa settimana {sendsWeek} · in tutto {sends}\n⚠️ Errori: oggi {errorsDay} · questa settimana {errorsWeek} · in tutto {errors}\n🪙 Monete top: {coins}\n💱 Valute top: {quotes}\n⌨️ Comandi questa settimana: {commands}",
+    "📊 <b>Coinbeat</b> {version}\n\n👥 Utenti: {users} · attivi oggi {usersDay} · questa settimana {usersWeek} · nuovi oggi {usersNew}\n🚫 Hanno bloccato il bot: {blocked} · bannati: {banned}\n🧩 Widget: in aggiornamento {widgets} · in tutto {widgetsTotal}\n📤 Invii: oggi {sendsDay} · questa settimana {sendsWeek} · in tutto {sends} · via inline {sendsInline}\n⚠️ Errori: oggi {errorsDay} · questa settimana {errorsWeek} · in tutto {errors}\n🪙 Monete top: {coins}\n💱 Valute top: {quotes}\n⌨️ Comandi questa settimana: {commands}",
   "stats.none": "nessuno",
   "new.badToken": "Non capisco «{token}»: una moneta è fatta di lettere e cifre, come <code>btc</code>.",
   "new.notCurrency": "«{token}»: un widget quota in {currencies}.",
@@ -41,6 +41,8 @@ export const it: Catalog = {
   "new.noData": "Né Binance né OKX negoziano {symbol}.",
   "new.notAllowed":
     "Telegram non ha ancora aperto i widget ai bot: per ora funzionano solo sul server di test di Telegram. Riprova quando Telegram li attiverà.",
+  "new.noRights":
+    "Questo gruppo non mi lascia inviare widget. Un admin può permetterlo: dammi il permesso di inviare sticker e GIF.",
   "new.usage":
     "Per esempio:\n<code>/new btc</code> – bitcoin nella tua valuta\n<code>/new btc eth eur</code> – bitcoin ed ether in euro\n<code>/new eth/btc</code> – ether in bitcoin\n/new da solo apre la procedura guidata.",
   "wizard.coins":
@@ -53,6 +55,9 @@ export const it: Catalog = {
   "wizard.empty": "Scegli almeno una moneta",
   "wizard.expired": "Questa procedura è scaduta, invia /new",
   "wizard.sent": "✅ {coins} in {quote}",
+  "share.button": "📤 Invia in una chat",
+  "inline.description": "Widget dal vivo in {quote}",
+  "inline.create": "➕ Crea questo widget nel bot",
   "widget.low": "Min",
   "widget.high": "Max",
   "widget.marketCap": "Cap. merc.",

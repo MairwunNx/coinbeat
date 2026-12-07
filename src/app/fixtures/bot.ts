@@ -13,13 +13,17 @@ import {
   createUnbanUserAction,
 } from "#features/moderation/index.ts";
 import {
+  createAnswerInlineQueryAction,
   createDeliverWidgetAction,
   createNewWidgetAction,
+  createPrepareWidgetAction,
+  createRecordInlineSendAction,
   createResendWidgetAction,
   createSendWidgetAction,
   createStartWizardAction,
   createTapWizardAction,
   createTypeTickerAction,
+  createWidgetTurns,
   createWizards,
 } from "#features/new-widget/index.ts";
 import { createGreetAction } from "#features/start/index.ts";
@@ -76,8 +80,11 @@ export const openBot = async (fail: Partial<Record<Method, () => never>> = {}) =
   const events = createEvents(createEventDal(db), clock);
   const refuseBanned = createRefuseBannedAction(users, telegram);
   const widgetDal = createWidgetDal(db);
-  const sendWidget = createSendWidgetAction(widgetDal, market, telegram, BUILDS, clock);
-  const deliver = createDeliverWidgetAction(sendWidget, events, telegram);
+  const me = createMe(telegram);
+  const turns = createWidgetTurns();
+  const sendWidget = createSendWidgetAction(widgetDal, market, telegram, BUILDS, clock, turns);
+  const prepareWidget = createPrepareWidgetAction(widgetDal, market, telegram, BUILDS, clock, turns);
+  const deliver = createDeliverWidgetAction(sendWidget, events, telegram, me);
   const wizards = createWizards(clock);
   const startWizard = createStartWizardAction(wizards, telegram);
   const runCommand = createRunCommand(
@@ -95,7 +102,7 @@ export const openBot = async (fail: Partial<Record<Method, () => never>> = {}) =
   const runCallback = createRunCallback(
     createChooseLanguageAction(users, chatDal, widgetDal, events, telegram),
     startWizard,
-    createTapWizardAction(wizards, deliver, telegram),
+    createTapWizardAction(wizards, deliver, telegram, me),
     createResendWidgetAction(widgetDal, deliver, telegram),
     refuseBanned,
     telegram,
@@ -109,13 +116,15 @@ export const openBot = async (fail: Partial<Record<Method, () => never>> = {}) =
   const log = createLog("info", (line) => lines.push(line));
   const handle = createHandleUpdate(
     answerWidgetQuery,
-    createRunMessage(runCommand, createTypeTickerAction(wizards, market, telegram)),
+    createAnswerInlineQueryAction(prepareWidget, users, telegram, clock),
+    createRecordInlineSendAction(widgetDal, events, clock),
+    createRunMessage(runCommand, createTypeTickerAction(wizards, market, telegram, me)),
     runCallback,
     createTrackMembershipAction(users, chatDal, events, clock),
     users,
     chatDal,
     events,
-    createMe(telegram),
+    me,
     log,
   );
   return { db, handle, calls, users, events, answered, lines, clock };

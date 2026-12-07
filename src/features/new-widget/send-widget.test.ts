@@ -5,6 +5,7 @@ import type { WidgetInput } from "#shared/codec/index.ts";
 import type { Telegram } from "#shared/telegram/index.ts";
 import { createFakeClock } from "#shared/time/index.ts";
 import { createSendWidgetAction } from "./send-widget.action.ts";
+import { createWidgetTurns } from "./shared-widget.ts";
 
 const BUILDS = new Map([
   ["en", "<b>en</b>"],
@@ -36,7 +37,7 @@ const setup = (widgetId: (n: number) => string | undefined = (n) => `w${n}`) => 
     },
   } as unknown as Telegram;
   const widgetDal = createWidgetDal(db);
-  const send = createSendWidgetAction(widgetDal, market, telegram, BUILDS, createFakeClock(1000));
+  const send = createSendWidgetAction(widgetDal, market, telegram, BUILDS, createFakeClock(1000), createWidgetTurns());
   return { send, calls, widgetDal };
 };
 

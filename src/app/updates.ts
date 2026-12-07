@@ -2,6 +2,7 @@ import type { ChatDal } from "#entities/chat/index.ts";
 import type { Events } from "#entities/event/index.ts";
 import type { Users } from "#entities/user/index.ts";
 import type { TrackMembership } from "#features/moderation/index.ts";
+import type { AnswerInlineQuery, RecordInlineSend } from "#features/new-widget/index.ts";
 import type { AnswerWidgetQuery } from "#features/widget-query/index.ts";
 import { LANGS } from "#shared/i18n/index.ts";
 import { describeError, type Log } from "#shared/log/index.ts";
@@ -18,12 +19,19 @@ import type { RunCallback, RunMessage } from "./commands.ts";
 
 // The user behind an update, when it has one.
 const userOf = (update: Update): User | undefined =>
-  (update.message ?? update.edited_message)?.from ?? update.callback_query?.from ?? update.my_chat_member?.from;
+  (update.message ?? update.edited_message)?.from ??
+  update.callback_query?.from ??
+  update.my_chat_member?.from ??
+  update.inline_query?.from ??
+  update.chosen_inline_result?.from;
 
-// Hands an update to its feature. Every message and tap marks its user as seen. A widget query doesn't hold the
-// updates after it: its answer may wait for the market, while the next update shouldn't.
+// Hands an update to its feature. Every message, tap, and inline query marks its user as seen. Widget and inline
+// queries don't hold the updates after them: an answer may wait for the market or for the user to stop typing,
+// while the next update shouldn't.
 export const createHandleUpdate = (
   answerWidgetQuery: AnswerWidgetQuery,
+  answerInlineQuery: AnswerInlineQuery,
+  recordInlineSend: RecordInlineSend,
   runMessage: RunMessage,
   runCallback: RunCallback,
   trackMembership: TrackMembership,
@@ -52,6 +60,15 @@ export const createHandleUpdate = (
     }
     log.debug("update", { type: updateType(update), id: update.update_id });
     if (update.my_chat_member) return trackMembership(update.my_chat_member);
+    const { inline_query: inline, chosen_inline_result: chosen } = update;
+    if (inline) {
+      users.seen(inline.from);
+      answerInlineQuery(inline).catch((error: unknown) => {
+        log.warn("inline_query.unanswered", { error: describeError(error) });
+      });
+      return;
+    }
+    if (chosen) return recordInlineSend(chosen);
     const { message, callback_query: callback } = update;
     if (message?.from && !message.from.is_bot) {
       users.seen(message.from);
@@ -84,6 +101,8 @@ export const createHandleUpdate = (
 };
 createHandleUpdate.inject = [
   "answerWidgetQueryAction",
+  "answerInlineQueryAction",
+  "recordInlineSendAction",
   "runMessage",
   "runCallback",
   "trackMembershipAction",

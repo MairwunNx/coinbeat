@@ -21,13 +21,17 @@ import {
   createUnbanUserAction,
 } from "#features/moderation/index.ts";
 import {
+  createAnswerInlineQueryAction,
   createDeliverWidgetAction,
   createNewWidgetAction,
+  createPrepareWidgetAction,
+  createRecordInlineSendAction,
   createResendWidgetAction,
   createSendWidgetAction,
   createStartWizardAction,
   createTapWizardAction,
   createTypeTickerAction,
+  createWidgetTurns,
   createWizards,
   type WidgetBuilds,
 } from "#features/new-widget/index.ts";
@@ -100,7 +104,11 @@ export const createContainer = (config: Config, log: Log, db: Database, widgetBu
     .provideValue("users", below.resolve("users"))
     .provideValue("chatDal", below.resolve("chatDal"))
     .provideValue("events", below.resolve("events"))
+    .provideFactory("widgetTurns", createWidgetTurns)
     .provideFactory("sendWidgetAction", createSendWidgetAction)
+    .provideFactory("prepareWidgetAction", createPrepareWidgetAction)
+    .provideFactory("answerInlineQueryAction", createAnswerInlineQueryAction)
+    .provideFactory("recordInlineSendAction", createRecordInlineSendAction)
     .provideFactory("deliverWidgetAction", createDeliverWidgetAction)
     .provideFactory("newWidgetWizards", createWizards)
     .provideFactory("startWizardAction", createStartWizardAction)

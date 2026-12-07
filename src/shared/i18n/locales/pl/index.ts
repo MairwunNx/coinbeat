@@ -30,7 +30,7 @@ export const pl: Catalog = {
   "moderation.banned": "Użytkownik <code>{id}</code> jest zbanowany",
   "moderation.unbanned": "Użytkownik <code>{id}</code> jest odbanowany",
   "stats.text":
-    "📊 <b>Coinbeat</b> {version}\n\n👥 Użytkownicy: {users} · aktywni dziś {usersDay} · w tym tygodniu {usersWeek} · nowi dziś {usersNew}\n🚫 Zablokowali bota: {blocked} · zbanowani: {banned}\n🧩 Widżety: aktywne {widgets} · łącznie {widgetsTotal}\n📤 Wysyłki: dziś {sendsDay} · w tym tygodniu {sendsWeek} · łącznie {sends}\n⚠️ Błędy: dziś {errorsDay} · w tym tygodniu {errorsWeek} · łącznie {errors}\n🪙 Top monety: {coins}\n💱 Top waluty: {quotes}\n⌨️ Komendy w tym tygodniu: {commands}",
+    "📊 <b>Coinbeat</b> {version}\n\n👥 Użytkownicy: {users} · aktywni dziś {usersDay} · w tym tygodniu {usersWeek} · nowi dziś {usersNew}\n🚫 Zablokowali bota: {blocked} · zbanowani: {banned}\n🧩 Widżety: aktywne {widgets} · łącznie {widgetsTotal}\n📤 Wysyłki: dziś {sendsDay} · w tym tygodniu {sendsWeek} · łącznie {sends} · przez inline {sendsInline}\n⚠️ Błędy: dziś {errorsDay} · w tym tygodniu {errorsWeek} · łącznie {errors}\n🪙 Top monety: {coins}\n💱 Top waluty: {quotes}\n⌨️ Komendy w tym tygodniu: {commands}",
   "stats.none": "brak",
   "new.badToken": "Nie rozumiem „{token}”: moneta to litery i cyfry, na przykład <code>btc</code>.",
   "new.notCurrency": "„{token}”: widżet podaje ceny w {currencies}.",
@@ -40,6 +40,8 @@ export const pl: Catalog = {
   "new.noData": "Ani Binance, ani OKX nie handluje {symbol}.",
   "new.notAllowed":
     "Telegram nie udostępnił jeszcze widżetów botom: na razie działają tylko na serwerze testowym Telegrama. Spróbuj ponownie, gdy Telegram je włączy.",
+  "new.noRights":
+    "Ta grupa nie pozwala mi wysyłać widżetów. Admin może na to zezwolić: dajcie mi prawo do wysyłania naklejek i GIF-ów.",
   "new.usage":
     "Na przykład:\n<code>/new btc</code> – bitcoin w twojej walucie\n<code>/new btc eth eur</code> – bitcoin i ether w euro\n<code>/new eth/btc</code> – ether w bitcoinach\nSamo /new otwiera kreator.",
   "wizard.coins":
@@ -52,6 +54,9 @@ export const pl: Catalog = {
   "wizard.empty": "Wybierz co najmniej jedną monetę",
   "wizard.expired": "Ten kreator wygasł, wyślij /new",
   "wizard.sent": "✅ {coins} w {quote}",
+  "share.button": "📤 Wyślij do czatu",
+  "inline.description": "Widżet na żywo w {quote}",
+  "inline.create": "➕ Utwórz ten widżet w bocie",
   "widget.low": "Min",
   "widget.high": "Maks",
   "widget.marketCap": "Kapitaliz.",

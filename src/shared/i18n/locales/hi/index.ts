@@ -29,7 +29,7 @@ export const hi: Catalog = {
   "moderation.banned": "यूज़र <code>{id}</code> पर बैन लग गया",
   "moderation.unbanned": "यूज़र <code>{id}</code> से बैन हट गया",
   "stats.text":
-    "📊 <b>Coinbeat</b> {version}\n\n👥 यूज़र: {users} · आज सक्रिय {usersDay} · इस हफ़्ते {usersWeek} · आज नए {usersNew}\n🚫 बॉट ब्लॉक किया: {blocked} · बैन: {banned}\n🧩 विजेट: अपडेट हो रहे {widgets} · कुल {widgetsTotal}\n📤 भेजे गए: आज {sendsDay} · इस हफ़्ते {sendsWeek} · कुल {sends}\n⚠️ त्रुटियाँ: आज {errorsDay} · इस हफ़्ते {errorsWeek} · कुल {errors}\n🪙 टॉप कॉइन: {coins}\n💱 टॉप मुद्राएँ: {quotes}\n⌨️ इस हफ़्ते के कमांड: {commands}",
+    "📊 <b>Coinbeat</b> {version}\n\n👥 यूज़र: {users} · आज सक्रिय {usersDay} · इस हफ़्ते {usersWeek} · आज नए {usersNew}\n🚫 बॉट ब्लॉक किया: {blocked} · बैन: {banned}\n🧩 विजेट: अपडेट हो रहे {widgets} · कुल {widgetsTotal}\n📤 भेजे गए: आज {sendsDay} · इस हफ़्ते {sendsWeek} · कुल {sends} · inline से {sendsInline}\n⚠️ त्रुटियाँ: आज {errorsDay} · इस हफ़्ते {errorsWeek} · कुल {errors}\n🪙 टॉप कॉइन: {coins}\n💱 टॉप मुद्राएँ: {quotes}\n⌨️ इस हफ़्ते के कमांड: {commands}",
   "stats.none": "कोई नहीं",
   "new.badToken": "“{token}” समझ नहीं आया: कॉइन में अक्षर और अंक होते हैं, जैसे <code>btc</code>।",
   "new.notCurrency": "“{token}”: विजेट कीमतें {currencies} में दिखाता है।",
@@ -39,6 +39,7 @@ export const hi: Catalog = {
   "new.noData": "{symbol} का कारोबार न Binance पर होता है, न OKX पर।",
   "new.notAllowed":
     "Telegram ने अभी बॉट्स के लिए विजेट नहीं खोले हैं: फ़िलहाल वे सिर्फ़ Telegram के टेस्ट सर्वर पर चलते हैं। Telegram के इन्हें चालू करने पर फिर से कोशिश करें।",
+  "new.noRights": "यह ग्रुप मुझे विजेट भेजने नहीं देता। कोई एडमिन इसकी अनुमति दे सकता है: मुझे स्टिकर और GIF भेजने का अधिकार दें।",
   "new.usage":
     "उदाहरण:\n<code>/new btc</code> – आपकी मुद्रा में Bitcoin\n<code>/new btc eth eur</code> – यूरो में Bitcoin और Ether\n<code>/new eth/btc</code> – बिटकॉइन में Ether\nसिर्फ़ /new विज़ार्ड खोलता है।",
   "wizard.coins":
@@ -51,6 +52,9 @@ export const hi: Catalog = {
   "wizard.empty": "कम से कम एक कॉइन चुनें",
   "wizard.expired": "यह विज़ार्ड पुराना हो गया, /new भेजें",
   "wizard.sent": "✅ {coins}, {quote} में",
+  "share.button": "📤 किसी चैट में भेजें",
+  "inline.description": "{quote} में लाइव विजेट",
+  "inline.create": "➕ यह विजेट बॉट में बनाएँ",
   "widget.low": "निम्न",
   "widget.high": "उच्च",
   "widget.marketCap": "मार्केट कैप",

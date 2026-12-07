@@ -31,7 +31,7 @@ export const id: Catalog = {
   "moderation.banned": "Pengguna <code>{id}</code> diblokir",
   "moderation.unbanned": "Blokir pengguna <code>{id}</code> dicabut",
   "stats.text":
-    "📊 <b>Coinbeat</b> {version}\n\n👥 Pengguna: {users} · aktif hari ini {usersDay} · minggu ini {usersWeek} · baru hari ini {usersNew}\n🚫 Memblokir bot: {blocked} · diblokir: {banned}\n🧩 Widget: diperbarui {widgets} · total {widgetsTotal}\n📤 Pengiriman: hari ini {sendsDay} · minggu ini {sendsWeek} · total {sends}\n⚠️ Galat: hari ini {errorsDay} · minggu ini {errorsWeek} · total {errors}\n🪙 Koin teratas: {coins}\n💱 Mata uang teratas: {quotes}\n⌨️ Perintah minggu ini: {commands}",
+    "📊 <b>Coinbeat</b> {version}\n\n👥 Pengguna: {users} · aktif hari ini {usersDay} · minggu ini {usersWeek} · baru hari ini {usersNew}\n🚫 Memblokir bot: {blocked} · diblokir: {banned}\n🧩 Widget: diperbarui {widgets} · total {widgetsTotal}\n📤 Pengiriman: hari ini {sendsDay} · minggu ini {sendsWeek} · total {sends} · lewat inline {sendsInline}\n⚠️ Galat: hari ini {errorsDay} · minggu ini {errorsWeek} · total {errors}\n🪙 Koin teratas: {coins}\n💱 Mata uang teratas: {quotes}\n⌨️ Perintah minggu ini: {commands}",
   "stats.none": "tidak ada",
   "new.badToken": "Aku tidak paham “{token}”: nama koin terdiri dari huruf dan angka, misalnya <code>btc</code>.",
   "new.notCurrency": "“{token}”: widget menampilkan harga dalam {currencies}.",
@@ -41,6 +41,8 @@ export const id: Catalog = {
   "new.noData": "{symbol} tidak diperdagangkan di Binance maupun OKX.",
   "new.notAllowed":
     "Telegram belum membuka widget untuk bot: untuk sekarang widget hanya berjalan di server uji Telegram. Coba lagi setelah Telegram mengaktifkannya.",
+  "new.noRights":
+    "Grup ini tidak mengizinkanku mengirim widget. Admin bisa mengizinkannya: beri aku izin mengirim stiker dan GIF.",
   "new.usage":
     "Contoh:\n<code>/new btc</code> – Bitcoin dalam mata uangmu\n<code>/new btc eth eur</code> – Bitcoin dan Ether dalam euro\n<code>/new eth/btc</code> – Ether dalam bitcoin\n/new saja membuka panduan.",
   "wizard.coins":
@@ -53,6 +55,9 @@ export const id: Catalog = {
   "wizard.empty": "Pilih setidaknya satu koin",
   "wizard.expired": "Panduan ini sudah kedaluwarsa, kirim /new",
   "wizard.sent": "✅ {coins} dalam {quote}",
+  "share.button": "📤 Kirim ke obrolan",
+  "inline.description": "Widget langsung dalam {quote}",
+  "inline.create": "➕ Buat widget ini di bot",
   "widget.low": "Min",
   "widget.high": "Maks",
   "widget.marketCap": "Kap. pasar",

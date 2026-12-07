@@ -31,7 +31,7 @@ export const fr: Catalog = {
   "moderation.banned": "L’utilisateur <code>{id}</code> est banni",
   "moderation.unbanned": "L’utilisateur <code>{id}</code> n’est plus banni",
   "stats.text":
-    "📊 <b>Coinbeat</b> {version}\n\n👥 Utilisateurs : {users} · actifs aujourd’hui {usersDay} · cette semaine {usersWeek} · nouveaux aujourd’hui {usersNew}\n🚫 Ont bloqué le bot : {blocked} · bannis : {banned}\n🧩 Widgets : actifs {widgets} · au total {widgetsTotal}\n📤 Envois : aujourd’hui {sendsDay} · cette semaine {sendsWeek} · au total {sends}\n⚠️ Erreurs : aujourd’hui {errorsDay} · cette semaine {errorsWeek} · au total {errors}\n🪙 Top cryptos : {coins}\n💱 Top devises : {quotes}\n⌨️ Commandes cette semaine : {commands}",
+    "📊 <b>Coinbeat</b> {version}\n\n👥 Utilisateurs : {users} · actifs aujourd’hui {usersDay} · cette semaine {usersWeek} · nouveaux aujourd’hui {usersNew}\n🚫 Ont bloqué le bot : {blocked} · bannis : {banned}\n🧩 Widgets : actifs {widgets} · au total {widgetsTotal}\n📤 Envois : aujourd’hui {sendsDay} · cette semaine {sendsWeek} · au total {sends} · via inline {sendsInline}\n⚠️ Erreurs : aujourd’hui {errorsDay} · cette semaine {errorsWeek} · au total {errors}\n🪙 Top cryptos : {coins}\n💱 Top devises : {quotes}\n⌨️ Commandes cette semaine : {commands}",
   "stats.none": "aucune",
   "new.badToken":
     "Je ne comprends pas « {token} » : une crypto s’écrit en lettres et en chiffres, comme <code>btc</code>.",
@@ -43,6 +43,8 @@ export const fr: Catalog = {
   "new.noData": "Ni Binance ni OKX ne proposent {symbol}.",
   "new.notAllowed":
     "Telegram n'a pas encore ouvert les widgets aux bots : pour l'instant, ils ne marchent que sur le serveur de test de Telegram. Réessayez quand Telegram les activera.",
+  "new.noRights":
+    "Ce groupe ne me laisse pas envoyer de widgets. Un admin peut l’autoriser : donnez-moi le droit d’envoyer des stickers et des GIF.",
   "new.usage":
     "Par exemple :\n<code>/new btc</code> – le bitcoin dans votre devise\n<code>/new btc eth eur</code> – le bitcoin et l’ether en euros\n<code>/new eth/btc</code> – l’ether en bitcoins\n/new seul ouvre l’assistant.",
   "wizard.coins":
@@ -55,6 +57,9 @@ export const fr: Catalog = {
   "wizard.empty": "Choisissez au moins une crypto",
   "wizard.expired": "Cet assistant a expiré, envoyez /new",
   "wizard.sent": "✅ {coins} en {quote}",
+  "share.button": "📤 Envoyer dans un chat",
+  "inline.description": "Widget en direct en {quote}",
+  "inline.create": "➕ Créer ce widget dans le bot",
   "widget.low": "Bas",
   "widget.high": "Haut",
   "widget.marketCap": "Capi.",

@@ -7,7 +7,7 @@ export type Numbers = Readonly<Record<string, number>>;
 export type StatsData = {
   readonly users: Numbers; // total, day, week, fresh, blocked, banned
   readonly widgets: Numbers; // active (sent within 30 days, so still edited), total
-  readonly sends: Numbers; // total, day, week
+  readonly sends: Numbers; // total, day, week, inline: every send, through inline mode too
   readonly errors: number; // ever: daily counts stay forever
   readonly coins: readonly (readonly [string, number])[];
   readonly quotes: readonly (readonly [string, number])[];
@@ -42,10 +42,15 @@ export const createStatsQueries = (db: Database) => {
     const [sends] = await sql`
       SELECT COUNT(*) AS total,
         SUM(CASE WHEN sent_at >= ${day} THEN 1 ELSE 0 END) AS day,
-        SUM(CASE WHEN sent_at >= ${week} THEN 1 ELSE 0 END) AS week
-      FROM widget_messages`;
+        SUM(CASE WHEN sent_at >= ${week} THEN 1 ELSE 0 END) AS week,
+        SUM(inline) AS inline
+      FROM (SELECT sent_at, 0 AS inline FROM widget_messages
+        UNION ALL SELECT sent_at, 1 AS inline FROM widget_inline_messages) s`;
     const configs: { coins: string; quote: string; n: unknown }[] = await sql`
-      SELECT w.coins, w.quote, COUNT(*) AS n FROM widget_messages m JOIN widgets w ON w.id = m.widget_id
+      SELECT w.coins, w.quote, COUNT(*) AS n
+      FROM (SELECT widget_id, sent_at FROM widget_messages
+        UNION ALL SELECT widget_id, sent_at FROM widget_inline_messages) m
+      JOIN widgets w ON w.id = m.widget_id
       WHERE m.sent_at >= ${month} GROUP BY w.coins, w.quote`;
     const coins = new Map<string, number>();
     const quotes = new Map<string, number>();

@@ -31,7 +31,7 @@ export const tr: Catalog = {
   "moderation.banned": "<code>{id}</code> kullanıcısı engellendi",
   "moderation.unbanned": "<code>{id}</code> kullanıcısının engeli kaldırıldı",
   "stats.text":
-    "📊 <b>Coinbeat</b> {version}\n\n👥 Kullanıcılar: {users} · bugün aktif {usersDay} · bu hafta {usersWeek} · bugün yeni {usersNew}\n🚫 Botu engelleyen: {blocked} · yasaklı: {banned}\n🧩 Widget'lar: güncellenen {widgets} · toplam {widgetsTotal}\n📤 Gönderimler: bugün {sendsDay} · bu hafta {sendsWeek} · toplam {sends}\n⚠️ Hatalar: bugün {errorsDay} · bu hafta {errorsWeek} · toplam {errors}\n🪙 En çok coinler: {coins}\n💱 En çok para birimleri: {quotes}\n⌨️ Bu haftaki komutlar: {commands}",
+    "📊 <b>Coinbeat</b> {version}\n\n👥 Kullanıcılar: {users} · bugün aktif {usersDay} · bu hafta {usersWeek} · bugün yeni {usersNew}\n🚫 Botu engelleyen: {blocked} · yasaklı: {banned}\n🧩 Widget'lar: güncellenen {widgets} · toplam {widgetsTotal}\n📤 Gönderimler: bugün {sendsDay} · bu hafta {sendsWeek} · toplam {sends} · inline ile {sendsInline}\n⚠️ Hatalar: bugün {errorsDay} · bu hafta {errorsWeek} · toplam {errors}\n🪙 En çok coinler: {coins}\n💱 En çok para birimleri: {quotes}\n⌨️ Bu haftaki komutlar: {commands}",
   "stats.none": "yok",
   "new.badToken": "“{token}” anlaşılmadı: coin adı harf ve rakamlardan oluşur, örneğin <code>btc</code>.",
   "new.notCurrency": "“{token}”: widget fiyatları {currencies} cinsinden gösterir.",
@@ -41,6 +41,8 @@ export const tr: Catalog = {
   "new.noData": "{symbol} ne Binance'te ne de OKX'te işlem görüyor.",
   "new.notAllowed":
     "Telegram widget'ları botlara henüz açmadı: şimdilik yalnızca Telegram'ın test sunucusunda çalışıyorlar. Telegram onları açınca tekrar dene.",
+  "new.noRights":
+    "Bu grup widget göndermeme izin vermiyor. Bir yönetici izin verebilir: bana çıkartma ve GIF gönderme yetkisi ver.",
   "new.usage":
     "Örneğin:\n<code>/new btc</code> – senin para biriminde Bitcoin\n<code>/new btc eth eur</code> – euro cinsinden Bitcoin ve Ether\n<code>/new eth/btc</code> – bitcoin cinsinden Ether\nYalnızca /new sihirbazı açar.",
   "wizard.coins":
@@ -53,6 +55,9 @@ export const tr: Catalog = {
   "wizard.empty": "En az bir coin seç",
   "wizard.expired": "Bu sihirbazın süresi doldu, /new gönder",
   "wizard.sent": "✅ {coins}, {quote} cinsinden",
+  "share.button": "📤 Bir sohbete gönder",
+  "inline.description": "{quote} cinsinden canlı widget",
+  "inline.create": "➕ Bu widget'ı botta oluştur",
   "widget.low": "Min",
   "widget.high": "Maks",
   "widget.marketCap": "Piyasa değeri",

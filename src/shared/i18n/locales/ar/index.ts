@@ -37,7 +37,7 @@ export const ar: Catalog = {
   "moderation.banned": "تم حظر المستخدم <code>{id}</code>",
   "moderation.unbanned": "تم رفع الحظر عن المستخدم <code>{id}</code>",
   "stats.text":
-    "📊 <b>Coinbeat</b> {version}\n\n👥 المستخدمون: {users} · نشطون اليوم {usersDay} · هذا الأسبوع {usersWeek} · جدد اليوم {usersNew}\n🚫 حظروا البوت: {blocked} · محظورون: {banned}\n🧩 الأدوات: قيد التحديث {widgets} · الإجمالي {widgetsTotal}\n📤 مرات الإرسال: اليوم {sendsDay} · هذا الأسبوع {sendsWeek} · الإجمالي {sends}\n⚠️ الأخطاء: اليوم {errorsDay} · هذا الأسبوع {errorsWeek} · الإجمالي {errors}\n🪙 أبرز العملات: {coins}\n💱 أبرز عملات التسعير: {quotes}\n⌨️ أوامر هذا الأسبوع: {commands}",
+    "📊 <b>Coinbeat</b> {version}\n\n👥 المستخدمون: {users} · نشطون اليوم {usersDay} · هذا الأسبوع {usersWeek} · جدد اليوم {usersNew}\n🚫 حظروا البوت: {blocked} · محظورون: {banned}\n🧩 الأدوات: قيد التحديث {widgets} · الإجمالي {widgetsTotal}\n📤 مرات الإرسال: اليوم {sendsDay} · هذا الأسبوع {sendsWeek} · الإجمالي {sends} · عبر inline {sendsInline}\n⚠️ الأخطاء: اليوم {errorsDay} · هذا الأسبوع {errorsWeek} · الإجمالي {errors}\n🪙 أبرز العملات: {coins}\n💱 أبرز عملات التسعير: {quotes}\n⌨️ أوامر هذا الأسبوع: {commands}",
   "stats.none": "لا شيء",
   "new.badToken": "لم أفهم «{token}»: رمز العملة حروف لاتينية وأرقام، مثل <code>btc</code>.",
   "new.notCurrency": "«{token}»: عملات التسعير المتاحة هي {currencies}.",
@@ -47,6 +47,8 @@ export const ar: Catalog = {
   "new.noData": "لا يتداول Binance ولا OKX العملة {symbol}.",
   "new.notAllowed":
     "لم يفتح Telegram الأدوات المصغّرة للبوتات بعد: حاليًا تعمل فقط على خادم Telegram التجريبي. حاول مرة أخرى عندما يفعّلها Telegram.",
+  "new.noRights":
+    "لا تسمح لي هذه المجموعة بإرسال الأدوات. يمكن للمشرف السماح بذلك: امنحني صلاحية إرسال الملصقات وصور GIF.",
   "new.usage":
     "مثلًا:\n<code>/new btc</code> – البيتكوين بعملتك\n<code>/new btc eth eur</code> – البيتكوين والإيثريوم باليورو\n<code>/new eth/btc</code> – الإيثريوم بالبيتكوين\n/new وحده يفتح المعالج.",
   "wizard.coins":
@@ -59,6 +61,9 @@ export const ar: Catalog = {
   "wizard.empty": "اختر عملة واحدة على الأقل",
   "wizard.expired": "انتهت صلاحية المعالج، أرسل /new",
   "wizard.sent": "✅ {coins} بـ{quote}",
+  "share.button": "📤 أرسل إلى محادثة",
+  "inline.description": "أداة حية بعملة {quote}",
+  "inline.create": "➕ أنشئ هذه الأداة في البوت",
   "widget.low": "أدنى",
   "widget.high": "أعلى",
   "widget.marketCap": "القيمة السوقية",

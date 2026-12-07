@@ -36,7 +36,7 @@ export const uk: Catalog = {
   "moderation.banned": "Користувача <code>{id}</code> заблоковано",
   "moderation.unbanned": "Користувача <code>{id}</code> розблоковано",
   "stats.text":
-    "📊 <b>Coinbeat</b> {version}\n\n👥 Користувачі: {users} · сьогодні активні {usersDay} · за тиждень {usersWeek} · нових сьогодні {usersNew}\n🚫 Заблокували бота: {blocked} · забанені: {banned}\n🧩 Віджети: оновлюються {widgets} · усього {widgetsTotal}\n📤 Надсилання: сьогодні {sendsDay} · за тиждень {sendsWeek} · усього {sends}\n⚠️ Помилки: сьогодні {errorsDay} · за тиждень {errorsWeek} · усього {errors}\n🪙 Топ монет: {coins}\n💱 Топ валют: {quotes}\n⌨️ Команди за тиждень: {commands}",
+    "📊 <b>Coinbeat</b> {version}\n\n👥 Користувачі: {users} · сьогодні активні {usersDay} · за тиждень {usersWeek} · нових сьогодні {usersNew}\n🚫 Заблокували бота: {blocked} · забанені: {banned}\n🧩 Віджети: оновлюються {widgets} · усього {widgetsTotal}\n📤 Надсилання: сьогодні {sendsDay} · за тиждень {sendsWeek} · усього {sends} · через inline {sendsInline}\n⚠️ Помилки: сьогодні {errorsDay} · за тиждень {errorsWeek} · усього {errors}\n🪙 Топ монет: {coins}\n💱 Топ валют: {quotes}\n⌨️ Команди за тиждень: {commands}",
   "stats.none": "немає",
   "new.badToken": "Не розумію «{token}»: монета — це латинські літери й цифри, наприклад <code>btc</code>.",
   "new.notCurrency": "«{token}»: віджет показує ціни в {currencies}.",
@@ -46,6 +46,8 @@ export const uk: Catalog = {
   "new.noData": "{symbol} не торгується ні на Binance, ні на OKX.",
   "new.notAllowed":
     "Telegram ще не відкрив віджети для ботів: поки вони працюють лише на тестовому сервері Telegram. Спробуйте знову, коли Telegram їх увімкне.",
+  "new.noRights":
+    "У цій групі мені не можна надсилати віджети. Адмін може це дозволити: дайте мені право надсилати стікери й GIF.",
   "new.usage":
     "Наприклад:\n<code>/new btc</code> — біткоїн у вашій валюті\n<code>/new btc eth eur</code> — біткоїн та ефір у євро\n<code>/new eth/btc</code> — ефір у біткоїнах\nПросто /new відкриває майстер.",
   "wizard.coins":
@@ -58,6 +60,9 @@ export const uk: Catalog = {
   "wizard.empty": "Оберіть хоча б одну монету",
   "wizard.expired": "Майстер застарів, надішліть /new",
   "wizard.sent": "✅ {coins} у {quote}",
+  "share.button": "📤 Надіслати в чат",
+  "inline.description": "Живий віджет у {quote}",
+  "inline.create": "➕ Створити цей віджет у боті",
   "widget.low": "Мін",
   "widget.high": "Макс",
   "widget.marketCap": "Капіт.",

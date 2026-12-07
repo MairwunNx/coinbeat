@@ -39,6 +39,7 @@ export const createShowStatsAction =
       sends: sends["total"] ?? 0,
       sendsDay: sends["day"] ?? 0,
       sendsWeek: sends["week"] ?? 0,
+      sendsInline: sends["inline"] ?? 0,
       errorsDay: sum(stats.daily, "error", today),
       errorsWeek: sum(stats.daily, "error", ""),
       errors: stats.errors,

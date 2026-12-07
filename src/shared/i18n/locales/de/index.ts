@@ -31,7 +31,7 @@ export const de: Catalog = {
   "moderation.banned": "Nutzer <code>{id}</code> ist gesperrt",
   "moderation.unbanned": "Nutzer <code>{id}</code> ist entsperrt",
   "stats.text":
-    "📊 <b>Coinbeat</b> {version}\n\n👥 Nutzer: {users} · heute aktiv {usersDay} · diese Woche {usersWeek} · heute neu {usersNew}\n🚫 Bot blockiert: {blocked} · gesperrt: {banned}\n🧩 Widgets: aktiv {widgets} · insgesamt {widgetsTotal}\n📤 Sendungen: heute {sendsDay} · diese Woche {sendsWeek} · insgesamt {sends}\n⚠️ Fehler: heute {errorsDay} · diese Woche {errorsWeek} · insgesamt {errors}\n🪙 Top-Coins: {coins}\n💱 Top-Währungen: {quotes}\n⌨️ Befehle diese Woche: {commands}",
+    "📊 <b>Coinbeat</b> {version}\n\n👥 Nutzer: {users} · heute aktiv {usersDay} · diese Woche {usersWeek} · heute neu {usersNew}\n🚫 Bot blockiert: {blocked} · gesperrt: {banned}\n🧩 Widgets: aktiv {widgets} · insgesamt {widgetsTotal}\n📤 Sendungen: heute {sendsDay} · diese Woche {sendsWeek} · insgesamt {sends} · per Inline {sendsInline}\n⚠️ Fehler: heute {errorsDay} · diese Woche {errorsWeek} · insgesamt {errors}\n🪙 Top-Coins: {coins}\n💱 Top-Währungen: {quotes}\n⌨️ Befehle diese Woche: {commands}",
   "stats.none": "keine",
   "new.badToken": "„{token}“ verstehe ich nicht: Ein Coin besteht aus Buchstaben und Ziffern, etwa <code>btc</code>.",
   "new.notCurrency": "„{token}“: Ein Widget zeigt Kurse in {currencies}.",
@@ -41,6 +41,8 @@ export const de: Catalog = {
   "new.noData": "Weder Binance noch OKX handelt {symbol}.",
   "new.notAllowed":
     "Telegram hat Widgets für Bots noch nicht freigeschaltet: Bisher laufen sie nur auf dem Testserver von Telegram. Versuch es noch mal, sobald Telegram sie einschaltet.",
+  "new.noRights":
+    "In dieser Gruppe darf ich keine Widgets senden. Ein Admin kann es erlauben: Gib mir das Recht, Sticker und GIFs zu senden.",
   "new.usage":
     "Zum Beispiel:\n<code>/new btc</code> – Bitcoin in deiner Währung\n<code>/new btc eth eur</code> – Bitcoin und Ether in Euro\n<code>/new eth/btc</code> – Ether in Bitcoin\nNur /new öffnet den Assistenten.",
   "wizard.coins":
@@ -53,6 +55,9 @@ export const de: Catalog = {
   "wizard.empty": "Wähle mindestens einen Coin",
   "wizard.expired": "Dieser Assistent ist abgelaufen, sende /new",
   "wizard.sent": "✅ {coins} in {quote}",
+  "share.button": "📤 In einen Chat senden",
+  "inline.description": "Live-Widget in {quote}",
+  "inline.create": "➕ Dieses Widget im Bot erstellen",
   "widget.low": "Tief",
   "widget.high": "Hoch",
   "widget.marketCap": "Marktkap.",

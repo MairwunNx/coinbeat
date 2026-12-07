@@ -34,7 +34,7 @@ export const uz: Catalog = {
   "moderation.banned": "<code>{id}</code> foydalanuvchisi bloklandi",
   "moderation.unbanned": "<code>{id}</code> foydalanuvchisi blokdan chiqarildi",
   "stats.text":
-    "📊 <b>Coinbeat</b> {version}\n\n👥 Foydalanuvchilar: {users} · bugun faol {usersDay} · shu hafta {usersWeek} · bugun yangi {usersNew}\n🚫 Botni bloklaganlar: {blocked} · ban qilinganlar: {banned}\n🧩 Vidjetlar: yangilanmoqda {widgets} · jami {widgetsTotal}\n📤 Yuborishlar: bugun {sendsDay} · shu hafta {sendsWeek} · jami {sends}\n⚠️ Xatolar: bugun {errorsDay} · shu hafta {errorsWeek} · jami {errors}\n🪙 Top tangalar: {coins}\n💱 Top valyutalar: {quotes}\n⌨️ Shu haftadagi buyruqlar: {commands}",
+    "📊 <b>Coinbeat</b> {version}\n\n👥 Foydalanuvchilar: {users} · bugun faol {usersDay} · shu hafta {usersWeek} · bugun yangi {usersNew}\n🚫 Botni bloklaganlar: {blocked} · ban qilinganlar: {banned}\n🧩 Vidjetlar: yangilanmoqda {widgets} · jami {widgetsTotal}\n📤 Yuborishlar: bugun {sendsDay} · shu hafta {sendsWeek} · jami {sends} · inline orqali {sendsInline}\n⚠️ Xatolar: bugun {errorsDay} · shu hafta {errorsWeek} · jami {errors}\n🪙 Top tangalar: {coins}\n💱 Top valyutalar: {quotes}\n⌨️ Shu haftadagi buyruqlar: {commands}",
   "stats.none": "yoʻq",
   "new.badToken": "«{token}» tushunarsiz: tanga — lotin harflari va raqamlar, masalan <code>btc</code>.",
   "new.notCurrency": "«{token}»: vidjet valyutalari — {currencies}.",
@@ -45,6 +45,8 @@ export const uz: Catalog = {
   "new.noData": "{symbol} na Binance’da, na OKX’da savdoda yoʻq.",
   "new.notAllowed":
     "Telegram hali botlar uchun vidjetlarni ochmadi: hozircha ular faqat Telegram’ning test serverida ishlaydi. Telegram ularni yoqqanidan keyin qayta urinib koʻring.",
+  "new.noRights":
+    "Bu guruhda menga vidjet yuborish mumkin emas. Admin ruxsat berishi mumkin: menga stiker va GIF yuborish huquqini bering.",
   "new.usage":
     "Masalan:\n<code>/new btc</code> — sizning valyutangizda bitkoin\n<code>/new btc eth eur</code> — yevroda bitkoin va efir\n<code>/new eth/btc</code> — bitkoinda efir\nShunchaki /new yordamchini ochadi.",
   "wizard.coins":
@@ -57,6 +59,9 @@ export const uz: Catalog = {
   "wizard.empty": "Kamida bitta tanga tanlang",
   "wizard.expired": "Yordamchi eskirdi, /new yuboring",
   "wizard.sent": "✅ {coins}, valyuta: {quote}",
+  "share.button": "📤 Chatga yuborish",
+  "inline.description": "Jonli vidjet, valyuta: {quote}",
+  "inline.create": "➕ Bu vidjetni botda yaratish",
   "widget.low": "Min",
   "widget.high": "Maks",
   "widget.marketCap": "Kapitalizatsiya",

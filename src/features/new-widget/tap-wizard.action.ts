@@ -2,7 +2,7 @@ import { FIAT } from "#entities/fx/index.ts";
 import { isCryptoQuote } from "#entities/market/index.ts";
 import { MAX_COINS } from "#shared/codec/index.ts";
 import { createTranslator, toLanguage } from "#shared/i18n/index.ts";
-import type { Telegram } from "#shared/telegram/index.ts";
+import type { Me, Telegram } from "#shared/telegram/index.ts";
 import type { DeliverWidget } from "./deliver-widget.action.ts";
 import { COIN_TAP, QUOTE_TAP, type Screen, screenOf, WIZARD_CALLBACK } from "./keyboard.ts";
 import type { Wizard, Wizards } from "./wizards.ts";
@@ -37,7 +37,7 @@ const step = (wizard: Wizard, tap: string): Wizard | "full" | "empty" => {
 // A tap on a wizard button: toggle a coin, move between the screens, pick the currency, send. Send closes the
 // wizard with what it sent, unless a coin has no market: then the wizard stays for another try.
 export const createTapWizardAction =
-  (wizards: Wizards, deliverWidget: DeliverWidget, telegram: Telegram) =>
+  (wizards: Wizards, deliverWidget: DeliverWidget, telegram: Telegram, me: Me) =>
   async ({ callbackId, data, userId, chatId, messageId, lang }: WizardTap): Promise<void> => {
     const t = createTranslator(lang);
     const answer = (text?: string) =>
@@ -68,7 +68,7 @@ export const createTapWizardAction =
     await answer();
     if (next === wizard) return;
     wizards.open(chatId, messageId, next);
-    await show(screenOf(next, t));
+    await show(screenOf(next, t, Boolean((await me()).supports_inline_queries)));
   };
-createTapWizardAction.inject = ["newWidgetWizards", "deliverWidgetAction", "telegram"] as const;
+createTapWizardAction.inject = ["newWidgetWizards", "deliverWidgetAction", "telegram", "me"] as const;
 export type TapWizard = ReturnType<typeof createTapWizardAction>;

@@ -32,7 +32,7 @@ export const en = {
   "moderation.banned": "User <code>{id}</code> is banned",
   "moderation.unbanned": "User <code>{id}</code> is unbanned",
   "stats.text":
-    "📊 <b>Coinbeat</b> {version}\n\n👥 Users: {users} · active today {usersDay} · this week {usersWeek} · new today {usersNew}\n🚫 Blocked the bot: {blocked} · banned: {banned}\n🧩 Widgets: updating {widgets} · in all {widgetsTotal}\n📤 Sends: today {sendsDay} · this week {sendsWeek} · in all {sends}\n⚠️ Errors: today {errorsDay} · this week {errorsWeek} · in all {errors}\n🪙 Top coins: {coins}\n💱 Top currencies: {quotes}\n⌨️ Commands this week: {commands}",
+    "📊 <b>Coinbeat</b> {version}\n\n👥 Users: {users} · active today {usersDay} · this week {usersWeek} · new today {usersNew}\n🚫 Blocked the bot: {blocked} · banned: {banned}\n🧩 Widgets: updating {widgets} · in all {widgetsTotal}\n📤 Sends: today {sendsDay} · this week {sendsWeek} · in all {sends} · via inline {sendsInline}\n⚠️ Errors: today {errorsDay} · this week {errorsWeek} · in all {errors}\n🪙 Top coins: {coins}\n💱 Top currencies: {quotes}\n⌨️ Commands this week: {commands}",
   "stats.none": "none",
   "new.badToken": "I don't understand “{token}”: a coin is letters and digits, like <code>btc</code>.",
   "new.notCurrency": "“{token}”: a widget quotes in {currencies}.",
@@ -42,6 +42,8 @@ export const en = {
   "new.noData": "Neither Binance nor OKX trades {symbol}.",
   "new.notAllowed":
     "Telegram hasn't opened widgets to bots yet: for now they work only on Telegram's test server. Try again once Telegram turns them on.",
+  "new.noRights":
+    "This group doesn't let me send widgets. An admin can allow it: give me the right to send stickers and GIFs.",
   "new.usage":
     "For example:\n<code>/new btc</code> – Bitcoin in your currency\n<code>/new btc eth eur</code> – Bitcoin and Ether in euros\n<code>/new eth/btc</code> – Ether in bitcoins\n/new alone opens the wizard.",
   "wizard.coins":
@@ -54,6 +56,9 @@ export const en = {
   "wizard.empty": "Pick at least one coin",
   "wizard.expired": "This wizard has expired, send /new",
   "wizard.sent": "✅ {coins} in {quote}",
+  "share.button": "📤 Send to a chat",
+  "inline.description": "A live widget in {quote}",
+  "inline.create": "➕ Create this widget in the bot",
   "widget.low": "Low",
   "widget.high": "High",
   "widget.marketCap": "Market cap",
