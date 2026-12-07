@@ -1,0 +1,6 @@
+# Only package.json, bun.lock, bunfig.toml, and src/ reach the image.
+*
+!package.json
+!bun.lock
+!bunfig.toml
+!src/
