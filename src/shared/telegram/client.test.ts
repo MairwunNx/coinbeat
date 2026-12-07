@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
-import { createRateLimiter } from "#shared/rate-limit/index.ts";
+import { createKeyedLimiter, createRateLimiter } from "#shared/rate-limit/index.ts";
 import { createFakeClock } from "#shared/time/index.ts";
-import { createTelegram, type Fetch, TelegramError } from "./client.ts";
+import { createTelegram, type Fetch, GROUP_RATE, TelegramError } from "./client.ts";
 
 const TOKEN = "123:secret";
 const OPTIONS = { token: TOKEN, apiUrl: "https://api.test", testServer: false };
@@ -18,11 +18,13 @@ const mockFetch = (replies: (object | Error)[]) => {
   return { fetch, calls };
 };
 
+const groups = (clock = createFakeClock()) => createKeyedLimiter(GROUP_RATE, clock);
+
 const setup = (replies: (object | Error)[]) => {
   const clock = createFakeClock();
   const limiter = createRateLimiter({ perSecond: 30, burst: 30 }, clock);
   const { fetch, calls } = mockFetch(replies);
-  return { telegram: createTelegram(OPTIONS, limiter, fetch), calls, clock };
+  return { telegram: createTelegram(OPTIONS, limiter, groups(clock), fetch), calls, clock };
 };
 
 describe("createTelegram", () => {
@@ -40,7 +42,7 @@ describe("createTelegram", () => {
   test("calls the test environment under /test", async () => {
     const { fetch, calls } = mockFetch([]);
     const limiter = createRateLimiter({ perSecond: 30, burst: 30 }, createFakeClock());
-    await createTelegram({ ...OPTIONS, testServer: true }, limiter, fetch).call("getMe", {});
+    await createTelegram({ ...OPTIONS, testServer: true }, limiter, groups(), fetch).call("getMe", {});
     expect(calls[0]?.url).toBe(`https://api.test/bot${TOKEN}/test/getMe`);
   });
 
@@ -93,7 +95,7 @@ describe("createTelegram", () => {
     const hang: Fetch = (_, init) =>
       new Promise((_, reject) => init.signal?.addEventListener("abort", () => reject(init.signal?.reason)));
     const limiter = createRateLimiter({ perSecond: 30, burst: 30 }, createFakeClock());
-    const telegram = createTelegram(OPTIONS, limiter, hang);
+    const telegram = createTelegram(OPTIONS, limiter, groups(), hang);
     await expect(telegram.call("getMe", {}, { timeoutMs: 20 })).rejects.toThrow("getMe: request failed (TimeoutError");
   });
 
@@ -105,7 +107,9 @@ describe("createTelegram", () => {
     };
     const limiter = createRateLimiter({ perSecond: 30, burst: 30 }, createFakeClock());
     const photo = new Blob(["jpeg"], { type: "image/jpeg" });
-    await createTelegram(OPTIONS, limiter, fetch).call("setMyProfilePhoto", { photo: { type: "static", photo } });
+    await createTelegram(OPTIONS, limiter, groups(), fetch).call("setMyProfilePhoto", {
+      photo: { type: "static", photo },
+    });
     const form = bodies[0] as FormData;
     expect(form).toBeInstanceOf(FormData);
     expect(JSON.parse(String(form.get("photo")))).toEqual({ type: "static", photo: "attach://f0" });
@@ -115,8 +119,18 @@ describe("createTelegram", () => {
   test("getUpdates skips the limiter", async () => {
     const clock = createFakeClock();
     const limiter = createRateLimiter({ perSecond: 1, burst: 1 }, clock);
-    const telegram = createTelegram(OPTIONS, limiter, mockFetch([]).fetch);
+    const telegram = createTelegram(OPTIONS, limiter, groups(), mockFetch([]).fetch);
     await Promise.all([1, 2, 3].map(() => telegram.call("getUpdates", { timeout: 30 })));
     expect(clock.now()).toBe(0);
+  });
+
+  test("a group takes 20 messages a minute, a private chat and an edit don't wait for it", async () => {
+    const { telegram, clock } = setup([]);
+    const send = (chatId: number) => telegram.call("sendMessage", { chat_id: chatId, text: "x" });
+    await Promise.all(Array.from({ length: 20 }, () => send(-100)));
+    await Promise.all([send(7), telegram.call("editMessageText", { chat_id: -100, message_id: 1, text: "y" })]);
+    expect(clock.now()).toBe(0);
+    await send(-100);
+    expect(clock.now()).toBe(3000);
   });
 });

@@ -1,5 +1,5 @@
 import type { TelegramOptions } from "#shared/config/index.ts";
-import type { RateLimiter } from "#shared/rate-limit/index.ts";
+import type { KeyedLimiter, RateLimiter } from "#shared/rate-limit/index.ts";
 import type { Method, Params, Result } from "./methods.ts";
 
 export type Fetch = (input: string, init: RequestInit) => Promise<Response>;
@@ -30,10 +30,19 @@ type Reply<T> =
   | { ok: false; error_code: number; description: string; parameters?: { retry_after?: number } };
 
 export const TELEGRAM_RATE = { perSecond: 30, burst: 30 };
+// Telegram takes at most 20 messages a minute into one group.
+export const GROUP_RATE = { perSecond: 20 / 60, burst: 20 };
 const TIMEOUT_MS = 10_000;
 const ATTEMPTS = 3;
 // getUpdates waits on Telegram's side and sends nothing, so it skips the limiter.
 const UNLIMITED: ReadonlySet<Method> = new Set(["getUpdates"]);
+// Methods that post a new message: into a group they also wait for the group's own limit.
+const POSTS: ReadonlySet<Method> = new Set(["sendMessage", "sendWidget", "sendSharedWidget"]);
+// Groups, supergroups, and channels have negative ids, users positive ones.
+const groupOf = (method: Method, params: object): number | undefined => {
+  const chatId = POSTS.has(method) && "chat_id" in params ? params.chat_id : undefined;
+  return typeof chatId === "number" && chatId < 0 ? chatId : undefined;
+};
 // An edit that changes nothing is done: Telegram answers “message is not modified” and the data is already there.
 const EDITS: ReadonlySet<Method> = new Set(["editMessageText", "editMessageWidgetData", "editSharedWidgetData"]);
 const isNotModified = (method: Method, description: string) =>
@@ -57,7 +66,12 @@ const encode = (params: object): RequestInit => {
   return { body: form };
 };
 
-export const createTelegram = (options: TelegramOptions, limiter: RateLimiter, fetch: Fetch): Telegram => {
+export const createTelegram = (
+  options: TelegramOptions,
+  limiter: RateLimiter,
+  groupLimiter: KeyedLimiter,
+  fetch: Fetch,
+): Telegram => {
   // The test environment takes the same methods under /test: https://api.telegram.org/bot<token>/test/sendWidget
   const base = `${options.apiUrl}/bot${options.token}${options.testServer ? "/test" : ""}`;
 
@@ -82,7 +96,9 @@ export const createTelegram = (options: TelegramOptions, limiter: RateLimiter, f
   };
 
   const call = async <M extends Method>(method: M, params: Params<M>, callOptions: CallOptions = {}) => {
+    const group = groupOf(method, params);
     for (let attempt = 1; ; attempt++) {
+      if (group !== undefined) await groupLimiter.acquire(group);
       if (!UNLIMITED.has(method)) await limiter.acquire();
       const reply = await send(method, params, callOptions);
       if (reply.ok) return reply.result;
@@ -97,4 +113,4 @@ export const createTelegram = (options: TelegramOptions, limiter: RateLimiter, f
 
   return { call };
 };
-createTelegram.inject = ["telegramOptions", "limiter", "fetch"] as const;
+createTelegram.inject = ["telegramOptions", "limiter", "groupLimiter", "fetch"] as const;

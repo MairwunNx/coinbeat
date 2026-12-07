@@ -2,8 +2,8 @@ import { expect, test } from "bun:test";
 import type { SharedWidget } from "#entities/widget/index.ts";
 import { PUBLIC_DATA_LIMIT } from "#shared/codec/index.ts";
 import { createLog } from "#shared/log/index.ts";
-import { createRateLimiter } from "#shared/rate-limit/index.ts";
-import { createTelegram, type Fetch, TELEGRAM_RATE } from "#shared/telegram/index.ts";
+import { createKeyedLimiter, createRateLimiter } from "#shared/rate-limit/index.ts";
+import { createTelegram, type Fetch, GROUP_RATE, TELEGRAM_RATE } from "#shared/telegram/index.ts";
 import { createFakeClock } from "#shared/time/index.ts";
 import { fakeMarket, fakeWidgetDal } from "./fixtures/fakes.ts";
 import { createRefreshWidgetsAction, EDIT_INTERVAL_MS, MIN_EDIT_GAP_MS } from "./refresh-widgets.action.ts";
@@ -50,7 +50,8 @@ test(`${WIDGETS} widgets stay within Telegram's limits`, async () => {
     return Response.json({ ok: true, result: true });
   };
   const limiter = createRateLimiter(TELEGRAM_RATE, clock);
-  const telegram = createTelegram({ token: "1:load", apiUrl: "https://api.test", testServer: false }, limiter, fetch);
+  const options = { token: "1:load", apiUrl: "https://api.test", testServer: false };
+  const telegram = createTelegram(options, limiter, createKeyedLimiter(GROUP_RATE, clock), fetch);
   const refresh = createRefreshWidgetsAction(
     dal,
     market,

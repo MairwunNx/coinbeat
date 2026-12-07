@@ -7,8 +7,8 @@
 // Telegram re-encodes a photo, so the avatar can't be compared: --avatar uploads docs/images/avatar.jpg as it is.
 import { join } from "node:path";
 import { parseConfig } from "#shared/config/index.ts";
-import { createRateLimiter } from "#shared/rate-limit/index.ts";
-import { createTelegram, TELEGRAM_RATE } from "#shared/telegram/index.ts";
+import { createKeyedLimiter, createRateLimiter } from "#shared/rate-limit/index.ts";
+import { createTelegram, GROUP_RATE, TELEGRAM_RATE } from "#shared/telegram/index.ts";
 import { systemClock } from "#shared/time/index.ts";
 import { desiredProfiles, diffProfile, type Profile } from "./lib/bot-profile.ts";
 
@@ -17,7 +17,8 @@ const flags = new Set(Bun.argv.slice(2));
 const dryRun = flags.has("--dry-run");
 
 const config = parseConfig(Bun.env, "dev");
-const telegram = createTelegram(config.telegram, createRateLimiter(TELEGRAM_RATE, systemClock), fetch);
+const limiter = createRateLimiter(TELEGRAM_RATE, systemClock);
+const telegram = createTelegram(config.telegram, limiter, createKeyedLimiter(GROUP_RATE, systemClock), fetch);
 
 // An omitted language_code is the default, the one for languages without their own profile.
 const scope = (lang: string) => (lang ? { language_code: lang } : {});

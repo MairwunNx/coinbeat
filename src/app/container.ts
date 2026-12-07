@@ -39,9 +39,9 @@ import type { Config } from "#shared/config/index.ts";
 import type { Database } from "#shared/db/index.ts";
 import type { Log } from "#shared/log/index.ts";
 import { createBinance, createCbr, createCoinGecko, createOkx } from "#shared/providers/index.ts";
-import { createRateLimiter } from "#shared/rate-limit/index.ts";
+import { createKeyedLimiter, createRateLimiter } from "#shared/rate-limit/index.ts";
 import { openWebSocket } from "#shared/socket/index.ts";
-import { createTelegram, TELEGRAM_RATE } from "#shared/telegram/index.ts";
+import { createTelegram, GROUP_RATE, TELEGRAM_RATE } from "#shared/telegram/index.ts";
 import { systemClock } from "#shared/time/index.ts";
 import { createRunCallback, createRunCommand, createRunMessage } from "./commands.ts";
 import { createPolling } from "./polling.ts";
@@ -59,6 +59,7 @@ const provideBelow = (config: Config, log: Log, db: Database) =>
     .provideValue("telegramOptions", config.telegram)
     .provideValue("rate", TELEGRAM_RATE)
     .provideFactory("limiter", createRateLimiter)
+    .provideFactory("groupLimiter", () => createKeyedLimiter(GROUP_RATE, systemClock))
     .provideFactory("telegram", createTelegram)
     .provideFactory("binance", createBinance)
     .provideFactory("okx", createOkx)
