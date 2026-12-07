@@ -5,7 +5,8 @@ import { createTickerStream } from "./ticker-stream.ts";
 import type { Exchange, Resolution } from "./types.ts";
 
 const REST = "https://www.okx.com/api/v5";
-const STREAM = "wss://ws.okx.com:8443/ws/v5/public";
+// Port 8443 is being retired: OKX asks clients to move to 443.
+const STREAM = "wss://ws.okx.com/ws/v5/public";
 // OKX gives at most 300 candles a request.
 const MAX_CANDLES = 300;
 
