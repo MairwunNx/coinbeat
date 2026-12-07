@@ -70,7 +70,14 @@ bun run preview # write dist/preview.html: the widget in seven made-up chats, #t
 bun run market  # live prices of the catalog in USD, RUB, and BTC from the real exchanges, a manual check
 bun run send-widget <chat id> <language> <quote> <coin…>  # send a widget the way /new will, a manual check
 bun run bot-profile --dry-run  # list where the bot's name, descriptions, and commands differ from the catalogs, drop --dry-run to publish them, add --avatar to upload docs/images/avatar.jpg
+bun run hero        # record docs/images/hero.gif: three live widgets tick, switch tabs, and follow a finger
+bun run screenshots # write docs/images/widget-light.png and widget-dark.png
+bun run social      # write docs/social/coinbeat.png, the repository's social preview
 ```
+
+### Pictures and READMEs
+
+README.md and README.RU.md change together, in the same commit. The pictures in `docs/` come from the real widget: `scripts/lib/scene.ts` puts its builds into chat bubbles on one page (`scripts/preview/scene.ts` runs in the browser), `scripts/lib/live-market.ts` feeds them live prices and charts through the bot's own market, and `scripts/lib/chrome.ts` drives headless Chrome over the DevTools Protocol. They need Chrome (`CHROME` points elsewhere), ffmpeg for the GIF, and the network. CoinGecko's free tier takes about 30 requests a minute and answers 429 after a few runs in a row: wait a minute. Record the pictures again when the widget changes visibly. `hero` fails over 3 MB and `social` over 1 MB. The owner uploads `docs/social/coinbeat.png` by hand in Settings → General → Social preview: GitHub has no API for it.
 
 A local run needs `TELEGRAM_BOT_TOKEN` and a writable database: `DATABASE_URL=sqlite://data/coinbeat.db bun start` (`data/` is in `.gitignore`). `src/shared/config` lists every variable and checks them on start. `TELEGRAM_TEST_SERVER=true` with the test bot's token runs the bot in Telegram's test environment, where widgets also work in groups, inline mode, and forwards. Give it a database of its own (`sqlite://data/coinbeat-test.db`): widget ids of one environment mean nothing in the other.
 
