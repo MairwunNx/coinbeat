@@ -2,7 +2,7 @@ import type { Catalog } from "#shared/i18n/catalog-type.ts";
 
 export const zh: Catalog = {
   "profile.name": "Coinbeat",
-  "profile.short": "在聊天中以小组件实时显示加密货币行情和图表：BTC、ETH、TON 等，可选任意计价货币。",
+  "profile.short": "在聊天中以小组件实时显示加密货币行情和图表：BTC、ETH、GRAM（TON） 等，可选任意计价货币。",
   "profile.description":
     "Coinbeat 会向聊天发送一个实时小组件：价格、涨跌幅以及从 1 小时到 1 年的走势图，每隔几秒自动刷新。\n\n选择最多 4 种币和一种计价货币（美元、欧元、卢布，甚至比特币），然后点击 /new。",
   "command.new": "创建实时加密货币小组件",

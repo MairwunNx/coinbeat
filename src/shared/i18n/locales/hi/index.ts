@@ -2,7 +2,7 @@ import type { Catalog } from "#shared/i18n/catalog-type.ts";
 
 export const hi: Catalog = {
   "profile.name": "Coinbeat",
-  "profile.short": "चैट में ही लाइव विजेट के रूप में क्रिप्टो रेट और चार्ट: BTC, ETH, TON और भी, आपकी चुनी हुई मुद्रा में।",
+  "profile.short": "चैट में ही लाइव विजेट के रूप में क्रिप्टो रेट और चार्ट: BTC, ETH, GRAM (TON) और भी, आपकी चुनी हुई मुद्रा में।",
   "profile.description":
     "Coinbeat आपके चैट में एक लाइव विजेट भेजता है: कीमत, उसका बदलाव और 1 घंटे से 1 साल तक का चार्ट, जो हर कुछ सेकंड में अपडेट होता है।\n\n4 तक कॉइन और एक मुद्रा चुनें (डॉलर, यूरो, रूबल या बिटकॉइन भी), फिर /new दबाएँ।",
   "command.new": "लाइव क्रिप्टो विजेट बनाएँ",

@@ -3,7 +3,7 @@ import type { Catalog } from "#shared/i18n/catalog-type.ts";
 export const pl: Catalog = {
   "profile.name": "Coinbeat",
   "profile.short":
-    "Kursy kryptowalut i wykresy na żywo jako widżet w czacie: BTC, ETH, TON i inne, w wybranej przez ciebie walucie.",
+    "Kursy kryptowalut i wykresy na żywo jako widżet w czacie: BTC, ETH, GRAM (TON) i inne, w wybranej przez ciebie walucie.",
   "profile.description":
     "Coinbeat wysyła do czatu widżet na żywo: cenę, jej zmianę i wykres od 1 godziny do 1 roku, odświeżany co kilka sekund.\n\nWybierz do 4 monet i walutę – dolara, euro, rubla, a nawet bitcoina – i stuknij /new.",
   "command.new": "Utwórz widżet kryptowalut na żywo",

@@ -3,7 +3,7 @@ import type { Catalog } from "#shared/i18n/catalog-type.ts";
 export const uz: Catalog = {
   "profile.name": "Coinbeat",
   "profile.short":
-    "Kripto kurslari va grafiklar chatda jonli vidjet ko‘rinishida: BTC, ETH, TON va boshqalar, siz tanlagan valyutada.",
+    "Kripto kurslari va grafiklar chatda jonli vidjet sifatida: BTC, ETH, GRAM (TON) va boshqalar, siz tanlagan valyutada.",
   "profile.description":
     "Coinbeat chatga jonli vidjet yuboradi: narx, uning o‘zgarishi va 1 soatdan 1 yilgacha grafik, har bir necha soniyada yangilanadi.\n\n4 tagacha tanga va valyutani tanlang (dollar, yevro, rubl yoki hatto bitkoin), so‘ng /new ni bosing.",
   "command.new": "Jonli kripto vidjet yaratish",

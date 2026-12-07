@@ -4,7 +4,7 @@ export const en = {
   // description of 120, a description of 512, and a command's description of 256.
   "profile.name": "Coinbeat",
   "profile.short":
-    "Live crypto rates and charts as a widget right in your chat: BTC, ETH, TON, and more, in the currency you pick.",
+    "Live crypto rates and charts as a widget right in your chat: BTC, ETH, GRAM (TON), and more, in the currency you pick.",
   "profile.description":
     "Coinbeat sends a live widget into your chat: the price, its change, and a chart from 1 hour to 1 year, refreshed every few seconds.\n\nPick up to 4 coins and a currency – dollars, euros, rubles, or even bitcoin – and tap /new.",
   "command.new": "Create a live crypto widget",

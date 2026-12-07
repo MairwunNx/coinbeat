@@ -3,7 +3,7 @@ import type { Catalog } from "#shared/i18n/catalog-type.ts";
 export const id: Catalog = {
   "profile.name": "Coinbeat",
   "profile.short":
-    "Kurs kripto dan grafik langsung sebagai widget di obrolanmu: BTC, ETH, TON, dan lainnya, dalam mata uang pilihanmu.",
+    "Kurs kripto dan grafik langsung berupa widget di obrolanmu: BTC, ETH, GRAM (TON) dan lainnya, dalam mata uang pilihanmu.",
   "profile.description":
     "Coinbeat mengirim widget langsung ke obrolanmu: harga, perubahannya, dan grafik dari 1 jam hingga 1 tahun, diperbarui setiap beberapa detik.\n\nPilih hingga 4 koin dan satu mata uang (dolar, euro, rubel, bahkan bitcoin), lalu ketuk /new.",
   "command.new": "Buat widget kripto langsung",

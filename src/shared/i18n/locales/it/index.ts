@@ -3,7 +3,7 @@ import type { Catalog } from "#shared/i18n/catalog-type.ts";
 export const it: Catalog = {
   "profile.name": "Coinbeat",
   "profile.short":
-    "Quotazioni cripto e grafici in tempo reale, come widget nella tua chat: BTC, ETH, TON e altre, nella valuta che scegli.",
+    "Quotazioni cripto e grafici live, come widget nella tua chat: BTC, ETH, GRAM (TON) e altre, nella valuta che scegli.",
   "profile.description":
     "Coinbeat invia nella chat un widget dal vivo: il prezzo, la sua variazione e un grafico da 1 ora a 1 anno, aggiornato ogni pochi secondi.\n\nScegli fino a 4 monete e una valuta (dollaro, euro, rublo o persino bitcoin) e tocca /new.",
   "command.new": "Crea un widget cripto dal vivo",

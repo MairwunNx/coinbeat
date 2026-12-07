@@ -3,7 +3,7 @@ import type { Catalog } from "#shared/i18n/catalog-type.ts";
 export const fr: Catalog = {
   "profile.name": "Coinbeat",
   "profile.short":
-    "Cours des cryptos et graphiques en direct, en widget dans votre chat : BTC, ETH, TON et plus, dans votre devise.",
+    "Cours des cryptos et graphiques en direct, en widget dans votre chat : BTC, ETH, GRAM (TON) et plus, dans votre devise.",
   "profile.description":
     "Coinbeat envoie dans votre chat un widget en direct : le cours, sa variation et un graphique de 1 heure à 1 an, mis à jour toutes les quelques secondes.\n\nChoisissez jusqu’à 4 cryptos et une devise (dollar, euro, rouble ou même bitcoin), puis appuyez sur /new.",
   "command.new": "Créer un widget crypto en direct",

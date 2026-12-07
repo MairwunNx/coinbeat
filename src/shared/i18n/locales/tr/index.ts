@@ -3,7 +3,7 @@ import type { Catalog } from "#shared/i18n/catalog-type.ts";
 export const tr: Catalog = {
   "profile.name": "Coinbeat",
   "profile.short":
-    "Canlı kripto kurları ve grafikler, sohbetinde bir widget olarak: BTC, ETH, TON ve fazlası, seçtiğin para biriminde.",
+    "Canlı kripto kurları ve grafikler, sohbetinde widget olarak: BTC, ETH, GRAM (TON) ve fazlası, seçtiğin para biriminde.",
   "profile.description":
     "Coinbeat sohbetine canlı bir widget gönderir: fiyat, değişimi ve 1 saatten 1 yıla kadar bir grafik, birkaç saniyede bir güncellenir.\n\nEn fazla 4 coin ve bir para birimi seç (dolar, euro, ruble, hatta bitcoin), sonra /new komutuna dokun.",
   "command.new": "Canlı kripto widget'ı oluştur",
