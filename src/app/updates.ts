@@ -7,6 +7,7 @@ import { type Update, updateType } from "#shared/telegram/index.ts";
 export const createHandleUpdate = (answerWidgetQuery: AnswerWidgetQuery, log: Log) => (update: Update) => {
   const query = update.widget_query ?? update.shared_widget_query;
   if (query) {
+    log.debug("widget_query", { widget: query.widget_id, id: update.update_id });
     answerWidgetQuery(query).catch((error: unknown) => {
       log.warn("widget_query.unanswered", { widget: query.widget_id, error: describeError(error) });
     });
