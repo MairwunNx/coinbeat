@@ -45,7 +45,7 @@ background:radial-gradient(120% 120% at 0% 0%,#1c2a3f 0%,#0a121e 65%)}
 .chips span{padding:8px 16px;border-radius:999px;background:rgb(255 255 255/9%);color:#d6e4f2;font-size:20px}`,
   html: `<div class="brand"><img src="data:image/jpeg;base64,${avatar}" alt=""><h1>Coinbeat</h1>
 <p>Live crypto rates and charts as a widget right in Telegram chats</p>
-<div class="chips"><span>@CoinbeatBot</span><span>1H – 1Y</span><span>17 languages</span></div></div>`,
+<div class="chips"><span>@CoinbeatBot</span></div></div>`,
 };
 
 const market = await openLiveMarket();
