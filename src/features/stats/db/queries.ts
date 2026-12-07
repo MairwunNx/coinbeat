@@ -6,8 +6,9 @@ const DAY_MS = 86_400_000;
 export type Numbers = Readonly<Record<string, number>>;
 export type StatsData = {
   readonly users: Numbers; // total, day, week, fresh, blocked, banned
-  readonly widgets: number;
+  readonly widgets: Numbers; // active (sent within 30 days, so still edited), total
   readonly sends: Numbers; // total, day, week
+  readonly errors: number; // ever: daily counts stay forever
   readonly coins: readonly (readonly [string, number])[];
   readonly quotes: readonly (readonly [string, number])[];
   readonly daily: readonly { day: string; kind: string; subject: string; count: number }[];
@@ -35,7 +36,9 @@ export const createStatsQueries = (db: Database) => {
         SUM(CASE WHEN blocked_at IS NOT NULL THEN 1 ELSE 0 END) AS blocked,
         SUM(CASE WHEN banned_at IS NOT NULL THEN 1 ELSE 0 END) AS banned
       FROM users`;
-    const [widgets] = await sql`SELECT COUNT(*) AS n FROM widgets WHERE last_sent_at >= ${month}`;
+    const [widgets] = await sql`
+      SELECT COUNT(*) AS total, SUM(CASE WHEN last_sent_at >= ${month} THEN 1 ELSE 0 END) AS active FROM widgets`;
+    const [errors] = await sql`SELECT SUM(count) AS n FROM daily_stats WHERE kind = 'error'`;
     const [sends] = await sql`
       SELECT COUNT(*) AS total,
         SUM(CASE WHEN sent_at >= ${day} THEN 1 ELSE 0 END) AS day,
@@ -54,8 +57,9 @@ export const createStatsQueries = (db: Database) => {
       SELECT day, kind, subject, count FROM daily_stats WHERE day >= ${dayOf(week)} AND kind IN ('command', 'error')`;
     return {
       users: numbers(users),
-      widgets: Number(widgets?.n ?? 0),
+      widgets: numbers(widgets),
       sends: numbers(sends),
+      errors: Number(errors?.n ?? 0),
       coins: top(coins, limit),
       quotes: top(quotes, limit),
       daily: daily.map((row) => ({ ...row, count: Number(row.count) })),

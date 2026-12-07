@@ -21,7 +21,7 @@ export const en = {
   "moderation.banned": "User <code>{id}</code> is banned",
   "moderation.unbanned": "User <code>{id}</code> is unbanned",
   "stats.text":
-    "📊 <b>Coinbeat</b> {version}\n\n👥 Users: {users} · active today {usersDay} · this week {usersWeek} · new today {usersNew}\n🚫 Blocked the bot: {blocked} · banned: {banned}\n🧩 Active widgets: {widgets}\n📤 Sends: today {sendsDay} · this week {sendsWeek} · in all {sends}\n⚠️ Errors: today {errorsDay} · this week {errorsWeek}\n🪙 Top coins: {coins}\n💱 Top currencies: {quotes}\n⌨️ Commands this week: {commands}",
+    "📊 <b>Coinbeat</b> {version}\n\n👥 Users: {users} · active today {usersDay} · this week {usersWeek} · new today {usersNew}\n🚫 Blocked the bot: {blocked} · banned: {banned}\n🧩 Widgets: updating {widgets} · in all {widgetsTotal}\n📤 Sends: today {sendsDay} · this week {sendsWeek} · in all {sends}\n⚠️ Errors: today {errorsDay} · this week {errorsWeek} · in all {errors}\n🪙 Top coins: {coins}\n💱 Top currencies: {quotes}\n⌨️ Commands this week: {commands}",
   "stats.none": "none",
   "new.badToken": "I don't understand “{token}”: a coin is letters and digits, like <code>btc</code>.",
   "new.notCurrency": "“{token}”: a widget quotes in {currencies}.",

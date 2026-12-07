@@ -50,8 +50,9 @@ describe.each(TEST_DATABASES)("/stats on %s", (_, url) => {
     await fill();
     expect(await createStatsQueries(db)(NOW)).toEqual({
       users: { total: 3, day: 2, week: 3, fresh: 1, blocked: 1, banned: 1 },
-      widgets: 1,
+      widgets: { active: 1, total: 2 },
       sends: { total: 3, day: 1, week: 2 },
+      errors: 12,
       coins: [
         ["BTC", 2],
         ["ETH", 2],
@@ -70,7 +71,8 @@ describe.each(TEST_DATABASES)("/stats on %s", (_, url) => {
     expect(calls).toHaveLength(1);
     const text = String(calls[0]?.params["text"]);
     expect(text).toContain("👥 Пользователи: 3 · сегодня активны 2 · за неделю 3 · новых сегодня 1");
-    expect(text).toContain("⚠️ Ошибки: сегодня 1 · за неделю 3");
+    expect(text).toContain("🧩 Виджеты: обновляются 1 · всего 2");
+    expect(text).toContain("⚠️ Ошибки: сегодня 1 · за неделю 3 · всего 12");
     expect(text).toContain("🪙 Топ монет: BTC 2, ETH 2");
     expect(text).toContain("⌨️ Команды за неделю: /start 5, /help 1");
   });
@@ -88,6 +90,9 @@ describe.each(TEST_DATABASES)("/stats on %s", (_, url) => {
       chatId: ADMIN,
       lang: "en",
     });
-    expect(String(calls[0]?.params["text"])).toContain("🪙 Top coins: none");
+    const text = String(calls[0]?.params["text"]);
+    expect(text).toContain("🧩 Widgets: updating 0 · in all 0");
+    expect(text).toContain("⚠️ Errors: today 0 · this week 0 · in all 0");
+    expect(text).toContain("🪙 Top coins: none");
   });
 });

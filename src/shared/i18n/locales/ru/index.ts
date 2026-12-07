@@ -22,7 +22,7 @@ export const ru: Catalog = {
   "moderation.banned": "Пользователь <code>{id}</code> заблокирован",
   "moderation.unbanned": "Пользователь <code>{id}</code> разблокирован",
   "stats.text":
-    "📊 <b>Coinbeat</b> {version}\n\n👥 Пользователи: {users} · сегодня активны {usersDay} · за неделю {usersWeek} · новых сегодня {usersNew}\n🚫 Заблокировали бота: {blocked} · забанены: {banned}\n🧩 Активные виджеты: {widgets}\n📤 Отправки: сегодня {sendsDay} · за неделю {sendsWeek} · всего {sends}\n⚠️ Ошибки: сегодня {errorsDay} · за неделю {errorsWeek}\n🪙 Топ монет: {coins}\n💱 Топ валют: {quotes}\n⌨️ Команды за неделю: {commands}",
+    "📊 <b>Coinbeat</b> {version}\n\n👥 Пользователи: {users} · сегодня активны {usersDay} · за неделю {usersWeek} · новых сегодня {usersNew}\n🚫 Заблокировали бота: {blocked} · забанены: {banned}\n🧩 Виджеты: обновляются {widgets} · всего {widgetsTotal}\n📤 Отправки: сегодня {sendsDay} · за неделю {sendsWeek} · всего {sends}\n⚠️ Ошибки: сегодня {errorsDay} · за неделю {errorsWeek} · всего {errors}\n🪙 Топ монет: {coins}\n💱 Топ валют: {quotes}\n⌨️ Команды за неделю: {commands}",
   "stats.none": "нет",
   "new.badToken": "Не понимаю «{token}»: монета — это латинские буквы и цифры, например <code>btc</code>.",
   "new.notCurrency": "«{token}»: виджет показывает цены в {currencies}.",
