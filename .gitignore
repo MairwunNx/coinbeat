@@ -1,0 +1,15 @@
+node_modules/
+dist/
+coverage/
+*.log
+.DS_Store
+.env
+.env.*
+.claude/scheduled_tasks.lock
+
+# Local SQLite database of a development run
+data/
+
+# Development notes that stay on the developer's machine
+TASK.md
+spikes/
