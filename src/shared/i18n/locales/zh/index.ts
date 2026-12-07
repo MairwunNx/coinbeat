@@ -1,0 +1,63 @@
+import type { Catalog } from "#shared/i18n/catalog-type.ts";
+
+export const zh: Catalog = {
+  "profile.name": "Coinbeat",
+  "profile.short": "在聊天中以小组件实时显示加密货币行情和图表：BTC、ETH、TON 等，可选任意计价货币。",
+  "profile.description":
+    "Coinbeat 会向聊天发送一个实时小组件：价格、涨跌幅以及从 1 小时到 1 年的走势图，每隔几秒自动刷新。\n\n选择最多 4 种币和一种计价货币（美元、欧元、卢布，甚至比特币），然后点击 /new。",
+  "command.new": "创建实时加密货币小组件",
+  "command.language": "切换机器人和小组件的语言",
+  "command.help": "如何使用 Coinbeat",
+  "command.about": "关于项目和作者",
+  "access.banned": "你已被限制使用 Coinbeat",
+  "error.generic": "出了点问题，请一分钟后再试",
+  "count.coins": { other: "{count} 种币" },
+  "language.label": "🇨🇳 中文",
+  "language.choose": "选择机器人和新小组件的语言。已发送的小组件保留原来的语言。",
+  "language.chosen": "Coinbeat 现在说中文了。新的小组件使用中文，已发送的保留原来的语言。",
+  "language.adminsOnly": "只有群管理员才能更改群语言",
+  "language.resend": "🔁 重新发送小组件",
+  "start.text":
+    "💓 <b>Coinbeat</b> 会向聊天发送一个实时加密货币小组件：价格、涨跌幅、从 1 小时到 1 年的走势图、市值和成交额，每隔几秒自动刷新。\n\n点击按钮或发送 /new，选择最多 4 种币和一种计价货币，小组件就到了。",
+  "start.button": "➕ 创建小组件",
+  "help.text":
+    "<b>如何使用 Coinbeat</b>\n\n/new 会打开向导：选择最多 4 种币，再选计价货币，小组件就到了。\n\n快捷写法无需向导：\n• <code>/new btc</code> —— 以你的货币显示比特币\n• <code>/new btc eth eur</code> —— 先写币，再写货币：USD、EUR、RUB 等\n• <code>/new eth/btc</code> —— 以 BTC、ETH 或 USDT 计价：只有加斜杠它们才算计价货币\n• <code>/new btc:rub eth:rub</code> —— 交易对，所有币用同一种货币\n\n在小组件中点击币种即可切换，点击 1小时 到 1年 的周期即可加载图表。手指在图表上滑动，可以查看任意时刻的价格。\n\n/language 可更改机器人和新小组件的语言。",
+  "about.text":
+    "💓 <b>Coinbeat</b> {version} 是 MairwunNx（Pavel Erokhin）开发的开源机器人。\n\n价格和图表来自 Binance 和 OKX，市值和成交额来自 CoinGecko，汇率来自 Binance 和俄罗斯央行。\n\n源代码：https://github.com/MairwunNx/coinbeat",
+  "moderation.banUsage": "发送 <code>/ban 用户ID 原因</code>，原因可省略",
+  "moderation.unbanUsage": "发送 <code>/unban 用户ID</code>",
+  "moderation.banned": "用户 <code>{id}</code> 已被封禁",
+  "moderation.unbanned": "用户 <code>{id}</code> 已解封",
+  "stats.text":
+    "📊 <b>Coinbeat</b> {version}\n\n👥 用户：{users} · 今日活跃 {usersDay} · 本周 {usersWeek} · 今日新增 {usersNew}\n🚫 屏蔽机器人：{blocked} · 已封禁：{banned}\n🧩 小组件：更新中 {widgets} · 总计 {widgetsTotal}\n📤 发送：今日 {sendsDay} · 本周 {sendsWeek} · 总计 {sends}\n⚠️ 错误：今日 {errorsDay} · 本周 {errorsWeek} · 总计 {errors}\n🪙 热门币种：{coins}\n💱 热门货币：{quotes}\n⌨️ 本周命令：{commands}",
+  "stats.none": "无",
+  "new.badToken": "看不懂“{token}”：币种代码由字母和数字组成，例如 <code>btc</code>。",
+  "new.notCurrency": "“{token}”：小组件只能以 {currencies} 计价。",
+  "new.mixedQuotes": "一个小组件里的所有币都用同一种货币计价，而你写了 {quotes}。",
+  "new.tooMany": "一个小组件最多显示 4 种币。",
+  "new.noCoins": "除了货币，请至少写一种币。",
+  "new.noData": "Binance 和 OKX 都没有 {symbol} 的交易。",
+  "new.usage":
+    "例如：\n<code>/new btc</code> —— 以你的货币显示比特币\n<code>/new btc eth eur</code> —— 以欧元显示比特币和以太坊\n<code>/new eth/btc</code> —— 以比特币显示以太坊\n只发 /new 会打开向导。",
+  "wizard.coins":
+    "<b>显示什么？</b>点选最多 4 种币，或发送代码，例如 <code>pepe</code>。小组件按你选择的顺序显示。\n\n{chosen}",
+  "wizard.none": "还没有选币",
+  "wizard.next": "下一步 · {count}/{max}",
+  "wizard.quote": "<b>用哪种货币计价？</b>\n\n{coins}",
+  "wizard.back": "← 返回",
+  "wizard.send": "✅ 发送",
+  "wizard.empty": "请至少选择一种币",
+  "wizard.expired": "向导已过期，请发送 /new",
+  "wizard.sent": "✅ {coins}，以 {quote} 计价",
+  "widget.low": "最低",
+  "widget.high": "最高",
+  "widget.marketCap": "市值",
+  "widget.volume": "24h成交额",
+  "widget.loading": "数聪中|叫醒矿工|捕捉K线|问问巨鲸",
+  "widget.noData": "暂无数据",
+  "widget.period.h": "1小时",
+  "widget.period.d": "24小时",
+  "widget.period.w": "7天",
+  "widget.period.m": "30天",
+  "widget.period.y": "1年",
+};

@@ -1,0 +1,63 @@
+import type { Catalog } from "#shared/i18n/catalog-type.ts";
+
+export const hi: Catalog = {
+  "profile.name": "Coinbeat",
+  "profile.short": "चैट में ही लाइव विजेट के रूप में क्रिप्टो रेट और चार्ट: BTC, ETH, TON और भी, आपकी चुनी हुई मुद्रा में।",
+  "profile.description":
+    "Coinbeat आपके चैट में एक लाइव विजेट भेजता है: कीमत, उसका बदलाव और 1 घंटे से 1 साल तक का चार्ट, जो हर कुछ सेकंड में अपडेट होता है।\n\n4 तक कॉइन और एक मुद्रा चुनें (डॉलर, यूरो, रूबल या बिटकॉइन भी), फिर /new दबाएँ।",
+  "command.new": "लाइव क्रिप्टो विजेट बनाएँ",
+  "command.language": "बॉट और विजेट की भाषा बदलें",
+  "command.help": "Coinbeat कैसे इस्तेमाल करें",
+  "command.about": "प्रोजेक्ट और लेखक के बारे में",
+  "access.banned": "Coinbeat तक आपकी पहुँच सीमित कर दी गई है",
+  "error.generic": "कुछ गड़बड़ हो गई। एक मिनट बाद फिर कोशिश करें",
+  "count.coins": { one: "{count} कॉइन", other: "{count} कॉइन" },
+  "language.label": "🇮🇳 हिन्दी",
+  "language.choose": "बॉट और नए विजेट की भाषा चुनें। जो विजेट आप भेज चुके हैं, उनकी भाषा वही रहेगी।",
+  "language.chosen": "Coinbeat अब हिन्दी बोलता है। नए विजेट हिन्दी में आएँगे, भेजे जा चुके विजेट अपनी भाषा में रहेंगे।",
+  "language.adminsOnly": "चैट की भाषा सिर्फ़ उसके एडमिन बदल सकते हैं",
+  "language.resend": "🔁 विजेट फिर से भेजें",
+  "start.text":
+    "💓 <b>Coinbeat</b> चैट में एक लाइव क्रिप्टो विजेट भेजता है: कीमत, बदलाव, एक घंटे से एक साल तक का चार्ट, मार्केट कैप और वॉल्यूम। विजेट हर कुछ सेकंड में खुद अपडेट होता है।\n\nबटन दबाएँ या /new भेजें, चार तक कॉइन और एक मुद्रा चुनें – विजेट आ जाएगा।",
+  "start.button": "➕ विजेट बनाएँ",
+  "help.text":
+    "<b>Coinbeat कैसे इस्तेमाल करें</b>\n\n/new एक विज़ार्ड खोलता है: चार तक कॉइन चुनें, फिर मुद्रा – विजेट आ जाएगा।\n\nझटपट तरीके विज़ार्ड को छोड़ देते हैं:\n• <code>/new btc</code> – आपकी मुद्रा में Bitcoin\n• <code>/new btc eth eur</code> – पहले कॉइन, फिर मुद्रा: INR, USD, EUR और दूसरी\n• <code>/new eth/btc</code> – BTC, ETH या USDT में कोई कॉइन: इन्हें मुद्रा सिर्फ़ स्लैश बनाता है\n• <code>/new btc:rub eth:rub</code> – जोड़े, सबके लिए एक मुद्रा\n\nविजेट में किसी कॉइन पर टैप करके उस पर जाएँ, और 1H से 1Y तक किसी अवधि पर टैप करके उसका चार्ट लोड करें। किसी भी पल की कीमत देखने के लिए चार्ट पर उंगली फिराएँ।\n\n/language बॉट और नए विजेट की भाषा बदलता है।",
+  "about.text":
+    "💓 <b>Coinbeat</b> {version} – MairwunNx (Pavel Erokhin) का ओपन-सोर्स बॉट।\n\nकीमतें और चार्ट Binance और OKX से आते हैं, मार्केट कैप और वॉल्यूम CoinGecko से, विनिमय दरें Binance और बैंक ऑफ़ रशिया से।\n\nसोर्स कोड: https://github.com/MairwunNx/coinbeat",
+  "moderation.banUsage": "<code>/ban user_id कारण</code> भेजें, कारण देना ज़रूरी नहीं",
+  "moderation.unbanUsage": "<code>/unban user_id</code> भेजें",
+  "moderation.banned": "यूज़र <code>{id}</code> पर बैन लग गया",
+  "moderation.unbanned": "यूज़र <code>{id}</code> से बैन हट गया",
+  "stats.text":
+    "📊 <b>Coinbeat</b> {version}\n\n👥 यूज़र: {users} · आज सक्रिय {usersDay} · इस हफ़्ते {usersWeek} · आज नए {usersNew}\n🚫 बॉट ब्लॉक किया: {blocked} · बैन: {banned}\n🧩 विजेट: अपडेट हो रहे {widgets} · कुल {widgetsTotal}\n📤 भेजे गए: आज {sendsDay} · इस हफ़्ते {sendsWeek} · कुल {sends}\n⚠️ त्रुटियाँ: आज {errorsDay} · इस हफ़्ते {errorsWeek} · कुल {errors}\n🪙 टॉप कॉइन: {coins}\n💱 टॉप मुद्राएँ: {quotes}\n⌨️ इस हफ़्ते के कमांड: {commands}",
+  "stats.none": "कोई नहीं",
+  "new.badToken": "“{token}” समझ नहीं आया: कॉइन में अक्षर और अंक होते हैं, जैसे <code>btc</code>।",
+  "new.notCurrency": "“{token}”: विजेट कीमतें {currencies} में दिखाता है।",
+  "new.mixedQuotes": "विजेट सभी कॉइन एक ही मुद्रा में दिखाता है, और आपने {quotes} लिखा।",
+  "new.tooMany": "एक विजेट में ज़्यादा से ज़्यादा चार कॉइन आते हैं।",
+  "new.noCoins": "मुद्रा के अलावा कम से कम एक कॉइन लिखें।",
+  "new.noData": "{symbol} का कारोबार न Binance पर होता है, न OKX पर।",
+  "new.usage":
+    "उदाहरण:\n<code>/new btc</code> – आपकी मुद्रा में Bitcoin\n<code>/new btc eth eur</code> – यूरो में Bitcoin और Ether\n<code>/new eth/btc</code> – बिटकॉइन में Ether\nसिर्फ़ /new विज़ार्ड खोलता है।",
+  "wizard.coins":
+    "<b>क्या दिखाना है?</b> चार तक कॉइन पर टैप करें या कोई टिकर भेजें, जैसे <code>pepe</code>। विजेट उन्हें उसी क्रम में दिखाएगा जिसमें आपने चुना।\n\n{chosen}",
+  "wizard.none": "अभी कोई कॉइन नहीं",
+  "wizard.next": "आगे · {count}/{max}",
+  "wizard.quote": "<b>किस मुद्रा में?</b>\n\n{coins}",
+  "wizard.back": "← वापस",
+  "wizard.send": "✅ भेजें",
+  "wizard.empty": "कम से कम एक कॉइन चुनें",
+  "wizard.expired": "यह विज़ार्ड पुराना हो गया, /new भेजें",
+  "wizard.sent": "✅ {coins}, {quote} में",
+  "widget.low": "निम्न",
+  "widget.high": "उच्च",
+  "widget.marketCap": "मार्केट कैप",
+  "widget.volume": "वॉल्यूम 24H",
+  "widget.loading": "सैट्स गिन रहे|माइनर जगा रहे|कैंडल गिन रहे|व्हेल से पूछ रहे",
+  "widget.noData": "डेटा नहीं",
+  "widget.period.h": "1H",
+  "widget.period.d": "24H",
+  "widget.period.w": "7D",
+  "widget.period.m": "30D",
+  "widget.period.y": "1Y",
+};

@@ -26,7 +26,7 @@ describe("plurals", () => {
 
 describe("fallbacks", () => {
   test("a language without a catalog speaks English", () => {
-    expect(createTranslator("de")("access.banned")).toBe(CATALOGS["en"]?.["access.banned"] as string);
+    expect(createTranslator("nl")("access.banned")).toBe(CATALOGS["en"]?.["access.banned"] as string);
   });
 
   test("a missing key falls back to English and says so", () => {

@@ -3,7 +3,8 @@ import type { ChatDal } from "#entities/chat/index.ts";
 import type { Events } from "#entities/event/index.ts";
 import type { Users } from "#entities/user/index.ts";
 import type { WidgetDal } from "#entities/widget/index.ts";
-import type { ChatMemberStatus } from "#shared/telegram/index.ts";
+import { LANGS } from "#shared/i18n/index.ts";
+import type { ChatMemberStatus, InlineKeyboardMarkup } from "#shared/telegram/index.ts";
 import { createFakeTelegram } from "#shared/telegram/index.ts";
 import { createChooseLanguageAction } from "./choose-language.action.ts";
 import { createShowLanguagesAction } from "./show-languages.action.ts";
@@ -21,20 +22,19 @@ const setup = (status: ChatMemberStatus = "member", hasWidget = false) => {
 
 const tap = { callbackId: "q", userId: 7, chatId: 7, chatType: "private", messageId: 5, lang: "en" } as const;
 
-test("/language shows a button per language, the current one checked", async () => {
+test("/language shows a button per language, three in a row, the current one checked", async () => {
   const { telegram, calls } = createFakeTelegram();
   await createShowLanguagesAction(telegram)({ chatId: 7, lang: "ru" });
-  expect(calls[0]?.params).toMatchObject({
-    text: "Выберите язык бота и новых виджетов. Уже отправленные виджеты сохранят свой.",
-    reply_markup: {
-      inline_keyboard: [
-        [
-          { text: "🇬🇧 English", callback_data: "lang:en" },
-          { text: "✓ 🇷🇺 Русский", callback_data: "lang:ru" },
-        ],
-      ],
-    },
-  });
+  const params = calls[0]?.params as { text: string; reply_markup: InlineKeyboardMarkup };
+  const rows = params.reply_markup.inline_keyboard;
+  expect(params.text).toBe("Выберите язык бота и новых виджетов. Уже отправленные виджеты сохранят свой.");
+  expect(rows.map((row) => row.length)).toEqual([3, 3, 3, 3, 3, 2]);
+  expect(rows[0]).toEqual([
+    { text: "🇬🇧 English", callback_data: "lang:en" },
+    { text: "✓ 🇷🇺 Русский", callback_data: "lang:ru" },
+    { text: "🇺🇦 Українська", callback_data: "lang:uk" },
+  ]);
+  expect(rows.flat().map(({ callback_data }) => callback_data?.slice("lang:".length))).toEqual([...LANGS]);
 });
 
 test("a tap in a private chat sets the user's language and answers in it", async () => {
