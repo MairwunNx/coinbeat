@@ -1,4 +1,24 @@
-/* Only the fa and ar builds carry this: labels read right to left, the chart and the numbers left to right. */
+/* Only the fa and ar builds carry this: labels read right to left, the chart and the numbers left to right. Telegram's
+   web view takes dir for text but not for layout, so the rows turn around by hand inside a left-to-right box, the same
+   in Telegram and in a browser. */
+.tb,
+.hd,
+.px,
+.ft {
+  direction: ltr;
+  flex-direction: row-reverse;
+}
+.hd > div,
+.ft > span {
+  direction: rtl;
+}
+.ft {
+  display: flex;
+  flex-wrap: wrap;
+}
+.ft > span {
+  width: calc(50% - 6px);
+}
 .ch,
 .big,
 .pl,
