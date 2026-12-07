@@ -2,6 +2,8 @@ import { createTranslator, LANGS } from "#shared/i18n/index.ts";
 import type { InlineKeyboardButton, InlineKeyboardMarkup } from "#shared/telegram/index.ts";
 
 export const LANGUAGE_CALLBACK = "lang:";
+// The button under “Coinbeat speaks English now”: the new-widget feature sends the chat's last widget again.
+export const RESEND_WIDGET_CALLBACK = "resend";
 const PER_ROW = 3;
 
 // Every language Coinbeat speaks, named in itself, three in a row. The current one carries a check mark.

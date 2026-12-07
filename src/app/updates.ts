@@ -14,7 +14,7 @@ import {
   type User,
   updateType,
 } from "#shared/telegram/index.ts";
-import type { RunCallback, RunCommand } from "./commands.ts";
+import type { RunCallback, RunMessage } from "./commands.ts";
 
 // The user behind an update, when it has one.
 const userOf = (update: Update): User | undefined =>
@@ -24,7 +24,7 @@ const userOf = (update: Update): User | undefined =>
 // updates after it: its answer may wait for the market, while the next update shouldn't.
 export const createHandleUpdate = (
   answerWidgetQuery: AnswerWidgetQuery,
-  runCommand: RunCommand,
+  runMessage: RunMessage,
   runCallback: RunCallback,
   trackMembership: TrackMembership,
   users: Users,
@@ -62,14 +62,9 @@ export const createHandleUpdate = (
     const { message, callback_query: callback } = update;
     if (message?.from && !message.from.is_bot) {
       users.seen(message.from);
-      const command = parseCommand(message.text, await botName());
-      if (command)
-        await runCommand({
-          command,
-          from: message.from,
-          chat: message.chat,
-          lang: await langOf(message.from, message.chat),
-        });
+      const { from, chat, text } = message;
+      const command = parseCommand(text, await botName());
+      await runMessage({ command, text, from, chat, lang: await langOf(from, chat) });
     } else if (callback) {
       users.seen(callback.from);
       // A tap on an inline message has no chat: the user is the one to answer.
@@ -96,7 +91,7 @@ export const createHandleUpdate = (
 };
 createHandleUpdate.inject = [
   "answerWidgetQueryAction",
-  "runCommand",
+  "runMessage",
   "runCallback",
   "trackMembershipAction",
   "users",

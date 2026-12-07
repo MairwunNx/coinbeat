@@ -8,11 +8,12 @@ export const en = {
   "language.choose": "Choose the language of the bot and of new widgets. Widgets you already sent keep theirs.",
   "language.chosen": "Coinbeat speaks English now. New widgets come in English, the ones you sent keep their language.",
   "language.adminsOnly": "Only the chat's admins can change its language",
+  "language.resend": "🔁 Send the widget again",
   "start.text":
     "💓 <b>Coinbeat</b> sends a live crypto widget into the chat: price, change, a chart from an hour to a year, market cap, and volume. It updates itself every few seconds.\n\nTap the button or send /new, pick up to four coins and a currency, and the widget arrives.",
   "start.button": "➕ Create a widget",
   "help.text":
-    "<b>How to use Coinbeat</b>\n\n/new opens a wizard: pick up to four coins, then a currency, and the widget arrives.\n\nQuick forms skip the wizard:\n• <code>/new btc eth rub</code> – coins, then the currency\n• <code>/new btc/rub</code> or <code>/new btc:rub eth:rub</code> – pairs in one currency\n\nIn the widget, tap a coin to switch to it and a period from 1H to 1Y to load its chart. Drag a finger along the chart to see the price at any moment.\n\n/language changes the language of the bot and of new widgets.",
+    "<b>How to use Coinbeat</b>\n\n/new opens a wizard: pick up to four coins, then a currency, and the widget arrives.\n\nQuick forms skip the wizard:\n• <code>/new btc</code> – Bitcoin in your currency\n• <code>/new btc eth eur</code> – coins, then a currency: USD, EUR, RUB, and others\n• <code>/new eth/btc</code> – a coin in BTC, ETH, or USDT: only a slash makes them the currency\n• <code>/new btc:rub eth:rub</code> – pairs, one currency for all\n\nIn the widget, tap a coin to switch to it and a period from 1H to 1Y to load its chart. Drag a finger along the chart to see the price at any moment.\n\n/language changes the language of the bot and of new widgets.",
   "about.text":
     "💓 <b>Coinbeat</b> {version} is an open-source bot by MairwunNx (Pavel Erokhin).\n\nPrices and charts come from Binance and OKX, market cap and volume from CoinGecko, exchange rates from Binance and the Bank of Russia.\n\nSource code: https://github.com/MairwunNx/coinbeat",
   "moderation.banUsage": "Send <code>/ban user_id reason</code>, the reason is optional",
@@ -22,6 +23,24 @@ export const en = {
   "stats.text":
     "📊 <b>Coinbeat</b> {version}\n\n👥 Users: {users} · active today {usersDay} · this week {usersWeek} · new today {usersNew}\n🚫 Blocked the bot: {blocked} · banned: {banned}\n🧩 Active widgets: {widgets}\n📤 Sends: today {sendsDay} · this week {sendsWeek} · in all {sends}\n⚠️ Errors: today {errorsDay} · this week {errorsWeek}\n🪙 Top coins: {coins}\n💱 Top currencies: {quotes}\n⌨️ Commands this week: {commands}",
   "stats.none": "none",
+  "new.badToken": "I don't understand “{token}”: a coin is letters and digits, like <code>btc</code>.",
+  "new.notCurrency": "“{token}”: a widget quotes in {currencies}.",
+  "new.mixedQuotes": "A widget shows every coin in one currency, and you named {quotes}.",
+  "new.tooMany": "A widget holds at most four coins.",
+  "new.noCoins": "Name at least one coin besides the currency.",
+  "new.noData": "Neither Binance nor OKX trades {symbol}.",
+  "new.usage":
+    "For example:\n<code>/new btc</code> – Bitcoin in your currency\n<code>/new btc eth eur</code> – Bitcoin and Ether in euros\n<code>/new eth/btc</code> – Ether in bitcoins\n/new alone opens the wizard.",
+  "wizard.coins":
+    "<b>What to show?</b> Tap up to four coins or send a ticker, like <code>pepe</code>. The widget shows them in the order you pick.\n\n{chosen}",
+  "wizard.none": "No coins yet",
+  "wizard.next": "Next · {count}/{max}",
+  "wizard.quote": "<b>In which currency?</b>\n\n{coins}",
+  "wizard.back": "← Back",
+  "wizard.send": "✅ Send",
+  "wizard.empty": "Pick at least one coin",
+  "wizard.expired": "This wizard has expired, send /new",
+  "wizard.sent": "✅ {coins} in {quote}",
   "widget.low": "Low",
   "widget.high": "High",
   "widget.marketCap": "Market cap",

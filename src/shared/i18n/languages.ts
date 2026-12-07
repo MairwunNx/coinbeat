@@ -21,4 +21,8 @@ export const LANGUAGES = [
 
 export type Language = (typeof LANGUAGES)[number];
 
+// A bot language as a widget language: every language the bot speaks has a widget build.
+export const toLanguage = (lang: string): Language =>
+  (LANGUAGES as readonly string[]).includes(lang) ? (lang as Language) : "en";
+
 export const isRtl = (lang: string): boolean => lang === "fa" || lang === "ar";

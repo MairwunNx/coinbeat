@@ -20,7 +20,17 @@ import {
   createTrackMembershipAction,
   createUnbanUserAction,
 } from "#features/moderation/index.ts";
-import { createSendWidgetAction, type WidgetBuilds } from "#features/new-widget/index.ts";
+import {
+  createDeliverWidgetAction,
+  createNewWidgetAction,
+  createResendWidgetAction,
+  createSendWidgetAction,
+  createStartWizardAction,
+  createTapWizardAction,
+  createTypeTickerAction,
+  createWizards,
+  type WidgetBuilds,
+} from "#features/new-widget/index.ts";
 import { createGreetAction } from "#features/start/index.ts";
 import { createShowStatsAction, createStatsQueries } from "#features/stats/index.ts";
 import { createAnswerWidgetQueryAction } from "#features/widget-query/index.ts";
@@ -33,17 +43,14 @@ import { createRateLimiter } from "#shared/rate-limit/index.ts";
 import { openWebSocket } from "#shared/socket/index.ts";
 import { createTelegram, TELEGRAM_RATE } from "#shared/telegram/index.ts";
 import { systemClock } from "#shared/time/index.ts";
-import { createRunCallback, createRunCommand } from "./commands.ts";
+import { createRunCallback, createRunCommand, createRunMessage } from "./commands.ts";
 import { createPolling } from "./polling.ts";
 import { createHandleUpdate } from "./updates.ts";
 
-// Shared first, then entities, then features: the order the layers depend on each other. The widget builds are
-// made once on start (see buildWidgets).
-export const createContainer = (config: Config, log: Log, db: Database, widgetBuilds: WidgetBuilds) =>
+// Shared first, then entities, then features: the order the layers depend on each other.
+const provideBelow = (config: Config, log: Log, db: Database) =>
   createInjector()
     .provideValue("config", config)
-    .provideValue("version", config.version)
-    .provideValue("adminIds", config.adminIds)
     .provideValue("log", log)
     .provideValue("db", db)
     .provideValue("clock", systemClock)
@@ -51,7 +58,6 @@ export const createContainer = (config: Config, log: Log, db: Database, widgetBu
     .provideValue("openSocket", openWebSocket)
     .provideValue("telegramOptions", config.telegram)
     .provideValue("rate", TELEGRAM_RATE)
-    .provideValue("widgetBuilds", widgetBuilds)
     .provideFactory("limiter", createRateLimiter)
     .provideFactory("telegram", createTelegram)
     .provideFactory("binance", createBinance)
@@ -70,8 +76,35 @@ export const createContainer = (config: Config, log: Log, db: Database, widgetBu
     .provideFactory("users", createUsers)
     .provideFactory("chatDal", createChatDal)
     .provideFactory("eventDal", createEventDal)
-    .provideFactory("events", createEvents)
+    .provideFactory("events", createEvents);
+
+// typed-inject's types give out past about fifty tokens in one chain, so the features start a fresh injector from
+// the values of the layers below that they use. The widget builds are made once on start (see buildWidgets).
+export const createContainer = (config: Config, log: Log, db: Database, widgetBuilds: WidgetBuilds) => {
+  const below = provideBelow(config, log, db);
+  return createInjector()
+    .provideValue("version", config.version)
+    .provideValue("adminIds", config.adminIds)
+    .provideValue("log", log)
+    .provideValue("db", db)
+    .provideValue("clock", below.resolve("clock"))
+    .provideValue("widgetBuilds", widgetBuilds)
+    .provideValue("telegram", below.resolve("telegram"))
+    .provideValue("binance", below.resolve("binance"))
+    .provideValue("okx", below.resolve("okx"))
+    .provideValue("market", below.resolve("market"))
+    .provideValue("widgetDal", below.resolve("widgetDal"))
+    .provideValue("users", below.resolve("users"))
+    .provideValue("chatDal", below.resolve("chatDal"))
+    .provideValue("events", below.resolve("events"))
     .provideFactory("sendWidgetAction", createSendWidgetAction)
+    .provideFactory("deliverWidgetAction", createDeliverWidgetAction)
+    .provideFactory("newWidgetWizards", createWizards)
+    .provideFactory("startWizardAction", createStartWizardAction)
+    .provideFactory("newWidgetAction", createNewWidgetAction)
+    .provideFactory("tapWizardAction", createTapWizardAction)
+    .provideFactory("typeTickerAction", createTypeTickerAction)
+    .provideFactory("resendWidgetAction", createResendWidgetAction)
     .provideFactory("refreshWidgetsAction", createRefreshWidgetsAction)
     .provideFactory("answerWidgetQueryAction", createAnswerWidgetQueryAction)
     .provideFactory("greetAction", createGreetAction)
@@ -86,7 +119,9 @@ export const createContainer = (config: Config, log: Log, db: Database, widgetBu
     .provideFactory("refuseBannedAction", createRefuseBannedAction)
     .provideFactory("trackMembershipAction", createTrackMembershipAction)
     .provideFactory("runCommand", createRunCommand)
+    .provideFactory("runMessage", createRunMessage)
     .provideFactory("runCallback", createRunCallback)
     .provideFactory("handleUpdate", createHandleUpdate)
     .provideFactory("polling", createPolling);
+};
 export type Container = ReturnType<typeof createContainer>;

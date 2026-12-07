@@ -20,6 +20,8 @@ Coinbeat (@CoinbeatBot) sends a live widget into a Telegram chat: price, change,
   ```
 
   Don't copy the `(deps: Deps) => …` shape from the FAA README: typed-inject passes arguments by position, so it fails typecheck and crashes at runtime. No service classes with state where a function will do, no global singletons.
+
+  typed-inject's types give out past about 55 tokens in one chain (“Type instantiation is excessively deep”). `app/container.ts` builds shared and entities in one injector and starts the features in a fresh one from the values they use: a feature that needs another value from below adds a `provideValue` line there.
 - **Simplest code.** No abstractions “for later”. Explicit beats magic.
 - **Small files:** aim for about 120 lines, never more than 200 (i18n catalogs and fixtures excepted). `scripts/check-file-size.ts` fails CI otherwise.
 - **Biome** is the only linter and formatter. No ESLint, no Prettier.
