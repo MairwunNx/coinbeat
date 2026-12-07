@@ -18,3 +18,11 @@ export type WidgetSend = {
   readonly sentBy: number | undefined;
   readonly at: number;
 };
+
+// One message sent through inline mode. Telegram names it only when it carries a keyboard.
+export type InlineSend = {
+  readonly widgetId: string;
+  readonly inlineMessageId: string | undefined;
+  readonly sentBy: number;
+  readonly at: number;
+};

@@ -1,6 +1,6 @@
 import type { Database } from "#shared/db/index.ts";
 import type { Language } from "#shared/i18n/index.ts";
-import type { SharedWidget, WidgetSend } from "./types.ts";
+import type { InlineSend, SharedWidget, WidgetSend } from "./types.ts";
 
 export type WidgetDal = ReturnType<typeof createWidgetDal>;
 
@@ -64,6 +64,18 @@ export const createWidgetDal = (db: Database) => {
           sent_at: at,
         };
         await tx`INSERT INTO widget_messages ${tx(message)}`;
+        await tx`UPDATE widgets SET sends = sends + 1, last_sent_at = ${at} WHERE id = ${widgetId}`;
+      }),
+    // A send through inline mode: it counts and keeps the widget refreshed like any other.
+    recordInlineSend: ({ widgetId, inlineMessageId, sentBy, at }: InlineSend) =>
+      sql.begin(async (tx) => {
+        const message = {
+          inline_message_id: inlineMessageId ?? null,
+          widget_id: widgetId,
+          sent_by: sentBy,
+          sent_at: at,
+        };
+        await tx`INSERT INTO widget_inline_messages ${tx(message)}`;
         await tx`UPDATE widgets SET sends = sends + 1, last_sent_at = ${at} WHERE id = ${widgetId}`;
       }),
     markEdited: async (ids: readonly string[], at: number) => {

@@ -2,7 +2,17 @@ import { describe, expect, test } from "bun:test";
 import { migrate, openTestDatabase, TEST_DATABASES } from "#shared/db/index.ts";
 import { MIGRATIONS } from "./index.ts";
 
-const TABLES = ["users", "chats", "widgets", "widget_messages", "events", "daily_stats", "candles", "fx_rates"];
+const TABLES = [
+  "users",
+  "chats",
+  "widgets",
+  "widget_messages",
+  "widget_inline_messages",
+  "events",
+  "daily_stats",
+  "candles",
+  "fx_rates",
+];
 
 describe.each(TEST_DATABASES)("schema on %s", (_, url) => {
   test("every migration applies, and a second run applies nothing", async () => {
@@ -25,6 +35,8 @@ describe.each(TEST_DATABASES)("schema on %s", (_, url) => {
       await sql`INSERT INTO widgets (id, config_hash, coins, quote, lang, created_at)
         VALUES (${"7770011223344556677"}, ${"h1"}, ${"BTC,ETH"}, ${"RUB"}, ${"ru"}, ${1})`;
       await sql`INSERT INTO widget_messages (chat_id, message_id, widget_id, sent_at) VALUES (${1}, ${2}, ${"7770011223344556677"}, ${3})`;
+      await sql`INSERT INTO widget_inline_messages (inline_message_id, widget_id, sent_by, sent_at)
+        VALUES (${"AgAAAPxTAgBl4aJW"}, ${"7770011223344556677"}, ${1}, ${3})`;
       await sql`INSERT INTO events (at, kind, user_id, data) VALUES (${1}, ${"command"}, ${1}, ${'{"name":"new"}'})`;
       await sql`INSERT INTO events (at, kind) VALUES (${2}, ${"error"})`;
       await sql`INSERT INTO daily_stats (day, kind, subject, count) VALUES (${"2026-12-07"}, ${"coin"}, ${"BTC"}, ${5})`;

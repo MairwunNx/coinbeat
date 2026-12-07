@@ -40,6 +40,21 @@ describe.each(TEST_DATABASES)("%s", (_, url) => {
     expect(await dal.sentSince(5000)).toEqual([]);
   });
 
+  test("an inline send counts and makes the widget recent, with or without its message id", async () => {
+    const dal = createWidgetDal(db);
+    await dal.create(BTC_RUB, "h1", 7, 1000);
+    await dal.recordInlineSend({ widgetId: "w1", inlineMessageId: "AgAAAPxT", sentBy: 7, at: 2000 });
+    await dal.recordInlineSend({ widgetId: "w1", inlineMessageId: undefined, sentBy: 8, at: 3000 });
+    expect(await counts("w1")).toMatchObject({ sends: 2, sentAt: 3000 });
+    const rows = await db.sql`SELECT inline_message_id, sent_by FROM widget_inline_messages ORDER BY sent_at`;
+    expect(
+      rows.map((row: { inline_message_id: unknown; sent_by: unknown }) => [row.inline_message_id, Number(row.sent_by)]),
+    ).toEqual([
+      ["AgAAAPxT", 7],
+      [null, 8],
+    ]);
+  });
+
   test("finds the widget a chat saw last", async () => {
     const dal = createWidgetDal(db);
     await dal.create(BTC_RUB, "h1", 7, 1000);
