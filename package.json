@@ -17,7 +17,8 @@
     "fix": "biome check --write .",
     "typecheck": "tsc -p . && tsc -p tsconfig.client.json",
     "widgets": "bun scripts/build-widgets.ts",
-    "preview": "bun scripts/preview.ts"
+    "preview": "bun scripts/preview.ts",
+    "market": "bun scripts/market.ts"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
