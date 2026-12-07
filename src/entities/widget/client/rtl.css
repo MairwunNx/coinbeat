@@ -1,0 +1,13 @@
+/* Only the fa and ar builds carry this: labels read right to left, the chart and the numbers left to right. */
+.ch,
+.big,
+.pl,
+.sb,
+.ft b {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+.sb,
+.ft b {
+  text-align: right;
+}
