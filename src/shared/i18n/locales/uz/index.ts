@@ -43,6 +43,8 @@ export const uz: Catalog = {
   "new.tooMany": "Vidjetga koʻpi bilan toʻrtta tanga sigʻadi.",
   "new.noCoins": "Valyutadan tashqari kamida bitta tanga koʻrsating.",
   "new.noData": "{symbol} na Binance’da, na OKX’da savdoda yoʻq.",
+  "new.notAllowed":
+    "Telegram hali botlar uchun vidjetlarni ochmadi: hozircha ular faqat Telegram’ning test serverida ishlaydi. Telegram ularni yoqqanidan keyin qayta urinib koʻring.",
   "new.usage":
     "Masalan:\n<code>/new btc</code> — sizning valyutangizda bitkoin\n<code>/new btc eth eur</code> — yevroda bitkoin va efir\n<code>/new eth/btc</code> — bitkoinda efir\nShunchaki /new yordamchini ochadi.",
   "wizard.coins":

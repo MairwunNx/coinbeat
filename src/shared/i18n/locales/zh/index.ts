@@ -37,6 +37,8 @@ export const zh: Catalog = {
   "new.tooMany": "一个小组件最多显示 4 种币。",
   "new.noCoins": "除了货币，请至少写一种币。",
   "new.noData": "Binance 和 OKX 都没有 {symbol} 的交易。",
+  "new.notAllowed":
+    "Telegram 尚未向机器人开放小组件：目前它们只能在 Telegram 的测试服务器上使用。等 Telegram 开放后请再试一次。",
   "new.usage":
     "例如：\n<code>/new btc</code> —— 以你的货币显示比特币\n<code>/new btc eth eur</code> —— 以欧元显示比特币和以太坊\n<code>/new eth/btc</code> —— 以比特币显示以太坊\n只发 /new 会打开向导。",
   "wizard.coins":

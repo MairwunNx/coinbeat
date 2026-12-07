@@ -44,6 +44,8 @@ export const uk: Catalog = {
   "new.tooMany": "У віджеті вміщується не більше чотирьох монет.",
   "new.noCoins": "Вкажіть хоча б одну монету, крім валюти.",
   "new.noData": "{symbol} не торгується ні на Binance, ні на OKX.",
+  "new.notAllowed":
+    "Telegram ще не відкрив віджети для ботів: поки вони працюють лише на тестовому сервері Telegram. Спробуйте знову, коли Telegram їх увімкне.",
   "new.usage":
     "Наприклад:\n<code>/new btc</code> — біткоїн у вашій валюті\n<code>/new btc eth eur</code> — біткоїн та ефір у євро\n<code>/new eth/btc</code> — ефір у біткоїнах\nПросто /new відкриває майстер.",
   "wizard.coins":

@@ -39,6 +39,8 @@ export const id: Catalog = {
   "new.tooMany": "Satu widget memuat paling banyak empat koin.",
   "new.noCoins": "Sebutkan setidaknya satu koin selain mata uang.",
   "new.noData": "{symbol} tidak diperdagangkan di Binance maupun OKX.",
+  "new.notAllowed":
+    "Telegram belum membuka widget untuk bot: untuk sekarang widget hanya berjalan di server uji Telegram. Coba lagi setelah Telegram mengaktifkannya.",
   "new.usage":
     "Contoh:\n<code>/new btc</code> – Bitcoin dalam mata uangmu\n<code>/new btc eth eur</code> – Bitcoin dan Ether dalam euro\n<code>/new eth/btc</code> – Ether dalam bitcoin\n/new saja membuka panduan.",
   "wizard.coins":

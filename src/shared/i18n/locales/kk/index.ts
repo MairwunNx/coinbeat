@@ -41,6 +41,8 @@ export const kk: Catalog = {
   "new.tooMany": "Виджетке ең көбі төрт монета сыяды.",
   "new.noCoins": "Валютадан бөлек кемінде бір монета көрсетіңіз.",
   "new.noData": "{symbol} Binance-те де, OKX-те де саудаланбайды.",
+  "new.notAllowed":
+    "Telegram боттар үшін виджеттерді әлі ашқан жоқ: әзірге олар тек Telegram-ның тест серверінде жұмыс істейді. Telegram оларды қосқанда қайталап көріңіз.",
   "new.usage":
     "Мысалы:\n<code>/new btc</code> — сіздің валютаңыздағы биткоин\n<code>/new btc eth eur</code> — еуродағы биткоин мен эфир\n<code>/new eth/btc</code> — биткоиндегі эфир\nЖай /new шеберді ашады.",
   "wizard.coins":

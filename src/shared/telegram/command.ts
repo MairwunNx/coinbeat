@@ -16,6 +16,10 @@ export const parseCommand = (text: string | undefined, botUsername: string): Com
 export const isBlockedByUser = (error: unknown): boolean =>
   error instanceof TelegramError && error.code === 403 && error.description.includes("bot was blocked by the user");
 
+// Telegram hasn't opened widgets to this bot's environment: production answers so while only the test server has them.
+export const isWidgetNotAllowed = (error: unknown): boolean =>
+  error instanceof TelegramError && error.description.includes("INPUT_MEDIA_WIDGET_NOT_ALLOWED");
+
 // Text for parse_mode HTML: user-given parts go through this.
 export const escapeHtml = (text: string): string =>
   text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");

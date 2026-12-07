@@ -37,6 +37,8 @@ export const hi: Catalog = {
   "new.tooMany": "एक विजेट में ज़्यादा से ज़्यादा चार कॉइन आते हैं।",
   "new.noCoins": "मुद्रा के अलावा कम से कम एक कॉइन लिखें।",
   "new.noData": "{symbol} का कारोबार न Binance पर होता है, न OKX पर।",
+  "new.notAllowed":
+    "Telegram ने अभी बॉट्स के लिए विजेट नहीं खोले हैं: फ़िलहाल वे सिर्फ़ Telegram के टेस्ट सर्वर पर चलते हैं। Telegram के इन्हें चालू करने पर फिर से कोशिश करें।",
   "new.usage":
     "उदाहरण:\n<code>/new btc</code> – आपकी मुद्रा में Bitcoin\n<code>/new btc eth eur</code> – यूरो में Bitcoin और Ether\n<code>/new eth/btc</code> – बिटकॉइन में Ether\nसिर्फ़ /new विज़ार्ड खोलता है।",
   "wizard.coins":

@@ -39,6 +39,8 @@ export const de: Catalog = {
   "new.tooMany": "Ein Widget fasst höchstens vier Coins.",
   "new.noCoins": "Nenne außer der Währung mindestens einen Coin.",
   "new.noData": "Weder Binance noch OKX handelt {symbol}.",
+  "new.notAllowed":
+    "Telegram hat Widgets für Bots noch nicht freigeschaltet: Bisher laufen sie nur auf dem Testserver von Telegram. Versuch es noch mal, sobald Telegram sie einschaltet.",
   "new.usage":
     "Zum Beispiel:\n<code>/new btc</code> – Bitcoin in deiner Währung\n<code>/new btc eth eur</code> – Bitcoin und Ether in Euro\n<code>/new eth/btc</code> – Ether in Bitcoin\nNur /new öffnet den Assistenten.",
   "wizard.coins":

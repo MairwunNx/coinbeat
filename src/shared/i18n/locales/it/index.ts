@@ -39,6 +39,8 @@ export const it: Catalog = {
   "new.tooMany": "Un widget contiene al massimo quattro monete.",
   "new.noCoins": "Indica almeno una moneta oltre alla valuta.",
   "new.noData": "Né Binance né OKX negoziano {symbol}.",
+  "new.notAllowed":
+    "Telegram non ha ancora aperto i widget ai bot: per ora funzionano solo sul server di test di Telegram. Riprova quando Telegram li attiverà.",
   "new.usage":
     "Per esempio:\n<code>/new btc</code> – bitcoin nella tua valuta\n<code>/new btc eth eur</code> – bitcoin ed ether in euro\n<code>/new eth/btc</code> – ether in bitcoin\n/new da solo apre la procedura guidata.",
   "wizard.coins":

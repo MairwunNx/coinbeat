@@ -40,6 +40,8 @@ export const en = {
   "new.tooMany": "A widget holds at most four coins.",
   "new.noCoins": "Name at least one coin besides the currency.",
   "new.noData": "Neither Binance nor OKX trades {symbol}.",
+  "new.notAllowed":
+    "Telegram hasn't opened widgets to bots yet: for now they work only on Telegram's test server. Try again once Telegram turns them on.",
   "new.usage":
     "For example:\n<code>/new btc</code> – Bitcoin in your currency\n<code>/new btc eth eur</code> – Bitcoin and Ether in euros\n<code>/new eth/btc</code> – Ether in bitcoins\n/new alone opens the wizard.",
   "wizard.coins":

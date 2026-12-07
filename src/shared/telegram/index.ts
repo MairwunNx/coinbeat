@@ -1,5 +1,5 @@
 export { type CallOptions, createTelegram, type Fetch, TELEGRAM_RATE, type Telegram, TelegramError } from "./client.ts";
-export { type Command, escapeHtml, isBlockedByUser, parseCommand } from "./command.ts";
+export { type Command, escapeHtml, isBlockedByUser, isWidgetNotAllowed, parseCommand } from "./command.ts";
 export { type Call, createFakeTelegram } from "./fixtures/fake-telegram.ts";
 export type { BotCommand, Method, Methods, Params, Result, SendSharedWidget, SendWidget } from "./methods.ts";
 export {

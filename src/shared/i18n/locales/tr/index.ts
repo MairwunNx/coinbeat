@@ -39,6 +39,8 @@ export const tr: Catalog = {
   "new.tooMany": "Bir widget en fazla dört coin alır.",
   "new.noCoins": "Para birimi dışında en az bir coin yaz.",
   "new.noData": "{symbol} ne Binance'te ne de OKX'te işlem görüyor.",
+  "new.notAllowed":
+    "Telegram widget'ları botlara henüz açmadı: şimdilik yalnızca Telegram'ın test sunucusunda çalışıyorlar. Telegram onları açınca tekrar dene.",
   "new.usage":
     "Örneğin:\n<code>/new btc</code> – senin para biriminde Bitcoin\n<code>/new btc eth eur</code> – euro cinsinden Bitcoin ve Ether\n<code>/new eth/btc</code> – bitcoin cinsinden Ether\nYalnızca /new sihirbazı açar.",
   "wizard.coins":

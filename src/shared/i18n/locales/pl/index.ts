@@ -38,6 +38,8 @@ export const pl: Catalog = {
   "new.tooMany": "Widżet mieści najwyżej cztery monety.",
   "new.noCoins": "Podaj co najmniej jedną monetę oprócz waluty.",
   "new.noData": "Ani Binance, ani OKX nie handluje {symbol}.",
+  "new.notAllowed":
+    "Telegram nie udostępnił jeszcze widżetów botom: na razie działają tylko na serwerze testowym Telegrama. Spróbuj ponownie, gdy Telegram je włączy.",
   "new.usage":
     "Na przykład:\n<code>/new btc</code> – bitcoin w twojej walucie\n<code>/new btc eth eur</code> – bitcoin i ether w euro\n<code>/new eth/btc</code> – ether w bitcoinach\nSamo /new otwiera kreator.",
   "wizard.coins":

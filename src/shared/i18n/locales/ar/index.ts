@@ -45,6 +45,8 @@ export const ar: Catalog = {
   "new.tooMany": "تتسع الأداة لـ4 عملات على الأكثر.",
   "new.noCoins": "اذكر عملة واحدة على الأقل غير عملة التسعير.",
   "new.noData": "لا يتداول Binance ولا OKX العملة {symbol}.",
+  "new.notAllowed":
+    "لم يفتح Telegram الأدوات المصغّرة للبوتات بعد: حاليًا تعمل فقط على خادم Telegram التجريبي. حاول مرة أخرى عندما يفعّلها Telegram.",
   "new.usage":
     "مثلًا:\n<code>/new btc</code> – البيتكوين بعملتك\n<code>/new btc eth eur</code> – البيتكوين والإيثريوم باليورو\n<code>/new eth/btc</code> – الإيثريوم بالبيتكوين\n/new وحده يفتح المعالج.",
   "wizard.coins":

@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 import { TelegramError } from "./client.ts";
-import { escapeHtml, isBlockedByUser, parseCommand } from "./command.ts";
+import { escapeHtml, isBlockedByUser, isWidgetNotAllowed, parseCommand } from "./command.ts";
 
 test.each([
   ["/start", { name: "start", args: "" }],
@@ -24,6 +24,15 @@ test.each([
   [new Error("Forbidden: bot was blocked by the user"), false],
 ])("%p means the user blocked the bot: %p", (error, blocked) => {
   expect(isBlockedByUser(error)).toBe(blocked);
+});
+
+test.each([
+  [new TelegramError("sendWidget", 400, "Bad Request: INPUT_MEDIA_WIDGET_NOT_ALLOWED"), true],
+  [new TelegramError("sendSharedWidget", 400, "Bad Request: INPUT_MEDIA_WIDGET_NOT_ALLOWED"), true],
+  [new TelegramError("sendWidget", 400, "Bad Request: chat not found"), false],
+  [new Error("INPUT_MEDIA_WIDGET_NOT_ALLOWED"), false],
+])("%p means widgets are closed to the bot: %p", (error, closed) => {
+  expect(isWidgetNotAllowed(error)).toBe(closed);
 });
 
 test("escapes the characters HTML parse mode reads", () => {

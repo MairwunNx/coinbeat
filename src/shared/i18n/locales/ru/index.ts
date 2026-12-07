@@ -39,6 +39,8 @@ export const ru: Catalog = {
   "new.tooMany": "В виджете помещается не больше четырёх монет.",
   "new.noCoins": "Укажите хотя бы одну монету, кроме валюты.",
   "new.noData": "{symbol} не торгуется ни на Binance, ни на OKX.",
+  "new.notAllowed":
+    "Telegram пока не открыл виджеты для ботов: сейчас они работают только на тестовом сервере Telegram. Попробуйте снова, когда Telegram их включит.",
   "new.usage":
     "Например:\n<code>/new btc</code> — биткоин в вашей валюте\n<code>/new btc eth eur</code> — биткоин и эфир в евро\n<code>/new eth/btc</code> — эфир в биткоинах\nПросто /new открывает мастер.",
   "wizard.coins":
