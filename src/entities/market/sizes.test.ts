@@ -32,11 +32,17 @@ test("a coin's first ask waits for CoinGecko, the next ones don't ask again", as
   expect(requests).toEqual([["BTC"]]);
 });
 
-test("a new coin waits a minute for a request of its own, then every coin comes in one", async () => {
+test("coins asked about at once share a request", async () => {
+  const { sizes, requests } = setup();
+  await Promise.all([sizes("BTC"), sizes("ETH")]);
+  expect(requests).toEqual([["BTC", "ETH"]]);
+});
+
+test("a new coin waits ten seconds for a request, then every coin comes in one", async () => {
   const { sizes, requests, clock } = setup();
   await sizes("BTC");
   expect(await sizes("ETH")).toBeUndefined();
-  await clock.sleep(60_000);
+  await clock.sleep(10_000);
   expect(await sizes("ETH")).toEqual({ cap: 2, volume: 1 });
   expect(requests).toEqual([["BTC"], ["BTC", "ETH"]]);
 });

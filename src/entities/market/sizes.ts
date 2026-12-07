@@ -3,8 +3,10 @@ import type { CoinGecko, MarketSize } from "#shared/providers/index.ts";
 import type { Clock } from "#shared/time/index.ts";
 
 const REFRESH_MS = 300_000;
-// CoinGecko's free tier takes about 30 requests a minute: a new coin waits at least this long for its own request.
-const MIN_GAP_MS = 60_000;
+// CoinGecko's free tier takes about 30 requests a minute: a new coin waits at least this long for a request.
+const MIN_GAP_MS = 10_000;
+// Coins asked about within this window share one request.
+const BATCH_MS = 200;
 
 export type MarketSizes = (symbol: string) => Promise<MarketSize | undefined>;
 
@@ -18,11 +20,12 @@ export const createMarketSizes = (coinGecko: CoinGecko, clock: Clock, log: Log):
   let loading: Promise<void> | undefined;
 
   const refresh = () => {
-    const symbols = [...asked];
     fetchedAt = clock.now();
-    loading ??= coinGecko
-      .markets(symbols)
-      .then((fresh) => {
+    loading ??= clock
+      .sleep(BATCH_MS)
+      .then(async () => {
+        const symbols = [...asked];
+        const fresh = await coinGecko.markets(symbols);
         sizes = fresh;
         covered = new Set(symbols);
       })
