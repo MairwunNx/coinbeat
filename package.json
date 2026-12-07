@@ -21,6 +21,7 @@
     "market": "bun scripts/market.ts",
     "send-widget": "bun scripts/send-widget.ts",
     "bot-profile": "bun scripts/bot-profile.ts",
+    "hero": "bun scripts/record-hero.ts",
     "screenshots": "bun scripts/screenshots.ts"
   },
   "devDependencies": {
