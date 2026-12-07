@@ -1,0 +1,62 @@
+# Coinbeat: notes for AI agents
+
+Coinbeat (@CoinbeatBot) sends a live widget into a Telegram chat: price, change, a chart from an hour to a year, market cap, and volume. The widget updates itself every few seconds. README.md is the shop window, README.RU.md its Russian copy.
+
+## Talking to the owner
+
+- Reply in Russian and address the owner as «вы». Quotes «ёлочки», nested „лапки“, an em dash with spaces « — ».
+- Code, comments, identifiers, and commit messages are in English. Every string a user sees, in the bot and in the widget, goes through the i18n catalog (English is the source, 17 languages ship). A hard-coded user-facing string is a bug.
+- English prose uses curly quotes “ ” and an en dash with spaces ( – ), never an em dash. No semicolons between clauses.
+
+## Hard rules
+
+- **Stack:** Bun + TypeScript (strict), nothing else. Bun is pinned in `package.json` (`packageManager`) and in the Dockerfile, always the same version. No bot frameworks, no ORM: a thin typed Telegram client on `fetch` and the built-in `Bun.SQL`.
+- **Architecture:** Feature-Action Architecture, strictly. Read `Feature-Action-Architecture/AI.md` and `Feature-Action-Architecture/examples/ts-bun.md` (a git submodule, run `git submodule update --init` after cloning).
+- **DI:** typed-inject in a functional style. Factories take dependencies as **positional** parameters and declare their tokens:
+
+  ```ts
+  export const createSendWidgetAction = (widgetDal: WidgetDal, telegram: Telegram) => async (chatId: number) => { … };
+  createSendWidgetAction.inject = ["widgetDal", "telegram"] as const;
+  ```
+
+  Don't copy the `(deps: Deps) => …` shape from the FAA README: typed-inject passes arguments by position, so it fails typecheck and crashes at runtime. No service classes with state where a function will do, no global singletons.
+- **Simplest code.** No abstractions “for later”. Explicit beats magic.
+- **Small files:** aim for about 120 lines, never more than 200 (i18n catalogs and fixtures excepted). `scripts/check-file-size.ts` fails CI otherwise.
+- **Biome** is the only linter and formatter. No ESLint, no Prettier.
+- **Performance first:** one WebSocket to the exchange for every coin, prices in memory, a shared widget edited at most every 5 seconds and only when its data changed, period answers from a cache, statistics written in batches. The container lives in 256 MB.
+- **Unit tests** (`bun:test`) for logic: the widget codec, `/new` parsing, the default currency per language, formatting, i18n, series per period, the rate limiter, migrations. Skip the trivial. Use `test.each` tables wherever one behaviour meets many inputs. Tests never touch the network.
+- **Logs** are structured lines on stdout, without tokens, message texts, or personal data.
+- **Secrets** never get printed, logged, or committed. Name the key, never its value.
+
+## How it fits together
+
+One Bun package. `src/` follows FAA:
+
+| Layer | In Coinbeat |
+|---|---|
+| `app/` | Entry point (`main.ts`), DI container, updates by long polling or webhook, scheduler, `/health` and `/metrics` |
+| `features/` | One use case per bot command or update: `start`, `help`, `about`, `language`, `new-widget`, `widget-query`, `widget-refresh`, `moderation`, `stats` |
+| `entities/` | Domain logic two or more features reuse: `user`, `chat`, `widget` (the registry and `client/`, the widget's own code), `market` (prices, candles, series, the coin catalog), `fx`, `event` |
+| `shared/` | No Coinbeat domain: `config`, `db`, `telegram`, `i18n`, `log`, `codec` (`public_data`), `rate-limit`, `time` |
+
+Imports go only downward: app → features → entities → shared. Never feature → feature, never entity → entity. Imports keep the `.ts` extension. Another slice or layer comes through its `index.ts` by alias: `#shared/i18n/index.ts`, `#entities/widget/index.ts` (the `imports` map in `package.json`). Inside a slice use `./` or one `../`, never `../../`: Biome rejects it. No global barrels.
+
+The widget's code in `src/entities/widget/client/` runs in Telegram's web view, so `tsconfig.client.json` checks it with the DOM and `tsconfig.json` leaves it out.
+
+## Development
+
+```sh
+bun install
+bun run check   # biome check, tsc, file size limit
+bun test        # unit tests
+bun run fix     # biome check --write
+bun start       # run the bot
+```
+
+`TASK.md` and `spikes/` are local development notes: they're in `.gitignore` and never get committed.
+
+## Commits and releases
+
+- One short line in English in the imperative mood, no body, no trailers: `Add widget codec`, `Wire Binance stream`. One logical change per commit, and each commit builds and passes `bun run check` and `bun test`.
+- `CHANGELOG.md` holds a section per version, each point with an emoji and a bold first phrase about what the user gets. The release workflow takes the notes from it.
+- Secrets come from the owner's `infrastructure/secrets.toml` (section `[coinbeat]`). Before `gh secret set`, the first image in ghcr, a deploy, or a change in `infrastructure`, ask the owner.
