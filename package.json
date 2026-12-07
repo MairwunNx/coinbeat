@@ -20,7 +20,8 @@
     "preview": "bun scripts/preview.ts",
     "market": "bun scripts/market.ts",
     "send-widget": "bun scripts/send-widget.ts",
-    "bot-profile": "bun scripts/bot-profile.ts"
+    "bot-profile": "bun scripts/bot-profile.ts",
+    "screenshots": "bun scripts/screenshots.ts"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
