@@ -1,18 +1,107 @@
+import type { ChatDal } from "#entities/chat/index.ts";
+import type { Events } from "#entities/event/index.ts";
+import type { Users } from "#entities/user/index.ts";
+import type { TrackMembership } from "#features/moderation/index.ts";
 import type { AnswerWidgetQuery } from "#features/widget-query/index.ts";
+import { LANGS } from "#shared/i18n/index.ts";
 import { describeError, type Log } from "#shared/log/index.ts";
-import { type Update, updateType } from "#shared/telegram/index.ts";
+import {
+  type Chat,
+  isBlockedByUser,
+  parseCommand,
+  type Telegram,
+  type Update,
+  type User,
+  updateType,
+} from "#shared/telegram/index.ts";
+import type { RunCallback, RunCommand } from "./commands.ts";
 
-// Hands an update to its feature. A widget query doesn't hold the updates after it: its answer may wait for the
-// market, while the next update shouldn't.
-export const createHandleUpdate = (answerWidgetQuery: AnswerWidgetQuery, log: Log) => (update: Update) => {
-  const query = update.widget_query ?? update.shared_widget_query;
-  if (query) {
-    log.debug("widget_query", { widget: query.widget_id, id: update.update_id });
-    answerWidgetQuery(query).catch((error: unknown) => {
-      log.warn("widget_query.unanswered", { widget: query.widget_id, error: describeError(error) });
+// The user behind an update, when it has one.
+const userOf = (update: Update): User | undefined =>
+  (update.message ?? update.edited_message)?.from ?? update.callback_query?.from ?? update.my_chat_member?.from;
+
+// Hands an update to its feature. Every message and tap marks its user as seen. A widget query doesn't hold the
+// updates after it: its answer may wait for the market, while the next update shouldn't.
+export const createHandleUpdate = (
+  answerWidgetQuery: AnswerWidgetQuery,
+  runCommand: RunCommand,
+  runCallback: RunCallback,
+  trackMembership: TrackMembership,
+  users: Users,
+  chatDal: ChatDal,
+  events: Events,
+  telegram: Telegram,
+  log: Log,
+) => {
+  // The bot's username tells `/help@CoinbeatBot` from a command for another bot in a group.
+  let me: Promise<User> | undefined;
+  const botName = async () => {
+    me ??= telegram.call("getMe", {}).catch((error: unknown) => {
+      me = undefined;
+      throw error;
     });
-    return;
-  }
-  log.info("update", { type: updateType(update), id: update.update_id });
+    return (await me).username ?? "";
+  };
+  // A group speaks the language its admins chose, else the sender's.
+  const langOf = async (from: User, chat: Chat) => {
+    const chosen = chat.type === "private" ? undefined : (await chatDal.find(chat.id))?.lang;
+    return chosen && LANGS.includes(chosen) ? chosen : users.langOf(from);
+  };
+
+  const dispatch = async (update: Update) => {
+    const query = update.widget_query ?? update.shared_widget_query;
+    if (query) {
+      log.debug("widget_query", { widget: query.widget_id, id: update.update_id });
+      answerWidgetQuery(query).catch((error: unknown) => {
+        log.warn("widget_query.unanswered", { widget: query.widget_id, error: describeError(error) });
+      });
+      return;
+    }
+    log.debug("update", { type: updateType(update), id: update.update_id });
+    if (update.my_chat_member) return trackMembership(update.my_chat_member);
+    const { message, callback_query: callback } = update;
+    if (message?.from && !message.from.is_bot) {
+      users.seen(message.from);
+      const command = parseCommand(message.text, await botName());
+      if (command)
+        await runCommand({
+          command,
+          from: message.from,
+          chat: message.chat,
+          lang: await langOf(message.from, message.chat),
+        });
+    } else if (callback) {
+      users.seen(callback.from);
+      // A tap on an inline message has no chat: the user is the one to answer.
+      const chat = callback.message?.chat ?? { id: callback.from.id, type: "private" as const };
+      await runCallback({ callback, chat, lang: await langOf(callback.from, chat) });
+    }
+  };
+
+  return async (update: Update): Promise<void> => {
+    try {
+      await dispatch(update);
+    } catch (error) {
+      const user = userOf(update);
+      // The user blocked the bot after asking: nobody to answer, and nothing to send them from now on.
+      if (user && isBlockedByUser(error)) {
+        await users.setBlocked(user.id, true);
+        events.record({ kind: "blocked", userId: user.id });
+        return;
+      }
+      events.record({ kind: "error", subject: updateType(update) });
+      log.error("update.failed", { type: updateType(update), id: update.update_id, error: describeError(error) });
+    }
+  };
 };
-createHandleUpdate.inject = ["answerWidgetQueryAction", "log"] as const;
+createHandleUpdate.inject = [
+  "answerWidgetQueryAction",
+  "runCommand",
+  "runCallback",
+  "trackMembershipAction",
+  "users",
+  "chatDal",
+  "events",
+  "telegram",
+  "log",
+] as const;

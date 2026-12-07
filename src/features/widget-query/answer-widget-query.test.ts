@@ -1,5 +1,6 @@
 import { expect, test } from "bun:test";
 import type { Coin, Market } from "#entities/market/index.ts";
+import type { Users } from "#entities/user/index.ts";
 import type { SharedWidget, WidgetDal } from "#entities/widget/index.ts";
 import { decodePeriodAnswer, type Period } from "#shared/codec/index.ts";
 import { createLog } from "#shared/log/index.ts";
@@ -29,11 +30,19 @@ const setup = (series: (coin: Coin, quote: string, period: Period) => Promise<nu
   } as unknown as Telegram;
   const lines: string[] = [];
   const log = createLog("warn", (line) => lines.push(line));
-  return { answer: createAnswerWidgetQueryAction(widgetDal, market, telegram, log), answers, lookups, lines };
+  const users = { state: async (id: number) => ({ lang: null, banned: id === BANNED }) } as Users;
+  return { answer: createAnswerWidgetQueryAction(widgetDal, market, users, telegram, log), answers, lookups, lines };
 };
 
-const query = (data: string, widget_id: string | null = "w1", type = "data"): AnyWidgetQuery =>
-  ({ id: "q1", type: { type }, data, ...(widget_id && { widget_id }) }) as AnyWidgetQuery;
+const BANNED = 666;
+const query = (data: string, widget_id: string | null = "w1", type = "data", viewer = 7): AnyWidgetQuery =>
+  ({
+    id: "q1",
+    from: { id: viewer, is_bot: false, first_name: "A" },
+    type: { type },
+    data,
+    ...(widget_id && { widget_id }),
+  }) as AnyWidgetQuery;
 
 const asked: string[] = [];
 const series = async (coin: Coin, quote: string, period: Period) => {
@@ -58,6 +67,7 @@ test.each([
   ["an unknown widget", query("BTCw", "w9")],
   ["a widget that isn't shared", query("BTCw", null)],
   ["a wallet query", query("BTCw", "w1", "sign_data")],
+  ["a banned viewer", query("BTCw", "w1", "data", BANNED)],
 ])("answers %s with nothing", async (_, q) => {
   const { answer, answers } = setup(series);
   await answer(q);
