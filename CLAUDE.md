@@ -53,6 +53,15 @@ bun run fix     # biome check --write
 bun start       # run the bot
 ```
 
+A local run needs `TELEGRAM_BOT_TOKEN` and a writable database: `DATABASE_URL=sqlite://data/coinbeat.db bun start` (`data/` is in `.gitignore`). `src/shared/config` lists every variable and checks them on start.
+
+The database tests run on SQLite in memory. To run them on Postgres too, start one in Docker and point `TEST_POSTGRES_URL` at it:
+
+```sh
+docker run -d --rm --name coinbeat-pg -e POSTGRES_PASSWORD=postgres -p 5432:5432 postgres:18-alpine
+TEST_POSTGRES_URL=postgres://postgres:postgres@localhost:5432/postgres bun test
+```
+
 `TASK.md` and `spikes/` are local development notes: they're in `.gitignore` and never get committed.
 
 ## Commits and releases
