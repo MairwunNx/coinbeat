@@ -1,23 +1,34 @@
-import type { Binance, Cbr, CbrRates } from "#shared/providers/index.ts";
+import type { Binance, Cbr, CbrDay } from "#shared/providers/index.ts";
 import { addDays, type Clock, dayOf } from "#shared/time/index.ts";
-import { BINANCE_FIAT, CBR_FIAT, dollarIn } from "./currencies.ts";
+import { BINANCE_FIAT } from "./currencies.ts";
 import type { FxDal } from "./dal.ts";
 
-// The bank sets no rates on Sundays and holidays: a day takes the latest rates before it, at most ten days back.
+// The bank sets no rates on Sundays and holidays: a day takes the latest rate before it, at most ten days back.
 const LOOK_BACK_DAYS = 10;
-const PARALLEL = 4;
 
 type Row = { quote: string; day: string; rate: number };
 
-// Rates of past days: memory first, then the database, then Binance's daily candles or the Bank of Russia's
-// archive. What comes from the network goes to the database: a past day's rate never changes.
+// The latest value on or before each day. Both lists are sorted.
+const onOrBefore = (records: readonly CbrDay[], days: readonly string[]) => {
+  let next = 0;
+  let latest: CbrDay | undefined;
+  return days.map((day) => {
+    for (let record = records[next]; record && record.day <= day; record = records[++next]) latest = record;
+    return latest && latest.day >= addDays(day, -LOOK_BACK_DAYS) ? latest.rubles : undefined;
+  });
+};
+
+// Rates of past days: memory first, then the database, then Binance's daily candles or the Bank of Russia.
+// What comes from the network goes to the database: a past day's rate never changes. Calls for one currency take
+// turns, so a burst of charts asks the network once.
 export const createFxHistory = (
   dal: FxDal,
   binance: Pick<Binance, "candles">,
-  cbr: Pick<Cbr, "rates">,
+  cbr: Pick<Cbr, "history">,
   clock: Clock,
 ) => {
   const memory = new Map<string, number>();
+  const turns = new Map<string, Promise<unknown>>();
   const key = (quote: string, day: string) => `${quote} ${day}`;
   const remember = (rows: readonly Row[]) => {
     for (const { quote, day, rate } of rows) memory.set(key(quote, day), rate);
@@ -33,50 +44,45 @@ export const createFxHistory = (
       .filter((row) => row.day < today && Number.isFinite(row.rate));
   };
 
-  const fromCbr = async (days: readonly string[]): Promise<Row[]> => {
-    const archive = new Map<string, Promise<CbrRates | undefined>>();
-    const ratesOn = (day: string) => {
-      const rates = archive.get(day) ?? cbr.rates(day);
-      archive.set(day, rates);
-      return rates;
-    };
-    const latestOn = async (day: string) => {
-      for (let back = 0; back < LOOK_BACK_DAYS; back++) {
-        const rates = await ratesOn(addDays(day, -back));
-        if (rates) return rates;
-      }
-      return undefined;
-    };
-    const rows: Row[] = [];
-    const queue = [...days];
-    const work = async () => {
-      for (let day = queue.shift(); day; day = queue.shift()) {
-        const rates = await latestOn(day);
-        for (const quote of rates ? CBR_FIAT : []) {
-          const rate = dollarIn(rates?.rubles ?? {}, quote);
-          if (rate) rows.push({ quote, day, rate });
-        }
-      }
-    };
-    await Promise.all(Array.from({ length: PARALLEL }, work));
-    return rows;
+  // The bank quotes rubles: a dollar in hryvnias is the dollar's rubles over the hryvnia's.
+  const fromCbr = async (quote: string, days: readonly string[]): Promise<Row[]> => {
+    const from = addDays(days[0] ?? "", -LOOK_BACK_DAYS);
+    const to = days.at(-1) ?? "";
+    const [dollar, unit] = await Promise.all([
+      cbr.history("USD", from, to),
+      quote === "RUB" ? undefined : cbr.history(quote, from, to),
+    ]);
+    const dollars = onOrBefore(dollar, days);
+    const units = unit ? onOrBefore(unit, days) : days.map(() => 1);
+    return days.flatMap((day, index) => {
+      const [rubles, per] = [dollars[index], units[index]];
+      return rubles && per ? [{ quote, day, rate: rubles / per }] : [];
+    });
   };
 
-  // The rates of the given past days, sorted. A day nobody has a rate for stays out.
-  return async (quote: string, days: readonly string[]): Promise<Map<string, number>> => {
-    const sorted = [...new Set(days)].sort();
+  const load = async (quote: string, sorted: readonly string[]) => {
     const missing = () => sorted.filter((day) => !memory.has(key(quote, day)));
     const [first, last] = [sorted[0], sorted.at(-1)];
     if (first && last && missing().length > 0)
       remember((await dal.between(quote, first, last)).map((row) => ({ quote, ...row })));
     const absent = missing();
-    if (absent.length > 0) {
-      const rows = BINANCE_FIAT[quote as keyof typeof BINANCE_FIAT]
-        ? await fromBinance(quote, absent)
-        : await fromCbr(absent);
-      await dal.save(rows);
-      remember(rows);
-    }
+    if (absent.length === 0) return;
+    const rows = BINANCE_FIAT[quote as keyof typeof BINANCE_FIAT]
+      ? await fromBinance(quote, absent)
+      : await fromCbr(quote, absent);
+    await dal.save(rows);
+    remember(rows);
+  };
+
+  // The rates of the given past days. A day nobody has a rate for stays out.
+  return async (quote: string, days: readonly string[]): Promise<Map<string, number>> => {
+    const sorted = [...new Set(days)].sort();
+    const turn = (turns.get(quote) ?? Promise.resolve()).then(() => load(quote, sorted));
+    turns.set(
+      quote,
+      turn.catch(() => {}),
+    );
+    await turn;
     return new Map(
       sorted.flatMap((day) => {
         const rate = memory.get(key(quote, day));

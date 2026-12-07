@@ -32,15 +32,7 @@ const cached = <T>(load: () => Promise<T>, ttl: number, clock: Clock) => {
 export const createLiveRates = (binance: Pick<Binance, "prices">, cbr: Pick<Cbr, "rates">, clock: Clock) => {
   const pairs = Object.values(BINANCE_FIAT).map(({ pair }) => pair);
   const binancePrices = cached(() => binance.prices(pairs), BINANCE_TTL_MS, clock);
-  const cbrRates = cached(
-    async () => {
-      const rates = await cbr.rates();
-      if (!rates) throw new Error("The Bank of Russia has no rates for today");
-      return rates;
-    },
-    CBR_TTL_MS,
-    clock,
-  );
+  const cbrRates = cached(() => cbr.rates(), CBR_TTL_MS, clock);
 
   return async (quote: string): Promise<number> => {
     if (quote === "USD") return 1;

@@ -1,3 +1,4 @@
+import { describeError, type Log } from "#shared/log/index.ts";
 import type { Binance, Cbr } from "#shared/providers/index.ts";
 import { type Clock, dayOf } from "#shared/time/index.ts";
 import type { FxDal } from "./dal.ts";
@@ -14,17 +15,26 @@ export type Rates = {
 export const createRates = (
   dal: FxDal,
   binance: Pick<Binance, "prices" | "candles">,
-  cbr: Pick<Cbr, "rates">,
+  cbr: Pick<Cbr, "rates" | "history">,
   clock: Clock,
+  log: Log,
 ): Rates => {
   const now = createLiveRates(binance, cbr, clock);
   const history = createFxHistory(dal, binance, cbr, clock);
+
+  // A history that won't load leaves the chart on today's rate: a chart beats no chart, and the next refresh
+  // tries again.
+  const past = (quote: string, days: readonly string[]) =>
+    history(quote, days).catch((error: unknown) => {
+      log.warn("fx.history_failed", { quote, error: describeError(error) });
+      return new Map<string, number>();
+    });
 
   const onDays = async (quote: string, days: readonly string[]) => {
     const live = await now(quote);
     if (quote === "USD") return new Map(days.map((day) => [day, 1]));
     const today = dayOf(clock.now());
-    const known = await history(
+    const known = await past(
       quote,
       days.filter((day) => day < today),
     );
@@ -40,4 +50,4 @@ export const createRates = (
 
   return { now, onDays };
 };
-createRates.inject = ["fxDal", "binance", "cbr", "clock"] as const;
+createRates.inject = ["fxDal", "binance", "cbr", "clock", "log"] as const;
