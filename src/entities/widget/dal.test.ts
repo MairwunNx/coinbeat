@@ -40,6 +40,17 @@ describe.each(TEST_DATABASES)("%s", (_, url) => {
     expect(await dal.sentSince(5000)).toEqual([]);
   });
 
+  test("finds the widget a chat saw last", async () => {
+    const dal = createWidgetDal(db);
+    await dal.create(BTC_RUB, "h1", 7, 1000);
+    await dal.create({ ...BTC_RUB, id: "w2", quote: "USD" }, "h2", 7, 1000);
+    await dal.recordSend({ widgetId: "w2", chatId: 7, messageId: 1, sentBy: 7, at: 2000 });
+    await dal.recordSend({ widgetId: "w1", chatId: 7, messageId: 2, sentBy: 7, at: 3000 });
+    await dal.recordSend({ widgetId: "w2", chatId: 8, messageId: 1, sentBy: 8, at: 4000 });
+    expect(await dal.lastInChat(7)).toEqual(BTC_RUB);
+    expect(await dal.lastInChat(9)).toBeUndefined();
+  });
+
   test("marks edits in chunks", async () => {
     const dal = createWidgetDal(db);
     const ids = Array.from({ length: 450 }, (_, i) => `w${i}`);

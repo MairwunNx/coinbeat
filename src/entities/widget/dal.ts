@@ -34,6 +34,13 @@ export const createWidgetDal = (db: Database) => {
         SELECT id, coins, quote, lang FROM widgets WHERE last_sent_at >= ${since} ORDER BY last_sent_at DESC`;
       return rows.map(toWidget);
     },
+    // the widget the chat saw last
+    lastInChat: async (chatId: number): Promise<SharedWidget | undefined> => {
+      const [row]: WidgetRow[] = await sql`
+        SELECT w.id, w.coins, w.quote, w.lang FROM widget_messages m JOIN widgets w ON w.id = m.widget_id
+        WHERE m.chat_id = ${chatId} ORDER BY m.sent_at DESC, m.message_id DESC LIMIT 1`;
+      return row && toWidget(row);
+    },
     create: async (widget: SharedWidget, hash: string, createdBy: number | undefined, at: number) => {
       const { id, coins, quote, lang } = widget;
       const row = {
