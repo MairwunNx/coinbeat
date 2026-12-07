@@ -19,7 +19,7 @@ export const CATALOG: readonly CoinInfo[] = [
   { symbol: "ADA", name: "Cardano", color: "#0033ad", glyph: "₳" },
   { symbol: "USDT", name: "Tether", color: "#26a17b", glyph: "₮" },
   // Toncoin became Gram in July 2026 at one to one.
-  { symbol: "GRAM", name: "Gram", color: "#0098ea", glyph: "◆", formerly: "TON" },
+  { symbol: "GRAM", name: "Gram", color: "#0098ea", glyph: "💎", formerly: "TON" },
   { symbol: "BNB", name: "BNB", color: "#f0b90b", glyph: "◈" },
   { symbol: "TRX", name: "TRON", color: "#ff060a", glyph: "▽" },
   { symbol: "DOT", name: "Polkadot", color: "#e6007a", glyph: "●" },
