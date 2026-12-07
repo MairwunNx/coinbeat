@@ -57,6 +57,10 @@ The tests read responses recorded from the real APIs in `fixtures/` folders and 
 
 Every widget is shared. `features/new-widget` hashes the coins in their order, the quote, the language, and the build into `config_hash`: the first send creates the widget with `sendWidget`, every later one sends it again with `sendSharedWidget`. A new build makes new widgets, the old ones keep their code. `features/widget-refresh` runs a round every 5 seconds (`app/repeat.ts`): each widget sent within 30 days gets `editSharedWidgetData` with `cache_time` 5 when its data changed, at least 4 seconds after its last edit, four edits at a time through the shared rate limiter, so a user's call never waits behind a whole round. `features/widget-query` answers a period tab from the market's cache within 10 seconds, an empty answer when it has nothing.
 
+### Inline mode and groups
+
+Telegram opens these on its test server first: in production a widget lives only in the private chat with the bot. `@CoinbeatBot btc eth rub` reads its words the way `/new` does. An inline result can only name a shared widget that exists, because the bot never sees the messages users send through it: `prepareWidget` makes a missing one in the asking user's private chat, silently, and deletes the message at once (a shared widget outlives its messages), once the user stops typing for 0.7 seconds. A `chosen_inline_result` writes the send to `widget_inline_messages` and keeps the widget in the refresh rounds. Telegram reports a chosen result only with inline feedback on and gives its `inline_message_id` only to a message with a keyboard, so every widget carries the “Send to a chat” button whenever `getMe` says inline mode is on. In a group the bot needs the right to send other messages (stickers and GIFs), and the Telegram client holds every group to 20 messages a minute.
+
 ## Development
 
 ```sh
@@ -69,7 +73,7 @@ bun run widgets # write dist/widgets/<lang>.html and print each one's size
 bun run preview # write dist/preview.html: the widget in seven made-up chats, #test taps and scrubs by itself
 bun run market  # live prices of the catalog in USD, RUB, and BTC from the real exchanges, a manual check
 bun run send-widget <chat id> <language> <quote> <coin…>  # send a widget the way /new will, a manual check
-bun run bot-profile --dry-run  # list where the bot's name, descriptions, and commands differ from the catalogs, drop --dry-run to publish them, add --avatar to upload docs/images/avatar.jpg
+bun run bot-profile --dry-run  # list where the bot's name, descriptions, and commands differ from the catalogs, drop --dry-run to publish them, add --avatar to upload docs/images/avatar.jpg, --inline to turn on inline mode with every chosen result reported
 bun run hero        # record docs/images/hero.gif: three live widgets tick, switch tabs, and follow a finger
 bun run screenshots # write docs/images/widget-light.png and widget-dark.png
 bun run social      # write docs/social/coinbeat.png, the repository's social preview
