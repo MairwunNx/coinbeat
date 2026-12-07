@@ -2,6 +2,16 @@
 
 The “Release” workflow takes the notes for a version from its section here.
 
+## 0.99.0
+
+Widgets leave the private chat: send one to a friend, a group, or yourself, and every copy keeps ticking. Telegram opens groups and inline mode on its test server first, so in production Coinbeat still sends widgets only to your chat with the bot.
+
+- 📤 **Send a widget to any chat.** Type `@CoinbeatBot btc eth rub` in a chat and pick the widget from the list, or tap “Send to a chat” under a widget or in `/new`. One edit from the bot moves every copy at once.
+- ✨ **Results while you type.** An empty query offers the popular coins in your currency, and a new set of coins turns into a widget the moment you stop typing. If you never opened the bot, a button takes you there first.
+- 👥 **Widgets in groups.** `/new` works in a group and speaks the language its admins chose. If the group doesn't let the bot post stickers and GIFs, the bot says so instead of failing quietly.
+- 📊 **Inline sends count.** `/stats` shows how many widgets went out through inline mode, and those widgets keep updating like the ones sent from the bot.
+- 🛠️ **Inline mode for your own bot.** `bun run bot-profile --inline` turns it on together with the reports Coinbeat counts sends by.
+
 ## 0.1.0
 
 The first release: [@CoinbeatBot](https://t.me/CoinbeatBot) sends a live crypto widget into your Telegram chat.
