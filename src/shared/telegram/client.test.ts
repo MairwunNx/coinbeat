@@ -97,6 +97,21 @@ describe("createTelegram", () => {
     await expect(telegram.call("getMe", {}, { timeoutMs: 20 })).rejects.toThrow("getMe: request failed (TimeoutError");
   });
 
+  test("sends a file as a part of a form and names it in the params", async () => {
+    const bodies: unknown[] = [];
+    const fetch: Fetch = async (_, init) => {
+      bodies.push(init.body);
+      return Response.json({ ok: true, result: true });
+    };
+    const limiter = createRateLimiter({ perSecond: 30, burst: 30 }, createFakeClock());
+    const photo = new Blob(["jpeg"], { type: "image/jpeg" });
+    await createTelegram(OPTIONS, limiter, fetch).call("setMyProfilePhoto", { photo: { type: "static", photo } });
+    const form = bodies[0] as FormData;
+    expect(form).toBeInstanceOf(FormData);
+    expect(JSON.parse(String(form.get("photo")))).toEqual({ type: "static", photo: "attach://f0" });
+    expect(await (form.get("f0") as Blob).text()).toBe("jpeg");
+  });
+
   test("getUpdates skips the limiter", async () => {
     const clock = createFakeClock();
     const limiter = createRateLimiter({ perSecond: 1, burst: 1 }, clock);

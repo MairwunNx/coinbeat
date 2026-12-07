@@ -41,6 +41,11 @@ export type SendSharedWidget = Caption & Delivery & { chat_id: ChatId; widget_id
 
 type MessageTarget = { chat_id: ChatId; message_id: number } | { inline_message_id: string };
 
+// The bot's profile per language: an omitted language_code is the default for every language without its own,
+// and an empty text clears the language's own, so the default shows.
+type Language = { language_code?: string };
+export type BotCommand = { command: string; description: string };
+
 // [params, result] per method. Every method Coinbeat calls is here, so a typo fails typecheck.
 export type Methods = {
   getMe: [Record<string, never>, User];
@@ -70,6 +75,16 @@ export type Methods = {
   editSharedWidgetData: [{ widget_id: string; public_data: string; cache_time?: number }, true];
   // Within 15 seconds of the query. data ≤ 1024 bytes.
   answerWidgetQuery: [{ widget_query_id: string; data?: string }, true];
+  getMyName: [Language, { name: string }];
+  setMyName: [Language & { name: string }, true];
+  getMyDescription: [Language, { description: string }];
+  setMyDescription: [Language & { description: string }, true];
+  getMyShortDescription: [Language, { short_description: string }];
+  setMyShortDescription: [Language & { short_description: string }, true];
+  getMyCommands: [Language, BotCommand[]];
+  setMyCommands: [Language & { commands: readonly BotCommand[] }, true];
+  setMyProfilePhoto: [{ photo: { type: "static"; photo: Blob } }, true];
+  getUserProfilePhotos: [{ user_id: number; limit?: number }, { total_count: number }];
 };
 
 export type Method = keyof Methods;

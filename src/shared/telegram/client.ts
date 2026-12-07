@@ -39,6 +39,24 @@ const EDITS: ReadonlySet<Method> = new Set(["editMessageText", "editMessageWidge
 const isNotModified = (method: Method, description: string) =>
   EDITS.has(method) && description.includes("message is not modified");
 
+// Params go as JSON. A file anywhere in them turns the request into a form: the file goes as a part of its own,
+// and the params name it `attach://<part>`.
+const encode = (params: object): RequestInit => {
+  const files: Blob[] = [];
+  const json = JSON.stringify(params, (_, value) =>
+    value instanceof Blob ? `attach://f${files.push(value) - 1}` : value,
+  );
+  if (files.length === 0) return { headers: { "content-type": "application/json" }, body: json };
+  const form = new FormData();
+  for (const [key, value] of Object.entries(JSON.parse(json) as Record<string, unknown>)) {
+    form.append(key, typeof value === "string" ? value : JSON.stringify(value));
+  }
+  files.forEach((file, i) => {
+    form.append(`f${i}`, file);
+  });
+  return { body: form };
+};
+
 export const createTelegram = (options: TelegramOptions, limiter: RateLimiter, fetch: Fetch): Telegram => {
   // The test environment takes the same methods under /test: https://api.telegram.org/bot<token>/test/sendWidget
   const base = `${options.apiUrl}/bot${options.token}${options.testServer ? "/test" : ""}`;
@@ -52,8 +70,7 @@ export const createTelegram = (options: TelegramOptions, limiter: RateLimiter, f
     try {
       const response = await fetch(`${base}/${method}`, {
         method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify(params),
+        ...encode(params),
         signal: signal ? AbortSignal.any([timeout, signal]) : timeout,
       });
       return (await response.json()) as Reply<Result<M>>;
