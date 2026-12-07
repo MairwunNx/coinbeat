@@ -40,10 +40,9 @@ export const createMarketSizes = (coinGecko: CoinGecko, clock: Clock, log: Log):
     asked.add(symbol);
     const age = clock.now() - fetchedAt;
     const uncovered = !covered.has(symbol);
-    if (age >= REFRESH_MS || (uncovered && age >= MIN_GAP_MS)) {
-      const request = refresh();
-      if (uncovered) await request;
-    }
+    if (age >= REFRESH_MS || (uncovered && age >= MIN_GAP_MS)) refresh();
+    // A new coin waits for the request it joined, even one another coin started.
+    if (uncovered) await loading;
     return sizes.get(symbol);
   };
 };
