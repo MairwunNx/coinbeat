@@ -1,9 +1,10 @@
 import type { TelegramWidget } from "#entities/widget/client/telegram.ts";
 import { answer, createMarket, publicData, tick } from "./mock.ts";
+import { THEMES, type Theme, themeStyle } from "./themes.ts";
 
 // Seven chats side by side: themes, widths, languages, and currencies. A tick every two
 // seconds, a period answer after 1.8 s. With #test in the address the page taps tabs and scrubs a chart by itself.
-type Frame = { theme: "light" | "dark"; width: number; ui: string; quote: string; coins: string[] };
+type Frame = { theme: Theme; width: number; ui: string; quote: string; coins: string[] };
 
 const FRAMES: Frame[] = [
   { theme: "light", width: 340, ui: "ru", quote: "RUB", coins: ["BTC", "DOGE", "LTC", "ADA"] },
@@ -14,11 +15,6 @@ const FRAMES: Frame[] = [
   { theme: "light", width: 300, ui: "fa", quote: "USDT", coins: ["PEPE", "DOGE", "TRX"] },
   { theme: "light", width: 300, ui: "ru", quote: "USD", coins: [] },
 ];
-
-const THEMES = {
-  light: { bg: "#ffffff", text: "#000000", hint: "#707579", secondary: "#f1f1f4", chat: "#b9d3a8" },
-  dark: { bg: "#182533", text: "#f5f5f5", hint: "#708499", secondary: "#0f1b27", chat: "#0e1621" },
-};
 
 declare global {
   interface Window {
@@ -32,15 +28,8 @@ const market = createMarket();
 const mocks: { widget: TelegramWidget & { publicData: string | null }; emit: () => void }[] = [];
 
 // Telegram's chat theme, then a script that asks this page for the widget runtime, then the widget.
-const stub = (frame: Frame, index: number) => {
-  const theme = THEMES[frame.theme];
-  return (
-    `<style>:root{color-scheme:${frame.theme};--tg-theme-bg-color:${theme.bg};--tg-theme-text-color:${theme.text};` +
-    `--tg-theme-hint-color:${theme.hint};--tg-theme-secondary-bg-color:${theme.secondary};` +
-    `--tg-content-safe-area-inset-bottom:24px}body{color:${theme.text};background:${theme.bg}}</style>` +
-    `<script>parent.coinbeatPreview(window,${index})</script>`
-  );
-};
+const stub = (frame: Frame, index: number) =>
+  `${themeStyle(frame.theme)}<script>parent.coinbeatPreview(window,${index})</script>`;
 
 window.coinbeatPreview = (child, index) => {
   const frame = FRAMES[index];
