@@ -22,10 +22,8 @@ describe.each(LANGUAGES)("%s", (lang) => {
     expect(html).not.toMatch(/<script src=|<link /);
   });
 
-  test("reads right to left only in Persian and Arabic", () => {
-    const rtl = lang === "fa" || lang === "ar";
-    expect(html.includes('dir="rtl"')).toBe(rtl);
-    expect(html.includes("direction:ltr")).toBe(rtl);
+  test("turns its rows around only in Persian and Arabic", () => {
+    expect(html.includes("row-reverse")).toBe(lang === "fa" || lang === "ar");
   });
 });
 

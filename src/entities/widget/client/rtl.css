@@ -1,33 +1,16 @@
-/* Only the fa and ar builds carry this: labels read right to left, the chart and the numbers left to right. Telegram's
-   web view takes dir for text but not for layout, so the rows turn around by hand inside a left-to-right box, the same
-   in Telegram and in a browser. */
+/* Only the fa and ar builds carry this. Telegram's web view takes dir for text but not for layout, so the widget stays
+   left to right and its rows turn around by hand: the same in Telegram and in a browser. The chart and the numbers
+   keep reading left to right, the labels align right, and the loading phrase reads right to left for its ellipsis. */
 .tb,
 .hd,
 .px,
 .ft {
-  direction: ltr;
   flex-direction: row-reverse;
 }
 .hd > div,
 .ft > span {
-  direction: rtl;
-}
-.ft {
-  display: flex;
-  flex-wrap: wrap;
-}
-.ft > span {
-  width: calc(50% - 6px);
-}
-.ch,
-.big,
-.pl,
-.sb,
-.ft b {
-  direction: ltr;
-  unicode-bidi: isolate;
-}
-.sb,
-.ft b {
   text-align: right;
+}
+.ms {
+  direction: rtl;
 }

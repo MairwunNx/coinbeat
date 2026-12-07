@@ -1,5 +1,5 @@
 import { decodePublicData, PERIOD_SECONDS, PERIODS, type Period, type WidgetData } from "#shared/codec/index.ts";
-import { chart, indexAt, type Series, x, y } from "./chart.ts";
+import { chart, indexAt, type Series, scrubber, x, y } from "./chart.ts";
 import { moment, money } from "./format.ts";
 import { HIGH, LOADING, LOW, NO_DATA, PERIOD_LABELS } from "./labels.ts";
 import { fetchPeriod, read, seriesOf, store } from "./periods.ts";
@@ -32,9 +32,9 @@ const spin = (on: boolean): void => {
   }
 };
 
-const coin = () => data?.coins.find((c) => c.sym === symbol) ?? data?.coins[0];
+const coin = () => data?.cs.find((c) => c.sym === symbol) ?? data?.cs[0];
 
-const current = (c = coin()): Series | undefined => data && c && seriesOf(c, data.quote, period);
+const current = (c = coin()): Series | undefined => data && c && seriesOf(c, data.q, period);
 
 const price = (value: number, short?: boolean) => (data ? money(value, data, short) : "");
 
@@ -55,15 +55,11 @@ const scrub = (px: number): void => {
   tip.style.display = "block";
   tip.innerHTML = `${price(value)} <i>${moment(data.t - ((last - i) * PERIOD_SECONDS[period]) / last, period)}</i>`;
   tip.style.left = `${Math.max(8, Math.min(width - tip.offsetWidth - 8, left - tip.offsetWidth / 2))}px`;
-  $("sl").setAttribute("x1", `${left}`);
-  $("sl").setAttribute("x2", `${left}`);
-  $("sd").setAttribute("cx", `${left}`);
-  $("sd").setAttribute("cy", `${y(s, value)}`);
-  $("sl").style.display = $("sd").style.display = "";
+  $("sc").innerHTML = scrubber(left, y(s, value));
   $("dt").style.display = "none";
 };
 
-// Redrawing hides the scrubbing line and dot and brings back the live dot.
+// Redrawing clears the scrubbing line and dot and brings back the live dot.
 const unscrub = (): void => {
   scrubbing = null;
   $("tp").style.display = "none";
@@ -84,12 +80,12 @@ const draw = (): void => {
   const s = current();
   const icon = $("ic");
   const dot = $("dt");
-  $("tb").innerHTML = data.coins.map(({ sym }) => button(sym, sym, sym === symbol)).join("");
+  $("tb").innerHTML = data.cs.map(({ sym }) => button(sym, sym, sym === symbol)).join("");
   $("rr").innerHTML = PERIODS.map((p) => button(p, PERIOD_LABELS[p], p === period)).join("");
-  icon.style.background = c.color;
-  icon.textContent = c.glyph;
-  $("nm").textContent = c.name;
-  $("pr").textContent = `${symbol} / ${data.quote} · ${moment(data.t, "d")}`;
+  icon.style.background = c.bg;
+  icon.textContent = c.gl;
+  $("nm").textContent = c.nm;
+  $("pr").textContent = `${symbol} / ${data.q} · ${moment(data.t, "d")}`;
   $("big").innerHTML = price(c.p);
   $("r0").textContent = `${LOW} ${PERIOD_LABELS[period]}`;
   $("r1").textContent = `${HIGH} ${PERIOD_LABELS[period]}`;
@@ -129,7 +125,7 @@ const select = (event: Event): void => {
   else symbol = k;
   store("s", symbol);
   widget.HapticFeedback.selectionChanged();
-  const loading = data && fetchPeriod(widget, data.quote, symbol, period);
+  const loading = data && fetchPeriod(widget, data.q, symbol, period);
   busy = !!loading;
   loading?.then(() => {
     busy = false;

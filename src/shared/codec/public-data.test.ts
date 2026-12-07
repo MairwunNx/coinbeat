@@ -28,16 +28,16 @@ describe("public_data", () => {
   test("a coin from the catalog survives the trip", () => {
     const btc = coin("BTC", 5_200_000, { name: "Bitcoin", color: "#f7931a", glyph: "₿" });
     const data = decodePublicData(encodePublicData({ ...input("RUB", [btc]), time: 1796643899 }, "ru"));
-    expect(data).toMatchObject({ t: 1796643899, quote: "RUB", pre: "", suf: `${NB}₽` });
-    expect(data?.coins[0]).toMatchObject({
+    expect(data).toMatchObject({ t: 1796643899, q: "RUB", pre: "", suf: `${NB}₽` });
+    expect(data?.cs[0]).toMatchObject({
       sym: "BTC",
       p: 5264200,
       ch: 1.23,
       cap: 103e12,
       vol: 2.14e12,
-      name: "Bitcoin",
-      color: "#f7931a",
-      glyph: "₿",
+      nm: "Bitcoin",
+      bg: "#f7931a",
+      gl: "₿",
     });
   });
 
@@ -67,7 +67,7 @@ describe("public_data", () => {
 
   test("the last point of the day is the live price, the others stay within a step", () => {
     const eth = coin("ETH", 3100);
-    const back = decodePublicData(encodePublicData(input("USD", [eth]), "en"))?.coins[0];
+    const back = decodePublicData(encodePublicData(input("USD", [eth]), "en"))?.cs[0];
     expect(back?.v.at(-1)).toBe(back?.p ?? -1);
     const step = ((back?.hi ?? 0) - (back?.lo ?? 0)) / 255;
     back?.v.slice(0, -1).forEach((value, i) => {
@@ -77,12 +77,12 @@ describe("public_data", () => {
 
   test("a coin outside the catalog gets its ticker, a grey circle and its first letter", () => {
     const data = decodePublicData(encodePublicData(input("BTC", [coin("PEPE", 0.0000036)], true), "en"));
-    expect(data?.coins[0]).toMatchObject({ sym: "PEPE", name: "PEPE", color: "#888", glyph: "P" });
+    expect(data?.cs[0]).toMatchObject({ sym: "PEPE", nm: "PEPE", bg: "#888", gl: "P" });
   });
 
   test("a comma or a bar in a name can't split the record", () => {
     const text = encodePublicData(input("USD", [coin("X", 1, { name: "A,B|C" })]), "en");
-    expect(decodePublicData(text)?.coins[0]?.name).toBe("ABC");
+    expect(decodePublicData(text)?.cs[0]?.nm).toBe("ABC");
   });
 
   test.each([null, undefined, ""])("%p decodes to nothing", (text) => {

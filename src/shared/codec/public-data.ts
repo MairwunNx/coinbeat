@@ -41,20 +41,21 @@ export type WidgetCoin = {
   v: number[];
   cap: number;
   vol: number;
-  name: string;
-  color: string;
-  glyph: string;
+  // the name, the circle's colour, and the glyph in it
+  nm: string;
+  bg: string;
+  gl: string;
 };
 
-// pre and suf go around every price: “$” and “”, “” and “ ₽”. u holds the units of big numbers, each a power of ten
-// and its word, the largest first: “12 трлн”, “9 млрд”, …
+// q is the quote. pre and suf go around every price: “$” and “”, “” and “ ₽”. u holds the units of big numbers, each
+// a power of ten and its word, the largest first: “12 трлн”, “9 млрд”, …
 export type WidgetData = {
   t: number;
-  quote: string;
+  q: string;
   pre: string;
   suf: string;
   u: string[];
-  coins: WidgetCoin[];
+  cs: WidgetCoin[];
 };
 
 // A comma or a bar inside a name would split the record.
@@ -116,9 +117,9 @@ const decodeCoin = (record: string): WidgetCoin => {
     v,
     cap: +cap,
     vol: +vol,
-    name: name || sym,
-    color: `#${color || "888"}`,
-    glyph: glyph || sym.charAt(0),
+    nm: name || sym,
+    bg: `#${color || "888"}`,
+    gl: glyph || sym.charAt(0),
   };
 };
 
@@ -126,5 +127,5 @@ export const decodePublicData = (text: string | null | undefined): WidgetData | 
   if (!text) return undefined;
   const [head = "", ...records] = text.split("|");
   const [time, quote, pre = "", suf = "", units = ""] = head.split(",") as [string, string, string?, string?, string?];
-  return { t: +time, quote, pre, suf, u: units.split(";"), coins: records.map(decodeCoin) };
+  return { t: +time, q: quote, pre, suf, u: units.split(";"), cs: records.map(decodeCoin) };
 };

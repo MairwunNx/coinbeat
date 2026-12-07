@@ -12,8 +12,7 @@ const ENTRY = join(import.meta.dir, "client", "main.ts");
 
 // Until the first data arrives the loading plate stands alone. In Telegram the data comes with the message, and the
 // script draws the widget at once.
-const placeholder = (lang: string) =>
-  `<div class="w" id="w"${isRtl(lang) ? ' dir="rtl"' : ""}><div class="ch"><div class="ms" id="ms"></div></div></div>`;
+const PLACEHOLDER = '<div class="w" id="w"><div class="ch"><div class="ms" id="ms"></div></div></div>';
 
 // Bun's CSS minifier turns light-dark() into a polyfill and expands system-ui, both wrong in Telegram's web view,
 // so the styles only lose comments and whitespace.
@@ -59,7 +58,7 @@ const script = async (labels: Record<string, string>): Promise<string> => {
 // One widget in one language: the styles, the placeholder, and the script inline, nothing else.
 export const buildWidget = async (lang: string, catalogs?: Readonly<Record<string, Catalog>>): Promise<string> => {
   const css = minifyCss(isRtl(lang) ? styles + rtl : styles);
-  return `<style>${css}</style>${placeholder(lang)}<script>${await script(labelsOf(lang, catalogs))}</script>`;
+  return `<style>${css}</style>${PLACEHOLDER}<script>${await script(labelsOf(lang, catalogs))}</script>`;
 };
 
 export const buildWidgets = async (): Promise<ReadonlyMap<Language, string>> =>
