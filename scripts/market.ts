@@ -19,7 +19,7 @@ const config = parseConfig({ ...Bun.env, TELEGRAM_BOT_TOKEN: "1:market-check" },
 const log = createLog("warn");
 const db = await openDatabase(config.databaseUrl);
 await migrate(db, MIGRATIONS);
-const container = createContainer(config, log, db);
+const container = createContainer(config, log, db, new Map());
 const market = container.resolve("market");
 
 const coins = (await Promise.all(CATALOG.map((coin) => market.find(coin.symbol)))).filter(

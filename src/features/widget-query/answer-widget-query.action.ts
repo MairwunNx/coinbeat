@@ -47,3 +47,4 @@ export const createAnswerWidgetQueryAction = (widgetDal: WidgetDal, market: Mark
   };
 };
 createAnswerWidgetQueryAction.inject = ["widgetDal", "market", "telegram", "log"] as const;
+export type AnswerWidgetQuery = ReturnType<typeof createAnswerWidgetQueryAction>;
