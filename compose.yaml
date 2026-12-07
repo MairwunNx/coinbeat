@@ -1,0 +1,46 @@
+# Your own Coinbeat: put TELEGRAM_BOT_TOKEN in .env next to this file, then run `docker compose up -d`.
+# SQLite on a volume by default. For Postgres, uncomment the lines marked “Postgres”.
+name: coinbeat
+
+services:
+  coinbeat:
+    image: ghcr.io/mairwunnx/coinbeat:0.1.0
+    restart: unless-stopped
+    environment:
+      TELEGRAM_BOT_TOKEN: "${TELEGRAM_BOT_TOKEN:?set TELEGRAM_BOT_TOKEN in .env, the token BotFather gave your bot}"
+      # Telegram user ids that may run /stats, /ban, and /unban, separated by commas.
+      TELEGRAM_ADMIN_IDS: ${TELEGRAM_ADMIN_IDS:-}
+      # Postgres: DATABASE_URL: postgres://coinbeat:${POSTGRES_PASSWORD:?}@postgres:5432/coinbeat
+      DATABASE_URL: sqlite:///data/coinbeat.db
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+    volumes:
+      - coinbeat-data:/data
+    # /health and /metrics, for this machine only. A webhook needs a reverse proxy with TLS in front.
+    ports:
+      - 127.0.0.1:8080:8080
+    # Postgres:
+    # depends_on:
+    #   postgres: { condition: service_healthy }
+    mem_limit: 256m
+    logging:
+      driver: local
+      options: { max-size: "10m", max-file: "3" }
+
+  # Postgres:
+  # postgres:
+  #   image: postgres:18-alpine
+  #   restart: unless-stopped
+  #   environment:
+  #     POSTGRES_USER: coinbeat
+  #     POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}"
+  #     POSTGRES_DB: coinbeat
+  #   volumes:
+  #     - coinbeat-postgres:/var/lib/postgresql
+  #   healthcheck:
+  #     test: [CMD, pg_isready, -U, coinbeat]
+  #     interval: 5s
+
+volumes:
+  coinbeat-data:
+  # Postgres:
+  # coinbeat-postgres:
