@@ -1,5 +1,16 @@
 // The source catalog: every other language holds exactly these keys.
 export const en = {
+  // The bot's profile in Telegram, published by scripts/bot-profile.ts: a name of at most 64 characters, a short
+  // description of 120, a description of 512, and a command's description of 256.
+  "profile.name": "Coinbeat",
+  "profile.short":
+    "Live crypto rates and charts as a widget right in your chat: BTC, ETH, TON, and more, in the currency you pick.",
+  "profile.description":
+    "Coinbeat sends a live widget into your chat: the price, its change, and a chart from 1 hour to 1 year, refreshed every few seconds.\n\nPick up to 4 coins and a currency – dollars, euros, rubles, or even bitcoin – and tap /new.",
+  "command.new": "Create a live crypto widget",
+  "command.language": "Change the language of the bot and widgets",
+  "command.help": "How to use Coinbeat",
+  "command.about": "About Coinbeat and its author",
   "access.banned": "Access to Coinbeat is restricted for you",
   "error.generic": "Something went wrong. Try again in a minute",
   "count.coins": { one: "{count} coin", other: "{count} coins" },

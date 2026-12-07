@@ -69,6 +69,7 @@ bun run widgets # write dist/widgets/<lang>.html and print each one's size
 bun run preview # write dist/preview.html: the widget in seven made-up chats, #test taps and scrubs by itself
 bun run market  # live prices of the catalog in USD, RUB, and BTC from the real exchanges, a manual check
 bun run send-widget <chat id> <language> <quote> <coin…>  # send a widget the way /new will, a manual check
+bun run bot-profile --dry-run  # list where the bot's name, descriptions, and commands differ from the catalogs, drop --dry-run to publish them, add --avatar to upload docs/images/avatar.jpg
 ```
 
 A local run needs `TELEGRAM_BOT_TOKEN` and a writable database: `DATABASE_URL=sqlite://data/coinbeat.db bun start` (`data/` is in `.gitignore`). `src/shared/config` lists every variable and checks them on start. `TELEGRAM_TEST_SERVER=true` with the test bot's token runs the bot in Telegram's test environment, where widgets also work in groups, inline mode, and forwards. Give it a database of its own (`sqlite://data/coinbeat-test.db`): widget ids of one environment mean nothing in the other.

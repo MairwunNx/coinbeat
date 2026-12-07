@@ -1,6 +1,15 @@
 import type { Catalog } from "#shared/i18n/catalog-type.ts";
 
 export const ru: Catalog = {
+  "profile.name": "Coinbeat",
+  "profile.short":
+    "Живые курсы криптовалют и графики прямо в чате: BTC, ETH, TON и другие — в той валюте, которую вы выберете.",
+  "profile.description":
+    "Coinbeat присылает в чат живой виджет: цена, изменение и график от часа до года, которые обновляются каждые несколько секунд.\n\nВыберите до 4 монет и валюту — доллар, евро, рубль или даже биткоин — и нажмите /new.",
+  "command.new": "Создать живой крипто-виджет",
+  "command.language": "Сменить язык бота и виджетов",
+  "command.help": "Как пользоваться Coinbeat",
+  "command.about": "О проекте и авторе",
   "access.banned": "Доступ к Coinbeat для вас ограничен",
   "error.generic": "Что-то пошло не так. Попробуйте ещё раз через минуту",
   "count.coins": { one: "{count} монета", few: "{count} монеты", many: "{count} монет", other: "{count} монеты" },
