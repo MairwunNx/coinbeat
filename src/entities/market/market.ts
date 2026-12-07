@@ -1,4 +1,4 @@
-import { type CoinInput, PERIOD_SECONDS, type Period } from "#shared/codec/index.ts";
+import { type CoinInput, PERIOD_SECONDS, type Period, type WidgetInput } from "#shared/codec/index.ts";
 import { type Clock, dayOf } from "#shared/time/index.ts";
 import type { Candles } from "./candles.ts";
 import { isCryptoQuote } from "./catalog.ts";
@@ -18,6 +18,9 @@ export type Market = {
   series: (coin: Coin, quote: string, period: Period) => Promise<number[]>;
   // what the widget shows of a coin: price, change over 24 hours, market cap, volume, the day's chart
   snapshot: (coin: Coin, quote: string) => Promise<CoinInput>;
+  // a widget's data: every coin's snapshot in one quote currency, at this moment. Throws NoMarketData for a coin
+  // no exchange trades
+  widgetInput: (symbols: readonly string[], quote: string) => Promise<WidgetInput>;
 };
 
 export const createMarket = (
@@ -109,6 +112,17 @@ export const createMarket = (
     };
   };
 
-  return { find, series, snapshot };
+  const widgetInput = async (symbols: readonly string[], quote: string): Promise<WidgetInput> => {
+    const coins = await Promise.all(
+      symbols.map(async (symbol) => {
+        const coin = await find(symbol);
+        if (!coin) throw new NoMarketData(symbol);
+        return snapshot(coin, quote);
+      }),
+    );
+    return { time: Math.floor(clock.now() / 1000), quote, crypto: isCryptoQuote(quote), coins };
+  };
+
+  return { find, series, snapshot, widgetInput };
 };
 createMarket.inject = ["sources", "candles", "marketSizes", "rates", "clock"] as const;

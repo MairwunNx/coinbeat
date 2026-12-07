@@ -112,6 +112,19 @@ describe("snapshot", () => {
     expect([snapshot.price, snapshot.marketCap, snapshot.volume]).toEqual([3000, 0, 5e8]);
   });
 
+  test("a widget's data holds every coin's snapshot at this moment", async () => {
+    const { market } = fakeMarket(db);
+    const input = await market.widgetInput(["BTC", "ETH"], "BTC");
+    expect(input).toMatchObject({ time: Math.floor(NOW / 1000), quote: "BTC", crypto: true });
+    expect(input.coins.map((coin) => coin.symbol)).toEqual(["BTC", "ETH"]);
+    expect((await market.widgetInput(["ETH"], "RUB")).crypto).toBe(false);
+  });
+
+  test("a widget's data with a coin nobody trades is an error", async () => {
+    const { market } = fakeMarket(db);
+    await expect(market.widgetInput(["BTC", "NOPE"], "USD")).rejects.toThrow("No market data for NOPE");
+  });
+
   test("a stale tick is ignored", async () => {
     const { market, binance } = fakeMarket(db);
     const eth = await found(market, "ETH");
