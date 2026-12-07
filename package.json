@@ -1,0 +1,25 @@
+{
+  "name": "coinbeat",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "bun@1.4.5",
+  "imports": {
+    "#app/*": "./src/app/*",
+    "#features/*": "./src/features/*",
+    "#entities/*": "./src/entities/*",
+    "#shared/*": "./src/shared/*",
+    "#package.json": "./package.json"
+  },
+  "scripts": {
+    "start": "bun src/app/main.ts",
+    "check": "biome check . && tsc -p .",
+    "fix": "biome check --write .",
+    "typecheck": "tsc -p ."
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10",
+    "@types/bun": "1.4.5",
+    "typescript": "7.0.2"
+  }
+}

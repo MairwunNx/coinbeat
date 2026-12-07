@@ -1,0 +1,3 @@
+# Dependencies are pinned to exact versions: the update-deps skill raises them on purpose.
+[install]
+exact = true
