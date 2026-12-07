@@ -1,0 +1,64 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  # The autopilot starts CI after its own push: a push made with GITHUB_TOKEN starts no workflow.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    # The database tests run on SQLite in memory and on this Postgres.
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v7
+      # Bun comes from packageManager in package.json.
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: bunx biome ci .
+      - run: bun run typecheck
+      - name: File size
+        run: bun scripts/check-file-size.ts
+      - name: Test
+        run: bun test
+        env:
+          TEST_POSTGRES_URL: postgres://postgres:postgres@localhost:5432/postgres
+
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/build-push-action@v7
+        with:
+          context: .
+          load: true
+          tags: coinbeat:ci
+          build-args: APP_VERSION=ci-${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      # The bot starts with a made-up token and an API nobody answers: it keeps retrying, and /health must answer.
+      - name: Smoke test /health
+        run: |
+          docker run -d --name coinbeat -p 8080:8080 \
+            -e TELEGRAM_BOT_TOKEN=1:ci -e TELEGRAM_API_URL=http://127.0.0.1:9 coinbeat:ci
+          for _ in $(seq 30); do
+            if curl -fsS localhost:8080/health; then exit 0; fi
+            sleep 1
+          done
+          docker logs coinbeat
+          exit 1
