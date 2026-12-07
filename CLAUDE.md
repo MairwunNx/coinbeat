@@ -37,11 +37,19 @@ One Bun package. `src/` follows FAA:
 | `app/` | Entry point (`main.ts`), DI container, updates by long polling or webhook, scheduler, `/health` and `/metrics` |
 | `features/` | One use case per bot command or update: `start`, `help`, `about`, `language`, `new-widget`, `widget-query`, `widget-refresh`, `moderation`, `stats` |
 | `entities/` | Domain logic two or more features reuse: `user`, `chat`, `widget` (the registry and `client/`, the widget's own code), `market` (prices, candles, series, the coin catalog), `fx`, `event` |
-| `shared/` | No Coinbeat domain: `config`, `db`, `telegram`, `i18n`, `log`, `codec` (`public_data`), `rate-limit`, `time` |
+| `shared/` | No Coinbeat domain: `config`, `db`, `telegram`, `i18n`, `log`, `codec` (`public_data`), `rate-limit`, `time`, `socket` (a WebSocket that reconnects), `providers` (Binance, OKX, CoinGecko, the Bank of Russia) |
 
 Imports go only downward: app → features → entities → shared. Never feature → feature, never entity → entity. Imports keep the `.ts` extension. Another slice or layer comes through its `index.ts` by alias: `#shared/i18n/index.ts`, `#entities/widget/index.ts` (the `imports` map in `package.json`). Inside a slice use `./` or one `../`, never `../../`: Biome rejects it. No global barrels.
 
 The widget's code in `src/entities/widget/client/` runs in Telegram's web view, so `tsconfig.client.json` checks it with the DOM and `tsconfig.json` leaves it out (the same goes for the preview page in `scripts/preview/`). `src/entities/widget/build.ts` bundles it once per language: Telegram takes at most 4096 bytes after zlib level 9, and `build.test.ts` keeps every language 60 bytes under that. Count every byte you add to the widget: run `bun run widgets` before and after.
+
+### Market data
+
+`entities/market` finds a coin on Binance, then on OKX, and builds every period's chart from candles: closed candles live in `candles` for a warm start, charts in memory for a hundredth of their period. One WebSocket per exchange carries every live price. CoinGecko gives market cap and volume, one request for all coins every five minutes. `entities/fx` gives the price of a dollar: Binance's EURUSDT, USDTTRY, USDTBRL, USDTIDR, and USDTKZT, the Bank of Russia for the rest (today from cbr-xml-daily.ru, history from cbr.ru's `XML_dynamic`, one request per currency), past days kept in `fx_rates`. A fiat chart takes the rate of each point's day, a crypto quote divides point by point. The market reaches fx through the `Rates` type and the container, never by import.
+
+Toncoin is Gram since July 2026: the catalog lists GRAM, `ton` leads to it, and its year starts with TONUSDT's candles.
+
+The tests read responses recorded from the real APIs in `fixtures/` folders and never touch the network.
 
 ## Development
 
@@ -53,6 +61,7 @@ bun run fix     # biome check --write
 bun start       # run the bot
 bun run widgets # write dist/widgets/<lang>.html and print each one's size
 bun run preview # write dist/preview.html: the widget in seven made-up chats, #test taps and scrubs by itself
+bun run market  # live prices of the catalog in USD, RUB, and BTC from the real exchanges, a manual check
 ```
 
 A local run needs `TELEGRAM_BOT_TOKEN` and a writable database: `DATABASE_URL=sqlite://data/coinbeat.db bun start` (`data/` is in `.gitignore`). `src/shared/config` lists every variable and checks them on start.
