@@ -18,7 +18,8 @@
     "typecheck": "tsc -p . && tsc -p tsconfig.client.json",
     "widgets": "bun scripts/build-widgets.ts",
     "preview": "bun scripts/preview.ts",
-    "market": "bun scripts/market.ts"
+    "market": "bun scripts/market.ts",
+    "send-widget": "bun scripts/send-widget.ts"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",

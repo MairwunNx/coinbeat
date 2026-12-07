@@ -51,6 +51,10 @@ Toncoin is Gram since July 2026: the catalog lists GRAM, `ton` leads to it, and 
 
 The tests read responses recorded from the real APIs in `fixtures/` folders and never touch the network.
 
+### Shared widgets
+
+Every widget is shared. `features/new-widget` hashes the coins in their order, the quote, the language, and the build into `config_hash`: the first send creates the widget with `sendWidget`, every later one sends it again with `sendSharedWidget`. A new build makes new widgets, the old ones keep their code. `features/widget-refresh` runs a round every 5 seconds (`app/repeat.ts`): each widget sent within 30 days gets `editSharedWidgetData` with `cache_time` 5 when its data changed, at most every 5 seconds, four edits at a time through the shared rate limiter, so a user's call never waits behind a whole round. `features/widget-query` answers a period tab from the market's cache within 10 seconds, an empty answer when it has nothing.
+
 ## Development
 
 ```sh
@@ -62,6 +66,7 @@ bun start       # run the bot
 bun run widgets # write dist/widgets/<lang>.html and print each one's size
 bun run preview # write dist/preview.html: the widget in seven made-up chats, #test taps and scrubs by itself
 bun run market  # live prices of the catalog in USD, RUB, and BTC from the real exchanges, a manual check
+bun run send-widget <chat id> <language> <quote> <coin…>  # send a widget the way /new will, a manual check
 ```
 
 A local run needs `TELEGRAM_BOT_TOKEN` and a writable database: `DATABASE_URL=sqlite://data/coinbeat.db bun start` (`data/` is in `.gitignore`). `src/shared/config` lists every variable and checks them on start.
