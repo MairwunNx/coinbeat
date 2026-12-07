@@ -1,0 +1,21 @@
+import { TelegramError } from "./client.ts";
+
+export type Command = { readonly name: string; readonly args: string };
+
+// A command at the start of a message: `/start`, `/start@CoinbeatBot new_btc_rub`. In a group a command may name
+// its bot, and a command for another bot isn't ours.
+export const parseCommand = (text: string | undefined, botUsername: string): Command | undefined => {
+  const match = text?.match(/^\/([a-z0-9_]{1,32})(?:@(\w+))?(?:\s+([\s\S]*))?$/i);
+  if (!match) return undefined;
+  const [, name = "", bot, args = ""] = match;
+  if (bot && bot.toLowerCase() !== botUsername.toLowerCase()) return undefined;
+  return { name: name.toLowerCase(), args: args.trim() };
+};
+
+// The user blocked the bot: every message to them fails until they unblock it.
+export const isBlockedByUser = (error: unknown): boolean =>
+  error instanceof TelegramError && error.code === 403 && error.description.includes("bot was blocked by the user");
+
+// Text for parse_mode HTML: user-given parts go through this.
+export const escapeHtml = (text: string): string =>
+  text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");

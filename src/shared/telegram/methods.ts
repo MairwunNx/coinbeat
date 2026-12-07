@@ -1,4 +1,12 @@
-import type { InlineKeyboardMarkup, Message, MessageEntity, Update, UpdateType, User } from "./objects.ts";
+import type {
+  ChatMemberStatus,
+  InlineKeyboardMarkup,
+  Message,
+  MessageEntity,
+  Update,
+  UpdateType,
+  User,
+} from "./objects.ts";
 
 type ChatId = number | string;
 type ReplyMarkup = InlineKeyboardMarkup;
@@ -52,6 +60,7 @@ export type Methods = {
     Message,
   ];
   editMessageText: [MessageTarget & { text: string; parse_mode?: "HTML"; reply_markup?: ReplyMarkup }, Message | true];
+  getChatMember: [{ chat_id: ChatId; user_id: number }, { status: ChatMemberStatus; user: User }];
   answerCallbackQuery: [{ callback_query_id: string; text?: string; show_alert?: boolean }, true];
   sendWidget: [SendWidget, Message];
   sendSharedWidget: [SendSharedWidget, Message];
