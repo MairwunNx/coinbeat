@@ -1,4 +1,5 @@
 import type {
+  Bot,
   ChatMemberStatus,
   InlineKeyboardMarkup,
   Message,
@@ -39,6 +40,22 @@ export type SendWidget = Caption &
 
 export type SendSharedWidget = Caption & Delivery & { chat_id: ChatId; widget_id: string; chat_data?: string };
 
+// A message with a shared widget, sent as an inline result. The widget is one the bot created with sendWidget.
+export type InputSharedWidgetMessageContent = Caption & { widget_id: string; chat_data?: string };
+
+// An inline result. Coinbeat sends only articles whose content is a shared widget.
+export type InlineQueryResultArticle = {
+  type: "article";
+  id: string; // 1-64 bytes, comes back in chosen_inline_result
+  title: string;
+  description?: string;
+  input_message_content: InputSharedWidgetMessageContent;
+  reply_markup?: ReplyMarkup;
+};
+
+// A button above the inline results. `start_parameter` opens the private chat with `/start <parameter>`.
+type InlineQueryResultsButton = { text: string; start_parameter: string };
+
 type MessageTarget = { chat_id: ChatId; message_id: number } | { inline_message_id: string };
 
 // The bot's profile per language: an omitted language_code is the default for every language without its own,
@@ -48,7 +65,7 @@ export type BotCommand = { command: string; description: string };
 
 // [params, result] per method. Every method Coinbeat calls is here, so a typo fails typecheck.
 export type Methods = {
-  getMe: [Record<string, never>, User];
+  getMe: [Record<string, never>, Bot];
   getUpdates: [
     { offset?: number; limit?: number; timeout?: number; allowed_updates?: readonly UpdateType[] },
     Update[],
@@ -64,6 +81,7 @@ export type Methods = {
     },
     Message,
   ];
+  deleteMessage: [{ chat_id: ChatId; message_id: number }, true];
   editMessageText: [MessageTarget & { text: string; parse_mode?: "HTML"; reply_markup?: ReplyMarkup }, Message | true];
   getChatMember: [{ chat_id: ChatId; user_id: number }, { status: ChatMemberStatus; user: User }];
   answerCallbackQuery: [{ callback_query_id: string; text?: string; show_alert?: boolean }, true];
@@ -75,6 +93,22 @@ export type Methods = {
   editSharedWidgetData: [{ widget_id: string; public_data: string; cache_time?: number }, true];
   // Within 15 seconds of the query. data ≤ 1024 bytes.
   answerWidgetQuery: [{ widget_query_id: string; data?: string }, true];
+  // At most 50 results, cache_time defaults to 300 seconds.
+  answerInlineQuery: [
+    {
+      inline_query_id: string;
+      results: readonly InlineQueryResultArticle[];
+      cache_time?: number;
+      is_personal?: boolean;
+      button?: InlineQueryResultsButton;
+    },
+    true,
+  ];
+  // Settings left out stay as they are. Inline feedback: 1 sends every chosen result, 0 none.
+  setMySettings: [
+    { supports_inline_queries?: boolean; inline_feedback_share_denominator?: 0 | 1 | 10 | 100 | 1000 },
+    true,
+  ];
   getMyName: [Language, { name: string }];
   setMyName: [Language & { name: string }, true];
   getMyDescription: [Language, { description: string }];

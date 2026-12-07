@@ -8,8 +8,8 @@ import { describeError, type Log } from "#shared/log/index.ts";
 import {
   type Chat,
   isBlockedByUser,
+  type Me,
   parseCommand,
-  type Telegram,
   type Update,
   type User,
   updateType,
@@ -30,18 +30,11 @@ export const createHandleUpdate = (
   users: Users,
   chatDal: ChatDal,
   events: Events,
-  telegram: Telegram,
+  me: Me,
   log: Log,
 ) => {
   // The bot's username tells `/help@CoinbeatBot` from a command for another bot in a group.
-  let me: Promise<User> | undefined;
-  const botName = async () => {
-    me ??= telegram.call("getMe", {}).catch((error: unknown) => {
-      me = undefined;
-      throw error;
-    });
-    return (await me).username ?? "";
-  };
+  const botName = async () => (await me()).username ?? "";
   // A group speaks the language its admins chose, else the sender's.
   const langOf = async (from: User, chat: Chat) => {
     const chosen = chat.type === "private" ? undefined : (await chatDal.find(chat.id))?.lang;
@@ -97,6 +90,6 @@ createHandleUpdate.inject = [
   "users",
   "chatDal",
   "events",
-  "telegram",
+  "me",
   "log",
 ] as const;

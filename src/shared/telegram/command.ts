@@ -20,6 +20,10 @@ export const isBlockedByUser = (error: unknown): boolean =>
 export const isWidgetNotAllowed = (error: unknown): boolean =>
   error instanceof TelegramError && error.description.includes("INPUT_MEDIA_WIDGET_NOT_ALLOWED");
 
+// The group doesn't let the bot send widgets: it needs the right to send other messages (stickers, GIFs, games).
+export const isMissingRights = (error: unknown): boolean =>
+  error instanceof TelegramError && error.code === 400 && error.description.includes("not enough rights");
+
 // Text for parse_mode HTML: user-given parts go through this.
 export const escapeHtml = (text: string): string =>
   text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");

@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 import { TelegramError } from "./client.ts";
-import { escapeHtml, isBlockedByUser, isWidgetNotAllowed, parseCommand } from "./command.ts";
+import { escapeHtml, isBlockedByUser, isMissingRights, isWidgetNotAllowed, parseCommand } from "./command.ts";
 
 test.each([
   ["/start", { name: "start", args: "" }],
@@ -33,6 +33,14 @@ test.each([
   [new Error("INPUT_MEDIA_WIDGET_NOT_ALLOWED"), false],
 ])("%p means widgets are closed to the bot: %p", (error, closed) => {
   expect(isWidgetNotAllowed(error)).toBe(closed);
+});
+
+test.each([
+  [new TelegramError("sendWidget", 400, "Bad Request: not enough rights to send other messages to the chat"), true],
+  [new TelegramError("sendWidget", 403, "Forbidden: bot is not a member of the supergroup chat"), false],
+  [new Error("not enough rights"), false],
+])("%p means the group keeps widgets from the bot: %p", (error, missing) => {
+  expect(isMissingRights(error)).toBe(missing);
 });
 
 test("escapes the characters HTML parse mode reads", () => {

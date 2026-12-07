@@ -41,7 +41,7 @@ import type { Log } from "#shared/log/index.ts";
 import { createBinance, createCbr, createCoinGecko, createOkx } from "#shared/providers/index.ts";
 import { createKeyedLimiter, createRateLimiter } from "#shared/rate-limit/index.ts";
 import { openWebSocket } from "#shared/socket/index.ts";
-import { createTelegram, GROUP_RATE, TELEGRAM_RATE } from "#shared/telegram/index.ts";
+import { createMe, createTelegram, GROUP_RATE, TELEGRAM_RATE } from "#shared/telegram/index.ts";
 import { systemClock } from "#shared/time/index.ts";
 import { createRunCallback, createRunCommand, createRunMessage } from "./commands.ts";
 import { createPolling } from "./polling.ts";
@@ -61,6 +61,7 @@ const provideBelow = (config: Config, log: Log, db: Database) =>
     .provideFactory("limiter", createRateLimiter)
     .provideFactory("groupLimiter", () => createKeyedLimiter(GROUP_RATE, systemClock))
     .provideFactory("telegram", createTelegram)
+    .provideFactory("me", createMe)
     .provideFactory("binance", createBinance)
     .provideFactory("okx", createOkx)
     .provideFactory("coinGecko", createCoinGecko)
@@ -91,6 +92,7 @@ export const createContainer = (config: Config, log: Log, db: Database, widgetBu
     .provideValue("clock", below.resolve("clock"))
     .provideValue("widgetBuilds", widgetBuilds)
     .provideValue("telegram", below.resolve("telegram"))
+    .provideValue("me", below.resolve("me"))
     .provideValue("binance", below.resolve("binance"))
     .provideValue("okx", below.resolve("okx"))
     .provideValue("market", below.resolve("market"))

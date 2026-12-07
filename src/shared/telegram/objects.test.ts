@@ -18,7 +18,8 @@ test.each<[Update, UpdateType | "unknown"]>([
     },
     "shared_widget_query",
   ],
-  [{ update_id: 5 }, "unknown"],
+  [{ update_id: 5, chosen_inline_result: { result_id: "77", from: user, query: "btc" } }, "chosen_inline_result"],
+  [{ update_id: 6 }, "unknown"],
 ])("update %# is %s", (update, type) => {
   expect(updateType(update)).toBe(type);
 });

@@ -40,10 +40,20 @@ export type Message = {
   widget?: Widget;
 };
 
+// A button that opens a chat picker, then the bot's inline mode there with `query` typed in.
+export type SwitchInlineQueryChosenChat = {
+  query?: string;
+  allow_user_chats?: boolean;
+  allow_bot_chats?: boolean;
+  allow_group_chats?: boolean;
+  allow_channel_chats?: boolean;
+};
+
 export type InlineKeyboardButton = {
   text: string;
   callback_data?: string;
   url?: string;
+  switch_inline_query_chosen_chat?: SwitchInlineQueryChosenChat;
 };
 
 export type InlineKeyboardMarkup = { inline_keyboard: InlineKeyboardButton[][] };
@@ -67,7 +77,21 @@ export type ChatMemberUpdated = {
   new_chat_member: { status: ChatMemberStatus; user: User };
 };
 
-export type InlineQuery = { id: string; from: User; query: string; offset: string; chat_type?: string };
+// The bot itself, from getMe: inline mode is on when `supports_inline_queries`.
+export type Bot = User & { supports_inline_queries?: boolean };
+
+// `chat_type` is where the user types: `sender` is their private chat with the bot.
+export type InlineQuery = {
+  id: string;
+  from: User;
+  query: string;
+  offset: string;
+  chat_type?: "sender" | "private" | "group" | "supergroup" | "channel";
+};
+
+// An inline result the user sent. Telegram reports it only with inline feedback on, and gives
+// `inline_message_id` only to a message with a keyboard.
+export type ChosenInlineResult = { result_id: string; from: User; inline_message_id?: string; query: string };
 
 // Coinbeat reads only `data` queries. TON wallet queries (`sign_data`, `sent_transaction`) keep their type alone.
 export type WidgetQueryType = { type: "data" } | { type: "sign_data" } | { type: "sent_transaction" };
@@ -101,6 +125,7 @@ export type Update = {
   edited_message?: Message;
   callback_query?: CallbackQuery;
   inline_query?: InlineQuery;
+  chosen_inline_result?: ChosenInlineResult;
   my_chat_member?: ChatMemberUpdated;
   widget_query?: WidgetQuery;
   shared_widget_query?: SharedWidgetQuery;
@@ -113,6 +138,7 @@ export const UPDATE_TYPES: readonly UpdateType[] = [
   "edited_message",
   "callback_query",
   "inline_query",
+  "chosen_inline_result",
   "my_chat_member",
   "widget_query",
   "shared_widget_query",

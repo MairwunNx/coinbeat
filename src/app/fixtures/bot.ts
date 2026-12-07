@@ -28,7 +28,7 @@ import type { AnyWidgetQuery } from "#features/widget-query/index.ts";
 import type { WidgetInput } from "#shared/codec/index.ts";
 import { migrate, openTestDatabase } from "#shared/db/index.ts";
 import { createLog } from "#shared/log/index.ts";
-import { createFakeTelegram, type Method, type Update, type User } from "#shared/telegram/index.ts";
+import { createFakeTelegram, createMe, type Method, type Update, type User } from "#shared/telegram/index.ts";
 import { createFakeClock } from "#shared/time/index.ts";
 import { createRunCallback, createRunCommand, createRunMessage } from "../commands.ts";
 import { MIGRATIONS } from "../migrations/index.ts";
@@ -115,7 +115,7 @@ export const openBot = async (fail: Partial<Record<Method, () => never>> = {}) =
     users,
     chatDal,
     events,
-    telegram,
+    createMe(telegram),
     log,
   );
   return { db, handle, calls, users, events, answered, lines, clock };
