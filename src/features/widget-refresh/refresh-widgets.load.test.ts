@@ -6,7 +6,7 @@ import { createRateLimiter } from "#shared/rate-limit/index.ts";
 import { createTelegram, type Fetch, TELEGRAM_RATE } from "#shared/telegram/index.ts";
 import { createFakeClock } from "#shared/time/index.ts";
 import { fakeMarket, fakeWidgetDal } from "./fixtures/fakes.ts";
-import { createRefreshWidgetsAction, EDIT_INTERVAL_MS } from "./refresh-widgets.action.ts";
+import { createRefreshWidgetsAction, EDIT_INTERVAL_MS, MIN_EDIT_GAP_MS } from "./refresh-widgets.action.ts";
 
 // A thousand shared widgets of four coins each, prices moving every moment, three rounds as the scheduler runs
 // them, a flood wait in the middle, and a user's query in the thick of it. Telegram here is a mock behind the real
@@ -70,12 +70,12 @@ test(`${WIDGETS} widgets stay within Telegram's limits`, async () => {
   // every widget edited once per round, the flooded edit sent again
   expect(edits).toHaveLength(WIDGETS * ROUNDS + 1);
 
-  // each widget at most once per 5 seconds: Telegram allows once a second
+  // each widget at most once per 4 seconds: Telegram allows once a second
   const lastEdit = new Map<string, number>();
   for (const { at, params } of edits) {
     const id = params.widget_id ?? "";
     const previous = lastEdit.get(id);
-    if (previous !== undefined) expect(at - previous).toBeGreaterThanOrEqual(EDIT_INTERVAL_MS);
+    if (previous !== undefined) expect(at - previous).toBeGreaterThanOrEqual(MIN_EDIT_GAP_MS);
     lastEdit.set(id, at);
   }
 

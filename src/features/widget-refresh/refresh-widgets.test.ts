@@ -53,11 +53,11 @@ test("edits every widget once with a cache time of 5 seconds, then only those wh
   expect(marked.map((mark) => mark.ids)).toEqual([["a", "b"], ["b"]]);
 });
 
-test("waits 5 seconds between two edits of one widget", async () => {
+test("waits 4 seconds between two edits of one widget", async () => {
   const { refresh, clock, prices, edits } = setup([widget("a", ["BTC"])]);
   await refresh();
   prices.set("BTC", 101);
-  await clock.sleep(4999);
+  await clock.sleep(3999);
   await refresh();
   expect(edits).toHaveLength(1);
   await clock.sleep(1);

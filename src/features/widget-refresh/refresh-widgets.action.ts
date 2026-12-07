@@ -11,6 +11,9 @@ const ACTIVE_MS = 30 * 86_400_000;
 // the apps that show it ask for new data as often: cache_time.
 export const EDIT_INTERVAL_MS = 5000;
 const CACHE_TIME = 5;
+// Rounds start every 5 seconds, but an edit lands anywhere in its round: a slow round, a cold cache, must not make
+// the next one skip the widget. 4 seconds between two edits is still four times what Telegram allows.
+export const MIN_EDIT_GAP_MS = 4000;
 // Edits go out a few at a time, so a user's call never queues behind a thousand of them in the rate limiter.
 const CONCURRENCY = 4;
 // A widget Telegram refused rests for 10 minutes instead of failing every round.
@@ -76,7 +79,7 @@ export const createRefreshWidgetsAction = (
     await eachLimited(widgets, CONCURRENCY, async (widget) => {
       if (refused.has(widget.id)) return;
       const last = edited.get(widget.id);
-      if (last && clock.now() - last.at < EDIT_INTERVAL_MS) return;
+      if (last && clock.now() - last.at < MIN_EDIT_GAP_MS) return;
       const data = await dataOf(round, widget);
       if (!data || data.content === last?.content) return;
       if (await refresh(widget, data)) done.push(widget.id);

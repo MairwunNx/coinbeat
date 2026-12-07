@@ -53,7 +53,7 @@ The tests read responses recorded from the real APIs in `fixtures/` folders and 
 
 ### Shared widgets
 
-Every widget is shared. `features/new-widget` hashes the coins in their order, the quote, the language, and the build into `config_hash`: the first send creates the widget with `sendWidget`, every later one sends it again with `sendSharedWidget`. A new build makes new widgets, the old ones keep their code. `features/widget-refresh` runs a round every 5 seconds (`app/repeat.ts`): each widget sent within 30 days gets `editSharedWidgetData` with `cache_time` 5 when its data changed, at most every 5 seconds, four edits at a time through the shared rate limiter, so a user's call never waits behind a whole round. `features/widget-query` answers a period tab from the market's cache within 10 seconds, an empty answer when it has nothing.
+Every widget is shared. `features/new-widget` hashes the coins in their order, the quote, the language, and the build into `config_hash`: the first send creates the widget with `sendWidget`, every later one sends it again with `sendSharedWidget`. A new build makes new widgets, the old ones keep their code. `features/widget-refresh` runs a round every 5 seconds (`app/repeat.ts`): each widget sent within 30 days gets `editSharedWidgetData` with `cache_time` 5 when its data changed, at least 4 seconds after its last edit, four edits at a time through the shared rate limiter, so a user's call never waits behind a whole round. `features/widget-query` answers a period tab from the market's cache within 10 seconds, an empty answer when it has nothing.
 
 ## Development
 
@@ -69,7 +69,7 @@ bun run market  # live prices of the catalog in USD, RUB, and BTC from the real 
 bun run send-widget <chat id> <language> <quote> <coin…>  # send a widget the way /new will, a manual check
 ```
 
-A local run needs `TELEGRAM_BOT_TOKEN` and a writable database: `DATABASE_URL=sqlite://data/coinbeat.db bun start` (`data/` is in `.gitignore`). `src/shared/config` lists every variable and checks them on start. `TELEGRAM_TEST_SERVER=true` with a test bot's token runs the bot in Telegram's test environment, where widgets also work in groups, inline mode, and forwards.
+A local run needs `TELEGRAM_BOT_TOKEN` and a writable database: `DATABASE_URL=sqlite://data/coinbeat.db bun start` (`data/` is in `.gitignore`). `src/shared/config` lists every variable and checks them on start. `TELEGRAM_TEST_SERVER=true` with the test bot's token runs the bot in Telegram's test environment, where widgets also work in groups, inline mode, and forwards. Give it a database of its own (`sqlite://data/coinbeat-test.db`): widget ids of one environment mean nothing in the other.
 
 The database tests run on SQLite in memory. To run them on Postgres too, start one in Docker and point `TEST_POSTGRES_URL` at it:
 
@@ -84,4 +84,4 @@ TEST_POSTGRES_URL=postgres://postgres:postgres@localhost:5432/postgres bun test
 
 - One short line in English in the imperative mood, no body, no trailers: `Add widget codec`, `Wire Binance stream`. One logical change per commit, and each commit builds and passes `bun run check` and `bun test`.
 - `CHANGELOG.md` holds a section per version, each point with an emoji and a bold first phrase about what the user gets. The release workflow takes the notes from it.
-- Secrets come from the owner's `infrastructure/secrets.toml` (section `[coinbeat]`). Before `gh secret set`, the first image in ghcr, a deploy, or a change in `infrastructure`, ask the owner.
+- Secrets come from the owner's `infrastructure/secrets.toml` (section `[coinbeat]`: `COINBEAT_TELEGRAM_BOT_TOKEN` for production, `COINBEAT_TEST_TELEGRAM_BOT_TOKEN` for the test environment). Before `gh secret set`, the first image in ghcr, a deploy, or a change in `infrastructure`, ask the owner.
