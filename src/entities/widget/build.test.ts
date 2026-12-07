@@ -2,8 +2,8 @@ import { describe, expect, test } from "bun:test";
 import { CATALOGS, LANGUAGES } from "#shared/i18n/index.ts";
 import { buildWidget, HTML_LIMIT, labelsOf, minifyCss, ZLIB_LIMIT } from "./build.ts";
 
-// Telegram counts with zlib, Bun's deflate can land some bytes apart: the test keeps a margin.
-const MARGIN = 60;
+// Bun's deflate writes a few bytes more than zlib, so a widget that fits here fits Telegram too.
+const MARGIN = 0;
 const builds = new Map(await Promise.all(LANGUAGES.map(async (lang) => [lang, await buildWidget(lang)] as const)));
 
 describe.each(LANGUAGES)("%s", (lang) => {
@@ -43,7 +43,7 @@ describe("labelsOf", () => {
   });
 
   test("a language without its strings yet speaks English", () => {
-    expect(labelsOf("de", { en: CATALOGS["en"] ?? ({} as never) })).toEqual(labelsOf("en"));
+    expect(labelsOf("de", { en: CATALOGS["en"] ?? ({} as never) })).toEqual({ ...labelsOf("en"), WIDGET_LANG: '"de"' });
   });
 });
 

@@ -10,10 +10,10 @@ export const ZLIB_LIMIT = 4096;
 
 const ENTRY = join(import.meta.dir, "client", "main.ts");
 
-// Until the first data arrives, a blurred made-up wave stands in for the chart.
+// Until the first data arrives the loading plate stands alone. In Telegram the data comes with the message, and the
+// script draws the widget at once.
 const placeholder = (lang: string) =>
-  `<div class="w" id="w"${isRtl(lang) ? ' dir="rtl"' : ""}><div class="ch"><svg class="bz u">` +
-  '<path class="ln" d="M0 90C50 40 90 100 150 60S250 10 360 45"/></svg><div class="ms" id="ms"></div></div></div>';
+  `<div class="w" id="w"${isRtl(lang) ? ' dir="rtl"' : ""}><div class="ch"><div class="ms" id="ms"></div></div></div>`;
 
 // Bun's CSS minifier turns light-dark() into a polyfill and expands system-ui, both wrong in Telegram's web view,
 // so the styles only lose comments and whitespace.
@@ -31,6 +31,7 @@ export const labelsOf = (lang: string, catalogs?: Readonly<Record<string, Catalo
   const t = createTranslator(lang, catalogs);
   const periods = Object.fromEntries(PERIODS.map((period) => [period, t(`widget.period.${period}`)]));
   const labels = {
+    WIDGET_LANG: lang,
     WIDGET_LOW: t("widget.low"),
     WIDGET_HIGH: t("widget.high"),
     WIDGET_MARKET_CAP: t("widget.marketCap"),

@@ -40,15 +40,6 @@ body {
 }
 .rr {
   margin-top: 6px;
-  background: none;
-  padding: 0;
-}
-.rr button {
-  padding: 5px 0;
-  font-size: 12px;
-}
-.rr .on {
-  background: var(--s);
 }
 .hd {
   display: flex;
@@ -124,15 +115,6 @@ svg {
   stroke-linejoin: round;
   stroke-linecap: round;
 }
-.g0 {
-  stop-opacity: 0.28;
-}
-.g1 {
-  stop-opacity: 0;
-}
-stop {
-  stop-color: currentColor;
-}
 #sd {
   fill: currentColor;
   stroke: var(--b);
@@ -150,18 +132,25 @@ stop {
   border-radius: 50%;
   background: currentColor;
 }
-.dt:after {
-  content: "";
+/* Telegram animates real elements, not ::after: the pulse is a child. */
+.dt i {
   position: absolute;
-  inset: -2px;
+  top: -2px;
+  right: -2px;
+  bottom: -2px;
+  left: -2px;
   border-radius: 50%;
   border: 1.5px solid;
   animation: p 1.8s ease-out infinite;
 }
 @keyframes p {
+  from {
+    transform: scale(1);
+    opacity: 1;
+  }
   to {
     transform: scale(3);
-    border-color: transparent;
+    opacity: 0;
   }
 }
 .tp {
@@ -182,7 +171,10 @@ stop {
 }
 .ms {
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   display: grid;
   place-items: center;
   color: var(--h);

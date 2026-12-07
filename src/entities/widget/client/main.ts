@@ -7,6 +7,7 @@ import { SKELETON } from "./skeleton.ts";
 
 const widget = window.TelegramWidget;
 const $ = (id: string) => document.getElementById(id) as HTMLElement;
+const colorOf = (id: string) => getComputedStyle($(id)).color;
 
 let data: WidgetData | undefined;
 let symbol = read("s") ?? "";
@@ -35,7 +36,7 @@ const coin = () => data?.coins.find((c) => c.sym === symbol) ?? data?.coins[0];
 
 const current = (c = coin()): Series | undefined => data && c && seriesOf(c, data.quote, period);
 
-const price = (value: number, compact?: boolean) => money(value, data?.quote ?? "", !!data?.crypto, compact);
+const price = (value: number, short?: boolean) => (data ? money(value, data, short) : "");
 
 // Coin tabs carry a ticker, period tabs a period key: `BTC`, `w`.
 const button = (value: string, label: string, on: boolean) =>
@@ -93,7 +94,7 @@ const draw = (): void => {
   $("r0").textContent = `${LOW} ${PERIOD_LABELS[period]}`;
   $("r1").textContent = `${HIGH} ${PERIOD_LABELS[period]}`;
   $("mc").innerHTML = c.cap ? price(c.cap, true) : "—";
-  $("vo").innerHTML = price(c.vol, true);
+  $("vo").innerHTML = c.vol ? price(c.vol, true) : "—";
   width ||= $("ch").clientWidth;
   dot.style.display = s ? "" : "none";
   if (s || !busy) {
@@ -110,10 +111,10 @@ const draw = (): void => {
   const trend = s.ch < 0 ? "d" : "u";
   $("pl").className = `pl ${trend}`;
   $("pl").textContent = `${s.ch < 0 ? "▼ " : "▲ +"}${Math.abs(s.ch).toFixed(2)}%`;
-  $("lo").innerHTML = price(s.lo);
-  $("hi").innerHTML = price(s.hi);
+  $("lo").innerHTML = price(s.lo, true);
+  $("hi").innerHTML = price(s.hi, true);
   $("sv").setAttribute("class", trend);
-  $("sv").innerHTML = chart(s, width);
+  $("sv").innerHTML = chart(s, width, colorOf("sv"));
   dot.style.left = `${width - 12}px`;
   dot.style.top = `${y(s, s.p)}px`;
   dot.className = `dt ${trend}`;
@@ -162,9 +163,23 @@ function bind(): void {
   }).observe(area);
 }
 
+// Telegram fades a colour only through animate() and only between plain colours: the price takes the trend's class
+// for a moment to read its colour, then fades from it to its own.
+const flash = (trend: string): void => {
+  const own = colorOf("big");
+  $("big").className = `big ${trend}`;
+  const lit = colorOf("big");
+  $("big").className = "big";
+  $("big").animate([{ color: lit }, { color: own }], 900);
+};
+
+// New data redraws the widget. A new price of the coin on screen flashes green when it rose, red when it fell.
 const load = (): void => {
+  const was = coin()?.p;
   data = decodePublicData(widget.publicData);
+  const now = coin()?.p ?? 0;
   draw();
+  if (was && was !== now) flash(now > was ? "u" : "d");
   widget.ready();
 };
 

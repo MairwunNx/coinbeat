@@ -41,7 +41,7 @@ One Bun package. `src/` follows FAA:
 
 Imports go only downward: app → features → entities → shared. Never feature → feature, never entity → entity. Imports keep the `.ts` extension. Another slice or layer comes through its `index.ts` by alias: `#shared/i18n/index.ts`, `#entities/widget/index.ts` (the `imports` map in `package.json`). Inside a slice use `./` or one `../`, never `../../`: Biome rejects it. No global barrels.
 
-The widget's code in `src/entities/widget/client/` runs in Telegram's web view, so `tsconfig.client.json` checks it with the DOM and `tsconfig.json` leaves it out (the same goes for the preview page in `scripts/preview/`). `src/entities/widget/build.ts` bundles it once per language: Telegram takes at most 4096 bytes after zlib level 9, and `build.test.ts` keeps every language 60 bytes under that. Count every byte you add to the widget: run `bun run widgets` before and after.
+The widget's code in `src/entities/widget/client/` runs in Telegram's web view, so `tsconfig.client.json` checks it with the DOM and `tsconfig.json` leaves it out (the same goes for the preview page in `scripts/preview/`). `src/entities/widget/build.ts` bundles it once per language: Telegram takes at most 4096 bytes after zlib level 9, and `build.test.ts` holds every language to that by Bun's deflate, a few bytes stricter than zlib. Count every byte you add to the widget: run `bun run widgets` before and after. Sent widgets keep their code forever, so `public_data` only grows: a new field goes at the end of its record.
 
 ### Market data
 

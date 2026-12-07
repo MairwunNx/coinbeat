@@ -44,12 +44,12 @@ test("edits every widget once with a cache time of 5 seconds, then only those wh
     ["a", 5],
     ["b", 5],
   ]);
-  expect(edits[0]?.public_data).toStartWith("1000,USD,|BTC,100,");
+  expect(edits[0]?.public_data).toMatch(/^1000,USD,\$,,[^|]*\|BTC,100,/);
 
   await clock.sleep(5000);
   prices.set("ETH", 101);
   expect(await refresh()).toEqual({ widgets: 2, edited: 1 });
-  expect(edits.at(-1)?.public_data).toStartWith("1005,USD,|ETH,101,");
+  expect(edits.at(-1)?.public_data).toMatch(/^1005,USD,\$,,[^|]*\|ETH,101,/);
   expect(marked.map((mark) => mark.ids)).toEqual([["a", "b"], ["b"]]);
 });
 
@@ -65,11 +65,12 @@ test("waits 4 seconds between two edits of one widget", async () => {
   expect(edits).toHaveLength(2);
 });
 
-test("asks the market once per coins and quote, whatever the languages", async () => {
+test("asks the market once per coins and quote, and writes each widget in its language", async () => {
   const { refresh, asked, edits } = setup([widget("a", ["BTC", "ETH"]), widget("b", ["BTC", "ETH"], "ru")]);
   await refresh();
   expect(asked).toEqual(["BTC,ETH USD"]);
-  expect(edits[0]?.public_data).toBe(edits[1]?.public_data);
+  expect(edits[0]?.public_data).toContain(",12T;");
+  expect(edits[1]?.public_data).toContain(`,12${String.fromCharCode(160)}трлн;`);
 });
 
 test("a coin without data skips its widgets and no other", async () => {

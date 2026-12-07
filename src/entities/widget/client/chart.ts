@@ -18,12 +18,14 @@ export const x = (s: Series, index: number, width: number): number => (index * (
 export const indexAt = (s: Series, px: number, width: number): number =>
   Math.max(0, Math.min(s.v.length - 1, Math.round((px / (width - 12)) * (s.v.length - 1))));
 
-// The line, its gradient fill, the dashed open price, and the hidden scrubbing line and dot.
-export const chart = (s: Series, width: number): string => {
+// The line, its gradient fill, the dashed open price, and the hidden scrubbing line and dot. Telegram takes a
+// gradient's colour only from the stops' attributes: `color` is the line's computed colour.
+export const chart = (s: Series, width: number, color: string): string => {
   const line = s.v.map((value, i) => `${i ? "L" : "M"}${x(s, i, width).toFixed(1)} ${y(s, value).toFixed(1)}`).join("");
   const open = y(s, s.v[0] ?? s.p).toFixed(1);
   return (
-    '<defs><linearGradient id="g" x2="0" y2="1"><stop class="g0"/><stop class="g1" offset="1"/></linearGradient></defs>' +
+    `<defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="${color}" stop-opacity=".28"/>` +
+    `<stop stop-color="${color}" stop-opacity="0" offset="1"/></linearGradient></defs>` +
     `<line class="bl" x2="${width}" y1="${open}" y2="${open}"/>` +
     `<path d="${line}L${width - 12} ${HEIGHT}L0 ${HEIGHT}Z" fill="url(#g)"/><path class="ln" d="${line}"/>` +
     `<line id="sl" stroke="var(--h)" y2="${HEIGHT}" style="display:none"/><circle id="sd" r="4.5" style="display:none"/>`

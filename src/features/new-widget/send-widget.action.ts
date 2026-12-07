@@ -48,7 +48,7 @@ export const createSendWidgetAction = (
       const message = await telegram.call("sendSharedWidget", { chat_id: input.chatId, widget_id: known.id });
       return record(known.id, input, message);
     }
-    const publicData = toPublicData(await market.widgetInput(input.coins, input.quote));
+    const publicData = toPublicData(await market.widgetInput(input.coins, input.quote), input.lang);
     const message = await telegram.call("sendWidget", {
       chat_id: input.chatId,
       html,

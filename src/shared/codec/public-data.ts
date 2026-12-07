@@ -1,8 +1,11 @@
+import { affixesOf, unitsOf } from "./money.ts";
 import { packSeries, round, unpackSeries } from "./series.ts";
 
 // What the bot puts into a widget's public_data, one coin per `|` section:
-// `<t>,<quote>,<1 if crypto>|<SYM>,<price>,<chg24%>,<low>,<high>,<mcap>,<vol24>,<points>,<name>,<color>,<glyph>|…`
-// t is the unix time of the last point, the points are the day: 96 of 15 minutes.
+// `<t>,<quote>,<prefix>,<suffix>,<units>|<SYM>,<price>,<chg24%>,<low>,<high>,<mcap>,<vol24>,<points>,<name>,<color>,<glyph>|…`
+// t is the unix time of the last point, the points are the day: 96 of 15 minutes. The prefix and the suffix go around
+// every price, the units shorten big numbers (see unitsOf), both in the widget's language.
+// Widgets already sent keep their code: a new field goes at the end of its record, never in between.
 export const PUBLIC_DATA_LIMIT = 1024;
 export const MAX_COINS = 4;
 
@@ -43,7 +46,16 @@ export type WidgetCoin = {
   glyph: string;
 };
 
-export type WidgetData = { t: number; quote: string; crypto: boolean; coins: WidgetCoin[] };
+// pre and suf go around every price: “$” and “”, “” and “ ₽”. u holds the units of big numbers, each a power of ten
+// and its word, the largest first: “12 трлн”, “9 млрд”, …
+export type WidgetData = {
+  t: number;
+  quote: string;
+  pre: string;
+  suf: string;
+  u: string[];
+  coins: WidgetCoin[];
+};
 
 // A comma or a bar inside a name would split the record.
 const clean = (text = "") => text.replace(/[,|]/g, "");
@@ -65,13 +77,31 @@ const encodeCoin = (coin: CoinInput): string => {
   ].join(",");
 };
 
-export const encodePublicData = (data: WidgetInput): string =>
-  [[data.time, data.quote, data.crypto ? 1 : ""].join(","), ...data.coins.map(encodeCoin)].join("|");
+// The prices are written the way `lang` writes them.
+export const encodePublicData = (data: WidgetInput, lang: string): string => {
+  const [prefix, suffix] = affixesOf(lang, data.quote, data.crypto);
+  const head = [data.time, data.quote, clean(prefix), clean(suffix), unitsOf(lang)].join(",");
+  return [head, ...data.coins.map(encodeCoin)].join("|");
+};
 
 // A coin the bot has no catalog entry for gets a grey circle with its first letter and its ticker for a name.
 // The last point of the day is the live price.
 // The fields of a coin's record. The last three are empty or missing for a coin outside the catalog.
-type Fields = [string, string, string, string, string, string, string, string, string?, string?, string?];
+type Fields = [
+  string,
+  string,
+  string,
+  string,
+  string,
+  string,
+  string,
+  string,
+  string,
+  string,
+  string?,
+  string?,
+  string?,
+];
 
 const decodeCoin = (record: string): WidgetCoin => {
   const [sym, price, change, low, high, cap, vol, points, name, color, glyph] = record.split(",") as Fields;
@@ -95,6 +125,6 @@ const decodeCoin = (record: string): WidgetCoin => {
 export const decodePublicData = (text: string | null | undefined): WidgetData | undefined => {
   if (!text) return undefined;
   const [head = "", ...records] = text.split("|");
-  const [time, quote, crypto] = head.split(",") as [string, string, string?];
-  return { t: +time, quote, crypto: !!crypto, coins: records.map(decodeCoin) };
+  const [time, quote, pre = "", suf = "", units = ""] = head.split(",") as [string, string, string?, string?, string?];
+  return { t: +time, quote, pre, suf, u: units.split(";"), coins: records.map(decodeCoin) };
 };

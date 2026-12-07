@@ -1,18 +1,18 @@
 import type { TelegramWidget } from "#entities/widget/client/telegram.ts";
 import { answer, createMarket, publicData, tick } from "./mock.ts";
 
-// Seven chats side by side: themes, widths, viewer locales, interface languages, and currencies. A tick every two
+// Seven chats side by side: themes, widths, languages, and currencies. A tick every two
 // seconds, a period answer after 1.8 s. With #test in the address the page taps tabs and scrubs a chart by itself.
-type Frame = { theme: "light" | "dark"; width: number; locale: string; ui: string; quote: string; coins: string[] };
+type Frame = { theme: "light" | "dark"; width: number; ui: string; quote: string; coins: string[] };
 
 const FRAMES: Frame[] = [
-  { theme: "light", width: 340, locale: "ru-RU", ui: "ru", quote: "RUB", coins: ["BTC", "DOGE", "LTC", "ADA"] },
-  { theme: "dark", width: 340, locale: "en-US", ui: "en", quote: "USD", coins: ["BNB", "TRX", "DOT", "LTC"] },
-  { theme: "dark", width: 270, locale: "de-DE", ui: "de", quote: "EUR", coins: ["ETH", "SOL", "ADA"] },
-  { theme: "light", width: 270, locale: "en-US", ui: "en", quote: "BTC", coins: ["ETH", "DOGE", "PEPE", "TON"] },
-  { theme: "dark", width: 300, locale: "ar-EG", ui: "ar", quote: "USD", coins: ["BTC", "ETH", "TON"] },
-  { theme: "light", width: 300, locale: "fa-IR", ui: "fa", quote: "USDT", coins: ["PEPE", "DOGE", "TRX"] },
-  { theme: "light", width: 300, locale: "ru-RU", ui: "ru", quote: "USD", coins: [] },
+  { theme: "light", width: 340, ui: "ru", quote: "RUB", coins: ["BTC", "DOGE", "LTC", "ADA"] },
+  { theme: "dark", width: 340, ui: "en", quote: "USD", coins: ["BNB", "TRX", "DOT", "LTC"] },
+  { theme: "dark", width: 270, ui: "de", quote: "EUR", coins: ["ETH", "SOL", "ADA"] },
+  { theme: "light", width: 270, ui: "en", quote: "BTC", coins: ["ETH", "DOGE", "PEPE", "TON"] },
+  { theme: "dark", width: 300, ui: "ar", quote: "USD", coins: ["BTC", "ETH", "TON"] },
+  { theme: "light", width: 300, ui: "fa", quote: "USDT", coins: ["PEPE", "DOGE", "TRX"] },
+  { theme: "light", width: 300, ui: "ru", quote: "USD", coins: [] },
 ];
 
 const THEMES = {
@@ -47,7 +47,7 @@ window.coinbeatPreview = (child, index) => {
   if (!frame) return;
   const handlers: (() => void)[] = [];
   const widget = {
-    publicData: frame.coins.length ? publicData(market, frame.quote, frame.coins) : null,
+    publicData: frame.coins.length ? publicData(market, frame.quote, frame.coins, frame.ui) : null,
     HapticFeedback: { selectionChanged: () => {} },
     onEvent: (_: string, handler: () => void) => handlers.push(handler),
     watchPublicData: () => {},
@@ -61,7 +61,6 @@ window.coinbeatPreview = (child, index) => {
     for (const handler of handlers) handler();
   };
   mocks[index] = { widget, emit };
-  Object.defineProperty(child.navigator, "language", { get: () => frame.locale });
   Object.assign(child, { TelegramWidget: widget });
 };
 
@@ -70,9 +69,7 @@ const frames = FRAMES.map((frame, index) => {
   const phone = document.createElement("div");
   phone.className = "ph";
   phone.style.cssText = `background:${theme.chat};width:${frame.width + 40}px`;
-  const caption = frame.coins.length
-    ? `${frame.locale} · ${frame.quote} · ${frame.ui} · ${frame.width} px`
-    : "No data yet";
+  const caption = frame.coins.length ? `${frame.ui} · ${frame.quote} · ${frame.width} px` : "No data yet";
   phone.innerHTML = `<p class="cap ${frame.theme}">${caption}</p><div class="bub" style="width:${frame.width}px;background:${theme.bg}"><iframe></iframe><span class="tm">13:42</span></div>`;
   document.getElementById("chats")?.append(phone);
   const iframe = phone.querySelector("iframe") as HTMLIFrameElement;
@@ -98,12 +95,14 @@ setInterval(() => {
   mocks.forEach(({ widget, emit }, index) => {
     const frame = FRAMES[index];
     if (!frame?.coins.length) return;
-    widget.publicData = publicData(market, frame.quote, frame.coins);
+    widget.publicData = publicData(market, frame.quote, frame.coins, frame.ui);
     emit();
   });
 }, 2000);
 
-const sizes = FRAMES.flatMap((frame) => (frame.coins.length ? [publicData(market, frame.quote, frame.coins)] : []));
+const sizes = FRAMES.flatMap((frame) =>
+  frame.coins.length ? [publicData(market, frame.quote, frame.coins, frame.ui)] : [],
+);
 const status = document.getElementById("data") as HTMLElement;
 status.textContent = `public_data: up to ${Math.max(...sizes.map((text) => new TextEncoder().encode(text).length))} of 1024 bytes`;
 

@@ -1,5 +1,6 @@
 import type { Market } from "#entities/market/index.ts";
 import { type SharedWidget, toPublicData, type WidgetDal } from "#entities/widget/index.ts";
+import type { WidgetInput } from "#shared/codec/index.ts";
 import { describeError, type Log } from "#shared/log/index.ts";
 import { type Telegram, TelegramError } from "#shared/telegram/index.ts";
 import type { Clock } from "#shared/time/index.ts";
@@ -33,22 +34,26 @@ export const createRefreshWidgetsAction = (
   const edited = new Map<string, { content: string; at: number }>();
   const refused = new Map<string, number>();
 
-  // Widgets in other languages share the data of the same coins and quote: one snapshot per round.
-  const dataOf = (round: Map<string, Promise<Data | undefined>>, { coins, quote }: SharedWidget) => {
+  // Widgets in other languages share the market's data for the same coins and quote: one snapshot per round.
+  const inputOf = (round: Map<string, Promise<WidgetInput | undefined>>, { coins, quote }: SharedWidget) => {
     const key = `${coins.join(",")} ${quote}`;
-    let data = round.get(key);
-    if (!data) {
-      data = market.widgetInput(coins, quote).then(
-        // The content leaves out the time, which moves every round: unchanged prices mean no edit.
-        (input) => ({ data: toPublicData(input), content: toPublicData({ ...input, time: 0 }) }),
-        (error: unknown) => {
-          log.warn("widget.data_failed", { coins: coins.join(","), quote, error: describeError(error) });
-          return undefined;
-        },
-      );
-      round.set(key, data);
+    let input = round.get(key);
+    if (!input) {
+      input = market.widgetInput(coins, quote).catch((error: unknown) => {
+        log.warn("widget.data_failed", { coins: coins.join(","), quote, error: describeError(error) });
+        return undefined;
+      });
+      round.set(key, input);
     }
-    return data;
+    return input;
+  };
+
+  // The content leaves out the time, which moves every round: unchanged prices mean no edit.
+  const dataOf = async (round: Map<string, Promise<WidgetInput | undefined>>, widget: SharedWidget) => {
+    const input = await inputOf(round, widget);
+    return (
+      input && { data: toPublicData(input, widget.lang), content: toPublicData({ ...input, time: 0 }, widget.lang) }
+    );
   };
 
   const refresh = async (widget: SharedWidget, data: Data): Promise<boolean> => {
@@ -74,7 +79,7 @@ export const createRefreshWidgetsAction = (
     for (const id of edited.keys()) if (!live.has(id)) edited.delete(id);
     for (const [id, until] of refused) if (until <= clock.now()) refused.delete(id);
 
-    const round = new Map<string, Promise<Data | undefined>>();
+    const round = new Map<string, Promise<WidgetInput | undefined>>();
     const done: string[] = [];
     await eachLimited(widgets, CONCURRENCY, async (widget) => {
       if (refused.has(widget.id)) return;

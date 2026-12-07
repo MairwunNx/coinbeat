@@ -18,7 +18,7 @@ const COINS: Record<string, Coin> = {
   LTC: { price: 71, supply: 75e6, meta: { name: "Litecoin", color: "345d9d", glyph: "Ł" } },
   ADA: { price: 0.38, supply: 35e9, meta: { name: "Cardano", color: "0033ad", glyph: "₳" } },
   USDT: { price: 1, supply: 110e9, meta: { name: "Tether", color: "26a17b", glyph: "₮" } },
-  TON: { price: 5.2, supply: 2.5e9, meta: { name: "Toncoin", color: "0098ea", glyph: "◆" } },
+  TON: { price: 5.2, supply: 2.5e9, meta: { name: "Toncoin", color: "0098ea", glyph: "💎" } },
   BNB: { price: 580, supply: 146e6, meta: { name: "BNB", color: "f0b90b", glyph: "◈" } },
   TRX: { price: 0.12, supply: 87e9, meta: { name: "TRON", color: "ff060a", glyph: "▽" } },
   DOT: { price: 6.1, supply: 1.4e9, meta: { name: "Polkadot", color: "e6007a", glyph: "●" } },
@@ -81,29 +81,32 @@ const inQuote = (market: Market, symbol: string, quote: string, period: Period):
   return usd.map((value, i) => (cross ? value / (cross[i] ?? 1) : value * (FX[quote] ?? 1)));
 };
 
-export const publicData = (market: Market, quote: string, symbols: readonly string[]): string =>
-  encodePublicData({
-    time: market.time,
-    quote,
-    crypto: quote in market.series,
-    coins: symbols
-      .filter((symbol) => symbol !== quote)
-      .map((symbol) => {
-        const day = inQuote(market, symbol, quote, "d");
-        const price = day.at(-1) ?? 0;
-        const marketCap = (COINS[symbol]?.supply ?? 0) * price;
-        const change = (price / (day[0] ?? price) - 1) * 100;
-        return {
-          symbol,
-          price,
-          change,
-          marketCap,
-          volume: marketCap * 0.03 || price * 1e13,
-          series: day,
-          ...COINS[symbol]?.meta,
-        };
-      }),
-  });
+export const publicData = (market: Market, quote: string, symbols: readonly string[], lang: string): string =>
+  encodePublicData(
+    {
+      time: market.time,
+      quote,
+      crypto: quote in market.series,
+      coins: symbols
+        .filter((symbol) => symbol !== quote)
+        .map((symbol) => {
+          const day = inQuote(market, symbol, quote, "d");
+          const price = day.at(-1) ?? 0;
+          const marketCap = (COINS[symbol]?.supply ?? 0) * price;
+          const change = (price / (day[0] ?? price) - 1) * 100;
+          return {
+            symbol,
+            price,
+            change,
+            marketCap,
+            volume: marketCap * 0.03 || price * 1e13,
+            series: day,
+            ...COINS[symbol]?.meta,
+          };
+        }),
+    },
+    lang,
+  );
 
 // What the bot answers to `request("BTCw")`.
 export const answer = (market: Market, quote: string, data: string): string => {

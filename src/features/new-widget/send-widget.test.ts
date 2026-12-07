@@ -50,7 +50,9 @@ test("the first send creates a shared widget, the next ones send it again", asyn
   expect(calls[0]?.params).toEqual({
     chat_id: 7,
     html: "<b>ru</b>",
-    public_data: "1,RUB,|BTC,2,0.00,1,2,0,0,AP8,,,|ETH,2,0.00,1,2,0,0,AP8,,,",
+    public_data: expect.stringMatching(
+      /^1,RUB,,.?₽,[^|]*трлн[^|]*\|BTC,2,0\.00,1,2,0,0,AP8,,,\|ETH,2,0\.00,1,2,0,0,AP8,,,$/,
+    ),
     allow_queries: true,
     is_shared: true,
   });
