@@ -1,0 +1,100 @@
+import { packSeries, round, unpackSeries } from "./series.ts";
+
+// What the bot puts into a widget's public_data, one coin per `|` section:
+// `<t>,<quote>,<1 if crypto>|<SYM>,<price>,<chg24%>,<low>,<high>,<mcap>,<vol24>,<points>,<name>,<color>,<glyph>|…`
+// t is the unix time of the last point, the points are the day: 96 of 15 minutes.
+export const PUBLIC_DATA_LIMIT = 1024;
+export const MAX_COINS = 4;
+
+export type CoinInput = {
+  readonly symbol: string;
+  readonly price: number;
+  readonly change: number;
+  readonly marketCap: number;
+  readonly volume: number;
+  readonly series: readonly number[];
+  readonly name?: string;
+  readonly color?: string;
+  readonly glyph?: string;
+};
+
+export type WidgetInput = {
+  readonly time: number;
+  readonly quote: string;
+  readonly crypto: boolean;
+  readonly coins: readonly CoinInput[];
+};
+
+// The decoded data, as the widget's script reads it. The script carries every property name, and each byte counts
+// against Telegram's 4096, so the names are short.
+export type WidgetCoin = {
+  sym: string;
+  // the live price and its change over 24 hours, in percent
+  p: number;
+  ch: number;
+  // the day's lowest and highest points, and the points themselves: the last one is the live price
+  lo: number;
+  hi: number;
+  v: number[];
+  cap: number;
+  vol: number;
+  name: string;
+  color: string;
+  glyph: string;
+};
+
+export type WidgetData = { t: number; quote: string; crypto: boolean; coins: WidgetCoin[] };
+
+// A comma or a bar inside a name would split the record.
+const clean = (text = "") => text.replace(/[,|]/g, "");
+
+const encodeCoin = (coin: CoinInput): string => {
+  const { points, low, high } = packSeries(coin.series);
+  return [
+    coin.symbol,
+    round(coin.price),
+    coin.change.toFixed(2),
+    low,
+    high,
+    round(coin.marketCap, 3),
+    round(coin.volume, 3),
+    points,
+    clean(coin.name),
+    clean(coin.color).replace("#", ""),
+    clean(coin.glyph),
+  ].join(",");
+};
+
+export const encodePublicData = (data: WidgetInput): string =>
+  [[data.time, data.quote, data.crypto ? 1 : ""].join(","), ...data.coins.map(encodeCoin)].join("|");
+
+// A coin the bot has no catalog entry for gets a grey circle with its first letter and its ticker for a name.
+// The last point of the day is the live price.
+// The fields of a coin's record. The last three are empty or missing for a coin outside the catalog.
+type Fields = [string, string, string, string, string, string, string, string, string?, string?, string?];
+
+const decodeCoin = (record: string): WidgetCoin => {
+  const [sym, price, change, low, high, cap, vol, points, name, color, glyph] = record.split(",") as Fields;
+  const v = unpackSeries(points, +low, +high);
+  v[v.length - 1] = +price;
+  return {
+    sym,
+    p: +price,
+    ch: +change,
+    lo: +low,
+    hi: +high,
+    v,
+    cap: +cap,
+    vol: +vol,
+    name: name || sym,
+    color: `#${color || "888"}`,
+    glyph: glyph || sym.charAt(0),
+  };
+};
+
+export const decodePublicData = (text: string | null | undefined): WidgetData | undefined => {
+  if (!text) return undefined;
+  const [head = "", ...records] = text.split("|");
+  const [time, quote, crypto] = head.split(",") as [string, string, string?];
+  return { t: +time, quote, crypto: !!crypto, coins: records.map(decodeCoin) };
+};
