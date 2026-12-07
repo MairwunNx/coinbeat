@@ -1,0 +1,26 @@
+[
+  {
+    "id": "bitcoin",
+    "symbol": "btc",
+    "name": "Bitcoin",
+    "current_price": 46508,
+    "market_cap": 935704889495,
+    "total_volume": 44232536695
+  },
+  {
+    "id": "tether",
+    "symbol": "usdt",
+    "name": "Tether",
+    "current_price": 0.999603,
+    "market_cap": 172628439433,
+    "total_volume": 61264646271
+  },
+  {
+    "id": "the-open-network",
+    "symbol": "gram",
+    "name": "Gram (prev. Toncoin)",
+    "current_price": 0.778958,
+    "market_cap": 2277929824,
+    "total_volume": 39051403
+  }
+]

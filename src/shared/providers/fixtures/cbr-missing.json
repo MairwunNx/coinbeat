@@ -1,0 +1,5 @@
+{
+  "error": "Not found",
+  "code": 404,
+  "explanation": "Курс ЦБ РФ на данную дату не установлен или указана ошибочная дата. Проверить: https://www.cbr.ru/currency_base/daily/"
+}

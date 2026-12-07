@@ -1,0 +1,17 @@
+{
+  "Date": "2026-12-05T11:30:00+03:00",
+  "PreviousDate": "2026-12-04T11:30:00+03:00",
+  "Valute": {
+    "USD": { "CharCode": "USD", "Nominal": 1, "Value": 83.3782 },
+    "EUR": { "CharCode": "EUR", "Nominal": 1, "Value": 90.2736 },
+    "UAH": { "CharCode": "UAH", "Nominal": 10, "Value": 18.4026 },
+    "KZT": { "CharCode": "KZT", "Nominal": 100, "Value": 18.2363 },
+    "UZS": { "CharCode": "UZS", "Nominal": 10000, "Value": 69.1532 },
+    "TRY": { "CharCode": "TRY", "Nominal": 10, "Value": 16.4003 },
+    "BRL": { "CharCode": "BRL", "Nominal": 1, "Value": 14.8725 },
+    "INR": { "CharCode": "INR", "Nominal": 100, "Value": 89.6124 },
+    "IDR": { "CharCode": "IDR", "Nominal": 10000, "Value": 45.238 },
+    "CNY": { "CharCode": "CNY", "Nominal": 1, "Value": 12.4365 },
+    "GBP": { "CharCode": "GBP", "Nominal": 1, "Value": 108.2082 }
+  }
+}
