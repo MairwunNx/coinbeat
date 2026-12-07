@@ -8,8 +8,12 @@ export type TelegramOptions = {
   testServer: boolean;
 };
 
+// Telegram posts updates to `url` with `secret` in a header, instead of the bot asking with getUpdates.
+export type WebhookOptions = { url: string; secret: string };
+
 export type Config = {
   telegram: TelegramOptions;
+  webhook: WebhookOptions | undefined;
   adminIds: readonly number[];
   databaseUrl: string;
   port: number;
@@ -54,6 +58,14 @@ export const parseConfig = (env: Env, fallbackVersion: string): Config => {
   const testServer = (value("TELEGRAM_TEST_SERVER") ?? "false").toLowerCase();
   if (!["true", "false", "1", "0"].includes(testServer)) problems.push("TELEGRAM_TEST_SERVER must be true or false");
 
+  const webhookUrl = value("TELEGRAM_WEBHOOK_URL");
+  const webhookSecret = value("TELEGRAM_WEBHOOK_SECRET");
+  if (webhookUrl && !isUrl(webhookUrl, ["https:"])) problems.push("TELEGRAM_WEBHOOK_URL must be an https URL");
+  if (webhookUrl && !webhookSecret)
+    problems.push("TELEGRAM_WEBHOOK_SECRET is required with TELEGRAM_WEBHOOK_URL: Telegram sends it with every update");
+  else if (webhookSecret && !/^[\w-]{1,256}$/.test(webhookSecret))
+    problems.push("TELEGRAM_WEBHOOK_SECRET must be 1-256 characters: letters, digits, _ and -");
+
   const adminIds = (value("TELEGRAM_ADMIN_IDS") ?? "")
     .split(/[\s,]+/)
     .filter(Boolean)
@@ -78,6 +90,7 @@ export const parseConfig = (env: Env, fallbackVersion: string): Config => {
       apiUrl: apiUrl.replace(/\/+$/, ""),
       testServer: testServer === "true" || testServer === "1",
     },
+    webhook: webhookUrl ? { url: webhookUrl, secret: webhookSecret as string } : undefined,
     adminIds,
     databaseUrl,
     port,

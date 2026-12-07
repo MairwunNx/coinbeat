@@ -17,6 +17,7 @@ describe("parseConfig", () => {
   test("fills defaults when only the token is set", () => {
     expect(parse({ TELEGRAM_BOT_TOKEN: TOKEN })).toEqual({
       telegram: { token: TOKEN, apiUrl: "https://api.telegram.org", testServer: false },
+      webhook: undefined,
       adminIds: [],
       databaseUrl: "sqlite:///data/coinbeat.db",
       port: 8080,
@@ -31,6 +32,8 @@ describe("parseConfig", () => {
       TELEGRAM_API_URL: "https://api.telegram.org/",
       TELEGRAM_TEST_SERVER: "true",
       TELEGRAM_ADMIN_IDS: "362695653, 42",
+      TELEGRAM_WEBHOOK_URL: "https://coinbeat.example/telegram",
+      TELEGRAM_WEBHOOK_SECRET: "s3cret_value-1",
       DATABASE_URL: "postgres://coinbeat@db:5432/coinbeat",
       PORT: "3000",
       LOG_LEVEL: "DEBUG",
@@ -38,6 +41,7 @@ describe("parseConfig", () => {
     });
     expect(config.telegram).toMatchObject({ apiUrl: "https://api.telegram.org", testServer: true });
     expect(config.adminIds).toEqual([362695653, 42]);
+    expect(config.webhook).toEqual({ url: "https://coinbeat.example/telegram", secret: "s3cret_value-1" });
     expect(config.databaseUrl).toBe("postgres://coinbeat@db:5432/coinbeat");
     expect(config.port).toBe(3000);
     expect(config.logLevel).toBe("debug");
@@ -49,6 +53,9 @@ describe("parseConfig", () => {
     ["a malformed token", { TELEGRAM_BOT_TOKEN: "nope" }, "doesn't look like a bot token"],
     ["a non-http API URL", { TELEGRAM_API_URL: "ftp://x" }, "TELEGRAM_API_URL"],
     ["a test server flag that isn't one", { TELEGRAM_TEST_SERVER: "yes" }, "TELEGRAM_TEST_SERVER"],
+    ["a plain http webhook", { TELEGRAM_WEBHOOK_URL: "http://x/hook", TELEGRAM_WEBHOOK_SECRET: "s" }, "https URL"],
+    ["a webhook without a secret", { TELEGRAM_WEBHOOK_URL: "https://x/hook" }, "TELEGRAM_WEBHOOK_SECRET is required"],
+    ["a secret Telegram won't send", { TELEGRAM_WEBHOOK_SECRET: "a b" }, "1-256 characters"],
     ["a name among admin ids", { TELEGRAM_ADMIN_IDS: "1,bob" }, "TELEGRAM_ADMIN_IDS"],
     ["an unknown database", { DATABASE_URL: "mongodb://x" }, "DATABASE_URL"],
     ["a port out of range", { PORT: "70000" }, "PORT"],
