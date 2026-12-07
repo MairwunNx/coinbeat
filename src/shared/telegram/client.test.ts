@@ -59,6 +59,19 @@ describe("createTelegram", () => {
     expect(calls).toHaveLength(3);
   });
 
+  test.each([
+    ["editSharedWidgetData", { widget_id: "77", public_data: "x" }],
+    ["editMessageWidgetData", { chat_id: 1, message_id: 2, public_data: "x" }],
+  ] as const)("%s takes “message is not modified” as done", async (method, params) => {
+    const { telegram } = setup([{ ok: false, error_code: 400, description: "Bad Request: message is not modified" }]);
+    expect(await telegram.call(method, params)).toBe(true);
+  });
+
+  test("a send never takes “message is not modified” as done", async () => {
+    const { telegram } = setup([{ ok: false, error_code: 400, description: "Bad Request: message is not modified" }]);
+    await expect(telegram.call("sendMessage", { chat_id: 1, text: "x" })).rejects.toThrow("400");
+  });
+
   test("hides the URL with the token when the network fails", async () => {
     const { telegram } = setup([new TypeError(`fetch failed: https://api.test/bot${TOKEN}/getMe`)]);
     const error = await telegram.call("getMe", {}).then(

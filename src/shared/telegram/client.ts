@@ -34,6 +34,10 @@ const TIMEOUT_MS = 10_000;
 const ATTEMPTS = 3;
 // getUpdates waits on Telegram's side and sends nothing, so it skips the limiter.
 const UNLIMITED: ReadonlySet<Method> = new Set(["getUpdates"]);
+// An edit that changes nothing is done: Telegram answers “message is not modified” and the data is already there.
+const EDITS: ReadonlySet<Method> = new Set(["editMessageText", "editMessageWidgetData", "editSharedWidgetData"]);
+const isNotModified = (method: Method, description: string) =>
+  EDITS.has(method) && description.includes("message is not modified");
 
 export const createTelegram = (options: TelegramOptions, limiter: RateLimiter, fetch: Fetch): Telegram => {
   const base = `${options.apiUrl}/bot${options.token}`;
@@ -64,6 +68,7 @@ export const createTelegram = (options: TelegramOptions, limiter: RateLimiter, f
       if (!UNLIMITED.has(method)) await limiter.acquire();
       const reply = await send(method, params, callOptions);
       if (reply.ok) return reply.result;
+      if (isNotModified(method, reply.description)) return true as Result<M>;
       const retryAfter = reply.parameters?.retry_after;
       const error = new TelegramError(method, reply.error_code, reply.description, retryAfter);
       if (retryAfter === undefined || attempt >= ATTEMPTS) throw error;
