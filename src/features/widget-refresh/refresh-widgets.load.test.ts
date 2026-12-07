@@ -50,7 +50,7 @@ test(`${WIDGETS} widgets stay within Telegram's limits`, async () => {
     return Response.json({ ok: true, result: true });
   };
   const limiter = createRateLimiter(TELEGRAM_RATE, clock);
-  const telegram = createTelegram({ token: "1:load", apiUrl: "https://api.test" }, limiter, fetch);
+  const telegram = createTelegram({ token: "1:load", apiUrl: "https://api.test", testServer: false }, limiter, fetch);
   const refresh = createRefreshWidgetsAction(
     dal,
     market,

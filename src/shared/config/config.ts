@@ -3,6 +3,9 @@ export type LogLevel = "debug" | "info" | "warn" | "error";
 export type TelegramOptions = {
   token: string;
   apiUrl: string;
+  // Telegram's test environment: a separate server with its own accounts and bots, where widgets work in groups,
+  // inline mode, and forwards
+  testServer: boolean;
 };
 
 export type Config = {
@@ -48,6 +51,9 @@ export const parseConfig = (env: Env, fallbackVersion: string): Config => {
   const apiUrl = value("TELEGRAM_API_URL") ?? "https://api.telegram.org";
   if (!isUrl(apiUrl, ["http:", "https:"])) problems.push("TELEGRAM_API_URL must be an http(s) URL");
 
+  const testServer = (value("TELEGRAM_TEST_SERVER") ?? "false").toLowerCase();
+  if (!["true", "false", "1", "0"].includes(testServer)) problems.push("TELEGRAM_TEST_SERVER must be true or false");
+
   const adminIds = (value("TELEGRAM_ADMIN_IDS") ?? "")
     .split(/[\s,]+/)
     .filter(Boolean)
@@ -67,7 +73,11 @@ export const parseConfig = (env: Env, fallbackVersion: string): Config => {
 
   if (problems.length > 0) throw new ConfigError(problems);
   return {
-    telegram: { token: token as string, apiUrl: apiUrl.replace(/\/+$/, "") },
+    telegram: {
+      token: token as string,
+      apiUrl: apiUrl.replace(/\/+$/, ""),
+      testServer: testServer === "true" || testServer === "1",
+    },
     adminIds,
     databaseUrl,
     port,

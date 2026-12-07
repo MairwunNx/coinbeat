@@ -40,7 +40,8 @@ const isNotModified = (method: Method, description: string) =>
   EDITS.has(method) && description.includes("message is not modified");
 
 export const createTelegram = (options: TelegramOptions, limiter: RateLimiter, fetch: Fetch): Telegram => {
-  const base = `${options.apiUrl}/bot${options.token}`;
+  // The test environment takes the same methods under /test: https://api.telegram.org/bot<token>/test/sendWidget
+  const base = `${options.apiUrl}/bot${options.token}${options.testServer ? "/test" : ""}`;
 
   const send = async <M extends Method>(
     method: M,

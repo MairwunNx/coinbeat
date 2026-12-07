@@ -69,7 +69,7 @@ bun run market  # live prices of the catalog in USD, RUB, and BTC from the real 
 bun run send-widget <chat id> <language> <quote> <coin…>  # send a widget the way /new will, a manual check
 ```
 
-A local run needs `TELEGRAM_BOT_TOKEN` and a writable database: `DATABASE_URL=sqlite://data/coinbeat.db bun start` (`data/` is in `.gitignore`). `src/shared/config` lists every variable and checks them on start.
+A local run needs `TELEGRAM_BOT_TOKEN` and a writable database: `DATABASE_URL=sqlite://data/coinbeat.db bun start` (`data/` is in `.gitignore`). `src/shared/config` lists every variable and checks them on start. `TELEGRAM_TEST_SERVER=true` with a test bot's token runs the bot in Telegram's test environment, where widgets also work in groups, inline mode, and forwards.
 
 The database tests run on SQLite in memory. To run them on Postgres too, start one in Docker and point `TEST_POSTGRES_URL` at it:
 

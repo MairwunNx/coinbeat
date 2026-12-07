@@ -16,7 +16,7 @@ const problemsOf = (env: Env) => {
 describe("parseConfig", () => {
   test("fills defaults when only the token is set", () => {
     expect(parse({ TELEGRAM_BOT_TOKEN: TOKEN })).toEqual({
-      telegram: { token: TOKEN, apiUrl: "https://api.telegram.org" },
+      telegram: { token: TOKEN, apiUrl: "https://api.telegram.org", testServer: false },
       adminIds: [],
       databaseUrl: "sqlite:///data/coinbeat.db",
       port: 8080,
@@ -29,13 +29,14 @@ describe("parseConfig", () => {
     const config = parse({
       TELEGRAM_BOT_TOKEN: TOKEN,
       TELEGRAM_API_URL: "https://api.telegram.org/",
+      TELEGRAM_TEST_SERVER: "true",
       TELEGRAM_ADMIN_IDS: "362695653, 42",
       DATABASE_URL: "postgres://coinbeat@db:5432/coinbeat",
       PORT: "3000",
       LOG_LEVEL: "DEBUG",
       APP_VERSION: "1.2.3",
     });
-    expect(config.telegram.apiUrl).toBe("https://api.telegram.org");
+    expect(config.telegram).toMatchObject({ apiUrl: "https://api.telegram.org", testServer: true });
     expect(config.adminIds).toEqual([362695653, 42]);
     expect(config.databaseUrl).toBe("postgres://coinbeat@db:5432/coinbeat");
     expect(config.port).toBe(3000);
@@ -47,6 +48,7 @@ describe("parseConfig", () => {
     ["a missing token", { TELEGRAM_BOT_TOKEN: " " }, "TELEGRAM_BOT_TOKEN is required"],
     ["a malformed token", { TELEGRAM_BOT_TOKEN: "nope" }, "doesn't look like a bot token"],
     ["a non-http API URL", { TELEGRAM_API_URL: "ftp://x" }, "TELEGRAM_API_URL"],
+    ["a test server flag that isn't one", { TELEGRAM_TEST_SERVER: "yes" }, "TELEGRAM_TEST_SERVER"],
     ["a name among admin ids", { TELEGRAM_ADMIN_IDS: "1,bob" }, "TELEGRAM_ADMIN_IDS"],
     ["an unknown database", { DATABASE_URL: "mongodb://x" }, "DATABASE_URL"],
     ["a port out of range", { PORT: "70000" }, "PORT"],

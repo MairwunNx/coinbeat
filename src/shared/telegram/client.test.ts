@@ -4,7 +4,7 @@ import { createFakeClock } from "#shared/time/index.ts";
 import { createTelegram, type Fetch, TelegramError } from "./client.ts";
 
 const TOKEN = "123:secret";
-const OPTIONS = { token: TOKEN, apiUrl: "https://api.test" };
+const OPTIONS = { token: TOKEN, apiUrl: "https://api.test", testServer: false };
 
 type Call = { url: string; body: unknown };
 const mockFetch = (replies: (object | Error)[]) => {
@@ -35,6 +35,13 @@ describe("createTelegram", () => {
     expect(calls).toEqual([
       { url: `https://api.test/bot${TOKEN}/sendWidget`, body: { chat_id: 1, html: "<b>hi</b>", is_shared: true } },
     ]);
+  });
+
+  test("calls the test environment under /test", async () => {
+    const { fetch, calls } = mockFetch([]);
+    const limiter = createRateLimiter({ perSecond: 30, burst: 30 }, createFakeClock());
+    await createTelegram({ ...OPTIONS, testServer: true }, limiter, fetch).call("getMe", {});
+    expect(calls[0]?.url).toBe(`https://api.test/bot${TOKEN}/test/getMe`);
   });
 
   test("throws Telegram's error with its code", async () => {
