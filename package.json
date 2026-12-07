@@ -22,7 +22,8 @@
     "send-widget": "bun scripts/send-widget.ts",
     "bot-profile": "bun scripts/bot-profile.ts",
     "hero": "bun scripts/record-hero.ts",
-    "screenshots": "bun scripts/screenshots.ts"
+    "screenshots": "bun scripts/screenshots.ts",
+    "social": "bun scripts/social.ts"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
