@@ -1,0 +1,88 @@
+body {
+  margin: 0;
+  font:
+    14px system-ui,
+    sans-serif;
+  background: #f4f5f7;
+  color: #111;
+}
+header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  align-items: center;
+  padding: 20px 28px;
+  background: #fff;
+  border-bottom: 1px solid #e6e6ea;
+}
+h1 {
+  margin: 0;
+  font-size: 18px;
+}
+.sizes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.sizes span,
+#data {
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: #f1f1f4;
+  font-variant-numeric: tabular-nums;
+}
+.ok {
+  color: #12a150;
+}
+.bad {
+  color: #e5484d;
+}
+button {
+  padding: 7px 12px;
+  border: 1px solid #ccd;
+  border-radius: 8px;
+  background: #fff;
+  cursor: pointer;
+}
+main {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: flex-start;
+  padding: 28px;
+}
+.ph {
+  min-height: 600px;
+  padding: 20px 12px 40px;
+  border-radius: 28px;
+  box-shadow: 0 10px 40px rgb(0 0 0 / 15%);
+}
+.cap {
+  margin: 0 0 12px 6px;
+  font-size: 12px;
+  opacity: 0.75;
+}
+.cap.dark {
+  color: #fff;
+}
+.bub {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px 16px 16px 4px;
+  box-shadow: 0 1px 1px rgb(0 0 0 / 15%);
+}
+.bub iframe {
+  display: block;
+  width: 100%;
+  border: 0;
+}
+.tm {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  padding: 1px 6px;
+  border-radius: 9px;
+  background: rgb(0 0 0 / 35%);
+  color: #fff;
+  font-size: 11px;
+}

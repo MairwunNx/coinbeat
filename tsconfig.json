@@ -21,6 +21,7 @@
     "noEmit": true
   },
   "include": ["src", "scripts"],
-  // The widget's code runs in Telegram's web view: tsconfig.client.json checks it with the DOM.
-  "exclude": ["src/entities/widget/client"]
+  // The widget's code runs in Telegram's web view and the preview page in a browser: tsconfig.client.json checks
+  // both with the DOM.
+  "exclude": ["src/entities/widget/client", "scripts/preview"]
 }

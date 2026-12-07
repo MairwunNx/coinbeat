@@ -1,6 +1,6 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": { "lib": ["ESNext", "DOM", "DOM.Iterable"], "types": [] },
-  "include": ["src/entities/widget/client"],
+  "include": ["src/entities/widget/client", "scripts/preview"],
   "exclude": []
 }
