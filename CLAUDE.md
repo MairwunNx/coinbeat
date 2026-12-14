@@ -11,7 +11,7 @@ Coinbeat (@CoinbeatBot) sends a live widget into a Telegram chat: price, change,
 ## Hard rules
 
 - **Stack:** Bun + TypeScript (strict), nothing else. Bun is pinned in `package.json` (`packageManager`) and in the Dockerfile, always the same version. No bot frameworks, no ORM: a thin typed Telegram client on `fetch` and the built-in `Bun.SQL`.
-- **Architecture:** Feature-Action Architecture, strictly. Read `Feature-Action-Architecture/AI.md` and `Feature-Action-Architecture/examples/ts-bun.md` (a git submodule, run `git submodule update --init` after cloning).
+- **Architecture:** Feature-Action Architecture, strictly. Read the `faa` skill in `Feature-Action-Architecture/plugins/faa/skills/faa/` (`SKILL.md` and its `references/`) and the example in `Feature-Action-Architecture/examples/ts-bun/` (a git submodule, run `git submodule update --init` after cloning).
 - **DI:** typed-inject in a functional style. Factories take dependencies as **positional** parameters and declare their tokens:
 
   ```ts
