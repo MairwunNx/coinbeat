@@ -1,3 +1,7 @@
 # Dependencies are pinned to exact versions: the update-deps skill raises them on purpose.
 [install]
 exact = true
+
+# The Feature-Action Architecture submodule carries an example with tests of its own.
+[test]
+pathIgnorePatterns = ["Feature-Action-Architecture/**"]
