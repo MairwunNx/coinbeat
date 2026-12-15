@@ -117,4 +117,4 @@ TELEGRAM_BOT_TOKEN=<токен> DATABASE_URL=sqlite://data/coinbeat.db bun start
 - **[Allay AI](https://allay.chat)** — ИИ-помощник для серверов Minecraft, который отвечает игрокам по их настоящей игре.
 - **[ctxray](https://github.com/MairwunNx/ctxray)** — рентген для ИИ-харнессов: что Claude Code, Codex или Cursor загружают в модель, с проверкой в CI.
 
-> 🫡 Made by Pavel Erokhin (Павел Ерохин), aka mairwunnx.
+> Made by Pavel Erokhin (Павел Ерохин), aka mairwunnx.
