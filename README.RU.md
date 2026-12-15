@@ -3,6 +3,9 @@
 <p align="center">
   <a href="https://github.com/MairwunNx/coinbeat/actions/workflows/ci.yml"><img alt="Сборка" src="https://img.shields.io/github/actions/workflow/status/MairwunNx/coinbeat/ci.yml?branch=master&label=build"></a>
   <a href="https://github.com/MairwunNx/coinbeat/releases/latest"><img alt="Релиз" src="https://img.shields.io/github/v/release/MairwunNx/coinbeat"></a>
+  <img alt="Bun 1.4" src="https://img.shields.io/badge/Bun-1.4-000000?logo=bun&logoColor=white">
+  <img alt="TypeScript 7" src="https://img.shields.io/badge/TypeScript-7-3178C6?logo=typescript&logoColor=white">
+  <img alt="17 языков" src="https://img.shields.io/badge/languages-17-blue">
   <a href="https://github.com/MairwunNx/coinbeat/blob/master/LICENSE"><img alt="Лицензия" src="https://img.shields.io/github/license/MairwunNx/coinbeat"></a>
 </p>
 
