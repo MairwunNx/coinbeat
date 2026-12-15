@@ -1,15 +1,12 @@
-# 💓 Coinbeat
+# Coinbeat
 
 <p align="center">
   <a href="https://github.com/MairwunNx/coinbeat/actions/workflows/ci.yml"><img alt="Build" src="https://img.shields.io/github/actions/workflow/status/MairwunNx/coinbeat/ci.yml?branch=master&label=build"></a>
   <a href="https://github.com/MairwunNx/coinbeat/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/MairwunNx/coinbeat"></a>
-  <img alt="Bun 1.4" src="https://img.shields.io/badge/Bun-1.4-000000?logo=bun&logoColor=white">
-  <img alt="TypeScript 7" src="https://img.shields.io/badge/TypeScript-7-3178C6?logo=typescript&logoColor=white">
-  <img alt="17 languages" src="https://img.shields.io/badge/languages-17-blue">
   <a href="https://github.com/MairwunNx/coinbeat/blob/master/LICENSE"><img alt="License" src="https://img.shields.io/github/license/MairwunNx/coinbeat"></a>
 </p>
 
-💓 **Coinbeat** sends a live widget into your Telegram chat: price, change, a chart from an hour to a year, market cap, and volume. The widget updates itself every few seconds, so you follow the market without leaving the chat.
+**Coinbeat** sends a live widget into your Telegram chat: price, change, a chart from an hour to a year, market cap, and volume. The widget updates itself every few seconds.
 
 [Русская версия](README.RU.md)
 
@@ -17,13 +14,13 @@
 
 ## What it does
 
-- 💓 **Prices move by themselves.** The bot edits the widget every five seconds while the market moves. You never tap “refresh”.
-- 🪙 **Up to four coins in one widget.** Tap a tab to switch between them: Bitcoin, Ethereum, Gram, Solana, or any coin that trades on Binance or OKX.
-- 📈 **Charts from an hour to a year.** 1H, 24H, 7D, 30D, and 1Y, each with its low and high.
-- 👆 **The price at any moment.** Drag a finger along the chart, and the widget shows the price and the time under it.
-- 💱 **Your currency.** Twelve fiat currencies, from the dollar to the rupee, plus BTC, ETH, and USDT. The bot picks one from your language: rubles for Russian, hryvnias for Ukrainian, euros for German. A chart in rubles takes each day's rate, not today's.
-- 🌍 **17 languages.** English, Russian, Ukrainian, Spanish, German, French, Italian, Polish, Portuguese, Turkish, Indonesian, Uzbek, Kazakh, Hindi, Chinese, Persian, and Arabic, in the bot and in the widget.
-- 🌗 **Your Telegram theme.** The widget takes its colors from the chat, light or dark.
+- **Prices move by themselves.** The bot edits the widget every five seconds while the market moves. You never tap “refresh”.
+- **Up to four coins in one widget.** Tap a tab to switch between them: Bitcoin, Ethereum, Gram, Solana, or any coin that trades on Binance or OKX.
+- **Charts from an hour to a year.** 1H, 24H, 7D, 30D, and 1Y, each with its low and high.
+- **The price at any moment.** Drag a finger along the chart, and the widget shows the price and the time under it.
+- **Your currency.** Twelve fiat currencies, from the dollar to the rupee, plus BTC, ETH, and USDT. The bot picks one from your language: rubles for Russian, hryvnias for Ukrainian, euros for German. A chart in rubles takes each day's rate, not today's.
+- **17 languages.** English, Russian, Ukrainian, Spanish, German, French, Italian, Polish, Portuguese, Turkish, Indonesian, Uzbek, Kazakh, Hindi, Chinese, Persian, and Arabic, in the bot and in the widget.
+- **Your Telegram theme.** The widget takes its colors from the chat, light or dark.
 
 ## Usage
 
